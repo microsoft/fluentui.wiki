@@ -1,5 +1,3 @@
-# Fabric 5 - What's new
-
 The changes from 4.x to 5.x are focused around bundle size, icon management, and css performance. Major list of changes:
 
 * Icons have been moved to a separate `@uifabric/icons` package.
