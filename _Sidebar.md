@@ -15,6 +15,6 @@
 ### References
 * mergeStyles documentation
 * Coding conventions
-* Migration from 4.x to 5.x
+* [Migration from 4.x to 5.x](https://github.com/OfficeDev/office-ui-fabric-react/wiki/Fabric-5.0:-What's-new)
 * SCSS to mergeStyles
 
