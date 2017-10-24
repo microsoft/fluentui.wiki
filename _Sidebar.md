@@ -1,7 +1,7 @@
 ### News
 
 ### Using office-ui-fabric-react
-* Configuring your environment
+* [Configuring your environment](https://github.com/OfficeDev/office-ui-fabric-react/wiki/Configuring-your-environment)
 * Create a simple app
 * Icons
 * TypeScript notes
