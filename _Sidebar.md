@@ -1,7 +1,7 @@
 ### News
 
 ### Using office-ui-fabric-react
-* [Configuring your environment](https://github.com/OfficeDev/office-ui-fabric-react/wiki/Configuring-your-environment)
+* [Configuring your environment](Configuring-your-environment)
 * Create a simple app
 * Icons
 * TypeScript notes
@@ -10,11 +10,11 @@
 * Process guide
 * Component creation
 * Styling
-* [Testing](https://github.com/OfficeDev/office-ui-fabric-react/wiki/Testing)
+* [Testing](Testing)
 
 ### References
-* [mergeStyles reference](https://github.com/OfficeDev/office-ui-fabric-react/wiki/mergeStyles)
+* [mergeStyles reference](mergeStyles)
 * Coding conventions
-* [Migration from 4.x to 5.x](https://github.com/OfficeDev/office-ui-fabric-react/wiki/Fabric-5.0:-What's-new)
+* [Migration from 4.x to 5.x](Fabric-5.0:-What's-new)
 * SCSS to mergeStyles
 
