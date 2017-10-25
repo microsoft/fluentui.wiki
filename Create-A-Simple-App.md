@@ -2,12 +2,15 @@
 In this tutorial, let's build a simple React app with an Office UI Fabric React DocumentCard.
 
 ## Prerequisites
+
 ### Node.js and npm
+
 Install [Node.js and npm](https://nodejs.org/en/) if you haven't already installed in your machine. It is recommended you at least install node `version 4.x.x` and npm `version 3.x.x`.
 
 >You can check your node and npm version by running `node -v` and `npm -v` respectively.
 
 ### create-react-app package
+
 We will use [Create React App](https://facebook.github.io/react/blog/2016/07/22/create-apps-with-no-configuration.html) to quickly create a React app for this tutorial.
 
 Once node and npm is installed, type the following command in a console to install the `create-React-app` npm package.
