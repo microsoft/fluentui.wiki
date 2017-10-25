@@ -1,5 +1,3 @@
-# Testing
-
 ## Overview
 
 Our tests are built using [Jest](https://facebook.github.io/jest/). This allows us to run tests in a node environment, and simulates the browser using jsdom.
