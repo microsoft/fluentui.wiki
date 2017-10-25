@@ -3,6 +3,7 @@
 ### Using office-ui-fabric-react
 * [Configuring your environment](Configuring-your-environment)
 * Create a simple app
+* [The Fabric Component](The-Fabric-Component)
 * Icons
 * TypeScript notes
 
