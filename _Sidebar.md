@@ -10,7 +10,7 @@
 * Process guide
 * Component creation
 * Styling
-* Testing
+* [Testing](https://github.com/OfficeDev/office-ui-fabric-react/wiki/Testing)
 
 ### References
 * [mergeStyles reference](https://github.com/OfficeDev/office-ui-fabric-react/wiki/mergeStyles)
