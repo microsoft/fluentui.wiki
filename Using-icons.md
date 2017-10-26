@@ -1,5 +1,7 @@
 By default, the Fabric icons are not included in the `office-ui-fabric-react` import, which allows partners to register either the default set of icons, a custom set of icons, or no icons at all. This is to address bundle size concerns.
 
+NOTE: If you are creating a library or a webpart which uses `office-ui-fabric-react`, please do NOT initialize icons. Only applications (not libraries) should be doing this.
+
 1. Add the package `@uifabric/icons` to your app.
 
 ```bash
