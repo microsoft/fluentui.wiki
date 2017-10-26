@@ -18,7 +18,7 @@ initializeIcons(/* optional base url */);
 
 By default, the icon font will be pulled from the SharePoint CDN.
 
-If you would like the icons to be served from your cdn, simply xcopy the files from the package's `fonts` folder to your cdn, and in `initializeIcons`, provide the base url to access those fonts (Note that it will require a trailing slash.)
+If you would like the icons to be served from your cdn, simply copy the files from the package's `fonts` folder to your cdn, and in `initializeIcons`, provide the base url to access those fonts (Note that it will require a trailing slash.)
 
 ### What does `initializeIcons` do?
 
