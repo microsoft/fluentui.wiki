@@ -14,6 +14,7 @@
 * [Testing](Testing)
 
 ### References
+* [Accessibility](Accessibility)
 * [mergeStyles reference](mergeStyles)
 * Coding conventions
 * [Migration from 4.x to 5.x](Fabric-5.0:-What's-new)
