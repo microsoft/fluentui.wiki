@@ -64,31 +64,30 @@ Open the `documentcardbasic-demo` project folder in Visual Studio Code.
 Open the file `src\App.js` and replace the existing code inside `render` method to only return the `DocumentCard` component:
 
 ```jsx
-<div>
-  <DocumentCard onClickHref='http://bing.com'>
-      <DocumentCardPreview
-        previewImages={ [
-          {
-            previewImageSrc: require('./documentpreview.png'),
-            iconSrc: require('./iconppt.png'),
-            width: 318,
-            height: 196,
-            accentColor: '#ce4b1f'
-          }
-        ] }
-      />
-      <DocumentCardTitle title='Revenue stream proposal fiscal year 2016 version02.pptx'/>
-      <DocumentCardActivity
-        activity='Created Feb 23, 2016'
-        people={
-          [
-            { name: 'Kat Larrson', profileImageSrc: require('./avatarkat.png') }
-          ]
-        }
-        />
-    </DocumentCard>
-</div>
+<DocumentCard onClickHref='http://bing.com'>
+  <DocumentCardPreview
+    previewImages={ [
+      {
+        previewImageSrc: require('./documentpreview.png'),
+        iconSrc: require('./iconppt.png'),
+        width: 318,
+        height: 196,
+        accentColor: '#ce4b1f'
+      }
+    ] }
+  />
+  <DocumentCardTitle title='Revenue stream proposal fiscal year 2016 version02.pptx'/>
+  <DocumentCardActivity
+    activity='Created Feb 23, 2016'
+    people={
+      [
+        { name: 'Kat Larrson', profileImageSrc: require('./avatarkat.png') }
+      ]
+    }
+    />
+</DocumentCard>
 ```
+
 `DocumentCard` component contains the `DocumentCardPreview`, `DocumentCardTitle` and `DocumentCardActivity` components that help you describe the document card.
 
 Since `office-ui-fabric-react` is a npm module, we will need to import the document card component in the `App` component.
