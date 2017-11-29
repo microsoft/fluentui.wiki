@@ -30,4 +30,31 @@ What we're trying to optimize here is download size. We define a map of icon cod
 
 The `@uifabric/icons` packages can resolve over 1000 different icons, and will download from the 10+ font partitions, minimizing download overhead. We also include the most common icons in the first partition, optimizing for the basic scenarios. If there are commonly used icons missing in there, please file an issue so that we can evaluate adjusting the primary partition.
 
+## Disabling generated warnings
+
+When icons are rendered using the `Icon` component, but have not yet been registered, you will see console errors indicating so. In most cases, this can be addressed by registering the icons. But there are 2 cases, where this isn't desirable:
+
+**Test scenarios**
+
+In test scenarios, you may want to simply disable the warnings and avoid registering icons. To do this:
+
+```tsx
+import { setIconOptions } from 'office-ui-fabric-react/lib/Styling';
+
+// Suppress icon warnings.
+setIconOptions({
+  disableWarnings: true
+});
+```
+
+**Library icon registration**
+
+If your code is running in an environment where icons may have already been registered, you may need to disable the warnings. (By default, registering the same icon twice will ignore subsequent registrations.) To initialize icons and avoid duplication warnings, pass options into `initializeIcons`:
+
+```tsx
+import { initializeIcons } from '@uifabric/icons';
+
+initializeIcons(undefined, { disableWarnings: true });
+```
+
 
