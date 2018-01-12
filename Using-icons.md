@@ -1,17 +1,9 @@
-By default, the Fabric icons are not included in the `office-ui-fabric-react` import, which allows partners to register either the default set of icons, a custom set of icons, or no icons at all. This is to address bundle size concerns.
+By default, the Fabric icons are not added to your bundle, in order to save bytes for scenarios where you don't care about icons, or you only care about a subset.
 
-NOTE: If you are creating a library or a webpart which uses `office-ui-fabric-react`, please do NOT initialize icons. Only applications (not libraries) should be doing this.
-
-1. Add the package `@uifabric/icons` to your app.
-
-```bash
-npm install --save @uifabric/icons
-```
-
-2. In your source code, import the `initializeIcons` function and call it:
+To make them available, you may initialize them as such:
 
 ```tsx
-import { initializeIcons } from '@uifabric/icons';
+import { initializeIcons } from 'office-ui-fabric-react/lib/Icons';
 
 initializeIcons(/* optional base url */);
 ```
