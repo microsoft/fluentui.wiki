@@ -7,8 +7,8 @@ Placeholder Page for just now
 ### Scope with use of OnRender functions
 
 # Styling best practices
-## Alphabetically order properties
-Order all properties alphabetically, with the exception of `selectors` which should come last.
+## Put `selectors` at the bottom
+While the order of properties generally doesn't matter (alphabetical is a fair default if you have no other preference), the `selectors` property should come last. This improves readability by preventing a single property from 'hiding' below a large `selectors` property.
 ```
 element: {
   color: 'blue',
