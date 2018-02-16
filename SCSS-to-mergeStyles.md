@@ -1,6 +1,22 @@
 ## Conversion Process
 
-Placeholder Page for just now
+As we are converting components over to mergeStyles we have come to the realization that it's just too much work to do the entire conversion in one PR. After working with a few folks on our team it's clear that when we are working on the conversion we should follow the below process. 
+
+### Pull Requests 
+
+To make life easier to folks reviewing our pull requests we need to break up the conversion into three separate parts. 
+
+#### Part One 
+
+We want to build out the mergeStyles scaffolding for each component, move the main component logic and sytles to ComponentName.base.tsx and open a pull request for review before even worrying about converting the scss to mergeStyles.  
+
+#### Part Two 
+
+This part is a bit optional but if the component has either deeply nested styles or misuse of global styles, it should be cleaned up in this step and a PR should be opened. 
+
+#### Part Three 
+
+Convert all styles to mergeStyles and open a PR. At this point the component accepts mergeStyles and scss and now we need to convert over styles and remove the old scss file. 
 
 ## Common Roadblocks
 
