@@ -1,1 +1,0 @@
-This wiki is a work in progress. Much of the documentation spread across various READMEs will be aggregated here. If you're a contributor to the project, please jump in and document anything that may be helpful to others.
