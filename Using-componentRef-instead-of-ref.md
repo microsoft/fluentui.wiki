@@ -34,7 +34,7 @@ public componentDidMount() {
 }
 ```
 
-# In Fabric, use `BaseComponent` to abstract resolving the componentRef
+# In Fabric, extend `BaseComponent` to abstract resolving the componentRef
 
 If your component extends `BaseComponent`, the `componentRef` will be auto-resolved for you and you just need to focus on exposing it in the prop typings.
 
