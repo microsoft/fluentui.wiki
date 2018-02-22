@@ -3,7 +3,7 @@
 * [Create a simple app](Create-A-Simple-App)
 * [The Fabric component](The-Fabric-Component)
 * [Using icons](Using-icons)
-* [Using ref vs componentRef](Using-ref-vs-componentRef)
+* [Using ref vs componentRef](Using-componentRef-instead-of-ref)
 * TypeScript notes
 
 ### Creating new components
