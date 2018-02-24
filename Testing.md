@@ -198,7 +198,7 @@ it('renders the result of onRenderData', () => {
     expect(wrapper.containsMatchingElement(onRenderData(initialData))).toEqual(true);
   });
 ```
-For example above you expect shallow to return a ShallowWrapper of *ResizeGroup* but actually it will return a ShallowWrapper of **ComponentWithInjectedProps** - the customized component returned from the **@customizable** decorator function. **ResizeGroup** is a child of the customized component.  `shallowUntilTarget()` will allow you so specify which component you want to target for your test using a string - in this case we want **'ResizeGroupBase'** because the same effect happens to components using the `styled` function.
+For example above you expect shallow to return a ShallowWrapper of **ResizeGroup** but actually it will return a ShallowWrapper of **ComponentWithInjectedProps** - the customized component returned from the **@customizable** decorator function. **ResizeGroup** is a child of the customized component.  `shallowUntilTarget()` will allow you so specify which component you want to target for your test using a string - in this case we want **'ResizeGroupBase'** because the same effect happens to components using the `styled` function.
 
 We just need to import the function from the common folder.
 ```jsx
