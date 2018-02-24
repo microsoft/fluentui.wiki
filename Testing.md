@@ -174,6 +174,54 @@ storiesOf('Slider', module)
     />
   ));
 ```
+### Test Utilities & Helpers
+#### shallowUntilTarget Function
+
+Enzyme has a method called Shallow Rendering that allows you to constrain yourself to testing a component as a unit, and to ensure that your tests aren't indirectly asserting on behavior of child components. If you would like to know more about Shallow Rendering in general then you can view the main Enzyme documentation [here](http://airbnb.io/enzyme/docs/api/shallow.html).
+
+The `shallowUntilTarget()` function is a work around due to a conflict with decorated components, and considering at the time of writing this we are planning to use the **@customizable** decorater on all Fabric components it is likely that the built into Enzyme `shallow()` function will not yield the correct results because it's being applied to the customized component.
+
+```jsx
+it('renders the result of onRenderData', () => {
+    const initialData = { content: 5 };
+    const renderedDataId = 'onRenderDataId';
+    const onRenderData = (data: any) => <div id={ renderedDataId }> Rendered data: { data.content }</div >;
+
+    const wrapper = shallow<IResizeGroupProps, IResizeGroupState>(
+      <ResizeGroup
+        data={ initialData }
+        onReduceData={ onReduceScalingData }
+        onRenderData={ onRenderData }
+      />
+    );
+
+    expect(wrapper.containsMatchingElement(onRenderData(initialData))).toEqual(true);
+  });
+```
+For example above you expect shallow to return a ShallowWrapper of *ResizeGroup* but actually it will return a ShallowWrapper of **ComponentWithInjectedProps** - the customized component returned from the **@customizable** decorator function. **ResizeGroup** is a child of the customized component.  `shallowUntilTarget()` will allow you so specify which component you want to target for your test using a string - in this case we want **'ResizeGroupBase'** because the same effect happens to components using the `styled` function.
+
+We just need to import the function from the common folder.
+```jsx
+import { shallowUntilTarget } from '../../common/shallowUntilTarget';
+```
+Usage is exactly the same as shallow with an added argument containing a string name of target component.
+```jsx
+it('renders the result of onRenderData', () => {
+    const initialData = { content: 5 };
+    const renderedDataId = 'onRenderDataId';
+    const onRenderData = (data: any) => <div id={ renderedDataId }> Rendered data: { data.content }</div >;
+
+    const wrapper = shallowUntilTarget<IResizeGroupProps, IResizeGroupState>(
+      <ResizeGroup
+        data={ initialData }
+        onReduceData={ onReduceScalingData }
+        onRenderData={ onRenderData }
+      />
+      , 'ResizeGroupBase');
+
+    expect(wrapper.containsMatchingElement(onRenderData(initialData))).toEqual(true);
+  });
+```
 
 ## FAQ
 
