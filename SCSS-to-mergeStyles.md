@@ -36,6 +36,21 @@ Until then the only option is to use semantic classnames to target these element
      color: blue
 }
 ```
+### Static Functions Do Not Work in a Decorated Class
+Part of the process of converting a component to MergeStyles is to add the @customizable decorator to the ComponentBase class to allow theming to work.  This will unfortunately break any usage of static functions.
+
+For example, the Layer component has a sibling component, LayerHost, that uses a static function from LayerBase.
+```
+LayerBase.notifyHostChanged(this.props.id);
+```
+When LayerBase is using the @customizable decorator then the Class is no longer `LayerBase` but the outputted Class of `ComponentWithInjectedProps` which itself does not possess the static class **notifyHostChanged**, so you will get a *Not a Function* error.  There is a bug open [here](https://github.com/OfficeDev/office-ui-fabric-react/issues/3988).
+
+In the meantime there are two possible options:
+
+1. **Don't apply @customizable decorator** - This is not a good choice as we want to achieve global theme application.  However, in the example case of Layer there are not actually any themeable styles - colors, fonts, etc - the component is just structural with a little bit of css to determine layout. In this case the @customizable decorator was skipped.
+
+2. **Convert static class functions to regular exported functions** - The difference between static class functions and regular exported functions is minimal with the big difference being how you handle the Class data so this should be possible to do, but could still be problematic.  Hopefully this issue on Github will eliminate this soon.
+
 # Guidelines
 
 ## Component.types.ts
