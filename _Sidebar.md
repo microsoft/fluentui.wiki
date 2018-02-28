@@ -9,7 +9,7 @@
 ### Creating new components
 * Process guide
 * Component creation
-* Styling
+* [Styling](Styling)
 * [Testing](Testing)
 
 ### References
