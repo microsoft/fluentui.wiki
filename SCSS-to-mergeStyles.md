@@ -51,6 +51,11 @@ In the meantime there are two possible options:
 
 2. **Convert static class functions to regular exported functions** - The difference between static class functions and regular exported functions is minimal with the big difference being how you handle the Class data so this should be possible to do, but could still be problematic.  Hopefully this issue on Github will eliminate this soon.
 
+### Tests Fail
+The change in file structure and the @customizable decorator will make certain types of test fail that might need tweaking to make sure the tests are still looking for the right Class.  Especially tests that don't fully mount the component to test a very specific case will likely fail. 
+
+For example using enzyme's `shallow()` function will no longer find the right class with **ComponentBase** nested inside or **Component** nested inside Customizable's **ComponentWithInjectedProps**. The common folder now contains a new helper function `shallowUntilTarget()` you can use instead. You can find the documentation on how to use `shallowUntilTarget()` [here](Testing#test-utilities--helpers).
+
 # Guidelines
 
 ## Component.types.ts
