@@ -20,8 +20,22 @@ Convert all styles to mergeStyles and open a PR. At this point the component acc
 
 ## Common Roadblocks
 
-### Scope with use of OnRender functions
+### Applying a Style Set to a Sub-component That Already Has a Root Style Set
 
+When applying style sets in a component (e.g. Nav) to a sub-component (e.g. ActionButton) which already has a root style set you will run into an issue using a `$` selector on the item like:
+```
+'$link:hover &': {
+     color: blue
+}
+```
+The conflict happens because it's root style set would normally be applied to a class like **root-###**, but being applied as `link` inside the Nav component applies that style set to **link-###** class name. Styles applied using this `$` selector syntax do not render out. This is an open bug [here](https://github.com/OfficeDev/office-ui-fabric-react/issues/4138).
+
+Until then the only option is to use semantic classnames to target these elements.
+```
+'.ms-Link:hover &': {
+     color: blue
+}
+```
 # Guidelines
 
 ## Component.types.ts
