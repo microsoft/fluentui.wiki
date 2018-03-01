@@ -107,7 +107,7 @@ root: [
         height: checkBoxHeight, // checkBoxHeight comes from IComponentStyleProps but is set to a default value in the prop deconstructor.
 
         selectors: {
-          ':before': {
+          '&:before': {
             content: '""',
             background: semanticColors.bodyBackground, // semanticColors comes from theme prop.
           }
@@ -118,7 +118,7 @@ root: [
         'is-checked',
         {
           selectors: {
-            ':before': {
+            '&:before': {
               background: palette.themePrimary, // palette comes from theme prop.
               selectors: {
                 [HighContrastSelector]: { // Styling library contains many useful replacements for old mixins.
