@@ -32,6 +32,9 @@ export class YourComponentPage {
   render() {
     return (
       <ComponentPage
+        title='YourComponent'
+        componentName='YourComponent'
+        componentUrl='https://github.com/OfficeDev/office-ui-fabric-react/tree/master/packages/office-ui-fabric-react/src/components/YourComponent'
         overview={
           <PageMarkdown>
             { YourComponentOverview }
