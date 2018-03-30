@@ -11,6 +11,7 @@
 * Component creation
 * [Styling](Styling)
 * [Testing](Testing)
+* [Documenting](Using-markdown-for-Fabric-documentation)
 
 ### References
 * [Accessibility](Accessibility)
