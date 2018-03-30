@@ -25,19 +25,18 @@ import {
   PageMarkdown
 } from '@uifabric/example-app-base';
 
-// Import your markdown file
-const YourComponentOverview = require<string>('!raw-loader!office-ui-fabric-react/src/components/YourComponent/docs/YourComponentOverview.md');
-
 export class YourComponentPage {
   render() {
     return (
       <ComponentPage
         title='YourComponent'
         componentName='YourComponent'
+        // Link to the component root on GitHub
         componentUrl='https://github.com/OfficeDev/office-ui-fabric-react/tree/master/packages/office-ui-fabric-react/src/components/YourComponent'
         overview={
           <PageMarkdown>
-            { YourComponentOverview }
+            {/* Import your markdown file with raw-loader like so: */}
+            { require<string>('!raw-loader!office-ui-fabric-react/src/components/YourComponent/docs/YourComponentOverview.md') }
           </PageMarkdown>
         }
       />
