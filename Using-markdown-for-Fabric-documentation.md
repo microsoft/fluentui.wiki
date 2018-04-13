@@ -9,6 +9,7 @@ Component example pages can import markdown files (using Webpack's [raw-loader](
 Currently, these are the sections that use markdown on each example page:
 
 - Overview
+- Best Practices
 - Best Practices - Do
 - Best Practices - Don't
 
