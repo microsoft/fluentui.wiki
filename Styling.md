@@ -74,22 +74,22 @@ class Comp extends React.Component {
 
 A component should consist of these files:
 
-* `ComponentName.types.ts` - The interfaces for the component. We separate these out for documentation reasons.
-* `ComponentName.base.tsx` - The unstyled component base. This renders DOM structure and conrtains logic, MINUS styling opinions. Should export ComponentNameBase.
-* `ComponentName.styles.ts` - Exports a `getStyles` function for the component which takes in `IComponentNameStyleProps` and returns `IComponentNameStyles`.
+* [`ComponentName.types.ts`](#componentnametypests) - The interfaces for the component. We separate these out for documentation reasons.
+* [`ComponentName.base.tsx`](#componentnamebasetsx) - The unstyled component base. This renders DOM structure and conrtains logic, MINUS styling opinions.
+* [`ComponentName.styles.ts`](#componentnamestylests) - Exports a `getStyles` function for the component which takes in `IComponentNameStyleProps` and returns `IComponentNameStyles`.
 
 Once these are defined, you can export the component which ties it all together:
 
-* `ComponentName.tsx` - Using the `styled` helper, exports a new component tying the base component to 1 or more style helpers.
+* [`ComponentName.tsx`](#componentnametsx) - Using the `styled` helper, exports a new component tying the base component to 1 or more style helpers.
 
 Additionally, each component should have these:
 
 * `ComponentName.checklist.ts` - A checklist status export which allows the documentation to render notes on what validation has been done on the component.
-* `ComponentName.test.tsx` - Unit tests for the component.
+* [`ComponentName.test.tsx`](#componentnametesttsx) - Unit tests for the component.
 
 The idea is that components, especially reusable atomic components, should by default be exported unstyled. This gives us the flexibility to create variants.
 
-## ComponentName.types.ts changes
+## ComponentName.types.ts
 
 The types file should contain these 4 interfaces, in addition to any type definitions, enums or consts externally required:
 
@@ -122,40 +122,62 @@ export IComponentNameProps extends React.Props<ComponentNameBase> {
 ```tsx
 export interface IComponentNameStyleProps {
   theme: ITheme;
+  className?: string;
   disabled: boolean;
   checked: boolean;
 }
 ```
 
-4. **IComponentNameStyles** The styles which apply to each area of the component. Each area should be listed here required, as an `IStyle`, with `root` always representing the root element of the component:
+4. **IComponentNameStyles** The styles which apply to each area of the component. Each area should be listed here **required**, as an `IStyle`, with `root` always representing the root element of the component:
 
 ```tsx
 export interface IComponentNameStyles {
   root: IStyle;
   child1: IStyle;
+  child2: IStyle;
   // etc.
 }
 ```
 
 In the style interface, always refer to the root element using the name `root`, for predictability in styling.
 
-## ComponentName.base.tsx contents
+[To top](#component-anatomy)
+
+## ComponentName.base.tsx
 
 1. The component shoud be named `{ComponentName}Base`.
-2. It should be decorated with the `customizable` decorator using `{ComponentName}Base` as the target name.
-3. It should use the `classNameFunction` helper to create a className generation function.
+1. It should be decorated with the `customizable` decorator using `{ComponentName}Base` as the target name.
+1. It should use the `classNameFunction` helper to create a className generation function.
+1. It should use the `getClassNames` function to create classNames for each element with the need for a className.
 
 Example:
 
 ```tsx
-import { IComponentNameProps } from ='./ComponentName.props';
+import {
+  classNamesFunction,
+  customizable,
+} from '../../Utilities';
+import { IComponentNameProps } from './ComponentName.props';
 
 const getClassNames = classNameFunction<IComponentNameStyleProps, IComponentNameStyles>();
 
+/**
+ * ComponentName with no default styles.
+ * [Use the `getStyles` API to add your own styles.](https://github.com/OfficeDev/office-ui-fabric-react/wiki/Styling)
+ */
+@customizable('ComponentName', ['theme'])
 export class ComponentName extends React.Component<...> {
   public render() {
-    const { getStyles, theme } = this.props;
-    const classNames = getClassNames(getStyles, { theme: theme! });
+    const {
+      className,
+      getStyles,
+      theme,
+    } = this.props;
+    const classNames = getClassNames(getStyles, {
+      theme: theme!,
+      className,
+      // Other props from IComponentNameStyleProps
+    });
 
     return (
       <div className={ classNames.root }>Hello</div>;
@@ -164,37 +186,57 @@ export class ComponentName extends React.Component<...> {
 }
 ```
 
+[To top](#component-anatomy)
+
 ### ComponentName.styles.ts
 
 The styles file should export the `getStyles` function which takes in `IComponentNameStyleProps` and returns `IComponentNameStyles` (the default styling for the component.)
 
-Note that the root element for styles should al
+Note that the root element for styles should always be called "root" for consistency (unless it's meant to be a sub-component), and have className appended from props so consumers can add their own classes to components.
 
 ```tsx
-export function getStyles(props: IComponentNameStyleProps): IComponentNameStyles {
-  return {
-    root: {},
-    child: {},
-    etc.
-  };
+export const getStyles = (props: IComponentNameStyleProps): IComponentNameStyles => {
+  const {
+    theme,
+    className,
+    // etc
+  } = this.props;
+
+  return ({
+    root: [
+      'ms-ComponentName',
+      {},
+      className
+    ],
+    child1: [],
+    child2: [],
+    // etc
+  })
 }
 ```
 
-### Component.tsx
+[To top](#component-anatomy)
+
+### ComponentName.tsx
 
 Tying the component to the style is made easy using the `styled` HOC wrapper, whch as input takes the base component and an object of 1 or more style function props.
 
 ```tsx
-import { styled } from 'office-ui-fabric-react/lb/Styling';
-import { CompoenentNameBase } from './ComponentName.base';
+import { styled } from '../../Utilities';
+import {
+  IComponentNameProps,
+  IComponentNameStyleProps,
+  IComponentNameStyles
+} from './ComponentName.types';
+import { ComponentNameBase } from './ComponentName.base';
 import { getStyles } from './ComponentName.styles';
 
-// Create a Breadcrumb variant which uses these default styles.
-export const ComponentName = styled(
+/**
+* ComponentName description. Could be a variant of any other component's base.
+*/
+export const ComponentName = styled<IComponentNameProps, IComponentNameStyleProps, IComponentNameStyles>(
   ComponentNameBase,
-  {
-    getStyles
-  }
+  getStyles
 );
 ```
 
@@ -223,12 +265,16 @@ render() {
 }
 ```
 
+[To top](#component-anatomy)
+
 ### ComponentName.test.tsx
 
 The test file should include:
 
 1. A snapshot test locking the component DOM structure down for the important states.
-2. Tests which simulate clicking on things, changing the state of the compoent, and validating things still work.
+1. Tests which simulate clicking on things, changing the state of the compoent, and validating things still work.
+
+[To top](#component-anatomy)
 
 ## Moving styles from scss to ts
 
@@ -274,14 +320,55 @@ If you find some fabric-core mixins are missing, consider adding them to the `@u
 Use typesafe enums instead of the sass variables:
 
 ```ts
-import { FontSizes } from 'office-ui-fabric-react/lib/Styling';
+import {
+  FontSizes,
+  FontWeights,
+} from 'office-ui-fabric-react/lib/Styling';
 
-fontSize: FontSizes.small
+return ({
+  root: [
+    'ms-ComponentName',
+    {
+      fontSize: FontSizes.small,
+      fontWeight: FontWeights.medium,
+    }
+  ]
+})
+```
+
+Or, use the fonts from the `theme` so theme overrides work on fonts as well:
+
+```ts
+const { theme } = this.props;
+const { palette, semanticColors, fonts } = theme;
+const font = fonts.large;
+
+return ({
+  root: [
+    'ms-ComponentName',
+    {
+      fontFamily: font.fontFamily,
+      fontSize: font.fontSize,
+      fontWeight: font.fontWeight,
+    }
+  ]
+})
 ```
 
 ### Focus rectangles
 
 The `styling` package has a helper to provide consistent focus rectangles.
+
+```ts
+import { getFocusStyle } from '../../Styling';
+
+return ({
+  root: [
+    getFocusStyle(/* theme, inset, position, highContrastStyle */),
+    {}
+  ]
+})
+```
 
 
 # Footnotes: Motivations for moving away from SCSS
