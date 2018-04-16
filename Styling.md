@@ -1,5 +1,3 @@
-# Styling
-
 When a consumer uses a component, providing style overrides for the component should not be a fragile guessing game. We should be able to easily tweak component styling and also create variants for subcomponents without a lot of complex effort that's bound to break later on.
 
 ## `getStyles` function
