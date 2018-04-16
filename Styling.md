@@ -1,4 +1,8 @@
+# Styling
+
 When a consumer uses a component, providing style overrides for the component should not be a fragile guessing game. We should be able to easily tweak component styling and also create variants for subcomponents without a lot of complex effort that's bound to break later on.
+
+## `getStyles` function
 
 A component consists of dom elements, or "areas". Each of the areas should be targetable for styling. The styling applied to each area may depend on the state of the component as well as the contextual theme settings. So, styling should be defined as a function of these inputs:
 
@@ -35,6 +39,7 @@ const getStyles = props => ({
 <MyComponent getStyles={ myStyleOverrides } />
 ```
 
+## `styled` Higher-Order Component
 Quite often, variants of a component which use the style must be created to abstract some customizations. A `styled` HOC is provided which can make creating variants simple:
 
 ```tsx
