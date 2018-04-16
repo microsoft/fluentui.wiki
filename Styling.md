@@ -1,3 +1,5 @@
+# Creating styles for Fabric components
+
 When a consumer uses a component, providing style overrides for the component should not be a fragile guessing game. We should be able to easily tweak component styling and also create variants for subcomponents without a lot of complex effort that's bound to break later on.
 
 ## `getStyles` function
@@ -72,8 +74,8 @@ class Comp extends React.Component {
 
 A component should consist of these files:
 
-* `ComponentName.props.ts` - The interfaces for the component. We separate these out for documentation reasons.
-* `ComponentName.base.tsx` - The unstyled component. This renders DOM structure and conrtains logic, MINUS styling opinions.
+* `ComponentName.types.ts` - The interfaces for the component. We separate these out for documentation reasons.
+* `ComponentName.base.tsx` - The unstyled component base. This renders DOM structure and conrtains logic, MINUS styling opinions. Should export ComponentNameBase.
 * `ComponentName.styles.ts` - Exports a `getStyles` function for the component which takes in `IComponentNameStyleProps` and returns `IComponentNameStyles`.
 
 Once these are defined, you can export the component which ties it all together:
@@ -87,9 +89,9 @@ Additionally, each component should have these:
 
 The idea is that components, especially reusable atomic components, should by default be exported unstyled. This gives us the flexibility to create variants.
 
-## ComponentName.props.ts changes
+## ComponentName.types.ts changes
 
-The props file should contain these 4 interfaces, in addition to any enums or consts externally required:
+The types file should contain these 4 interfaces, in addition to any type definitions, enums or consts externally required:
 
 1. **IComponentName** - The public method accessible through `componentRef`. This should include the `focus` method, as well as getters for important values like `checked` in the case the component will be referenced and the value may be read manually. Example:
 
