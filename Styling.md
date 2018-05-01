@@ -75,7 +75,7 @@ class Comp extends React.Component {
 A component should consist of these files:
 
 * [`ComponentName.types.ts`](#componentnametypests) - The interfaces for the component. We separate these out for documentation reasons.
-* [`ComponentName.base.tsx`](#componentnamebasetsx) - The unstyled component base. This renders DOM structure and conrtains logic, MINUS styling opinions.
+* [`ComponentName.base.tsx`](#componentnamebasetsx) - The unstyled component base. This renders DOM structure and contains logic, MINUS styling opinions.
 * [`ComponentName.styles.ts`](#componentnamestylests) - Exports a `getStyles` function for the component which takes in `IComponentNameStyleProps` and returns `IComponentNameStyles`.
 
 Once these are defined, you can export the component which ties it all together:
@@ -145,7 +145,7 @@ In the style interface, always refer to the root element using the name `root`, 
 
 ## ComponentName.base.tsx
 
-1. The component shoud be named `{ComponentName}Base`.
+1. The component should be named `{ComponentName}Base`.
 1. It should be decorated with the `customizable` decorator using `{ComponentName}Base` as the target name.
 1. It should use the `classNameFunction` helper to create a className generation function.
 1. It should use the `getClassNames` function to create classNames for each element with the need for a className.
@@ -272,7 +272,7 @@ render() {
 The test file should include:
 
 1. A snapshot test locking the component DOM structure down for the important states.
-1. Tests which simulate clicking on things, changing the state of the compoent, and validating things still work.
+1. Tests which simulate clicking on things, changing the state of the component, and validating things still work.
 
 [To top](#component-anatomy)
 
