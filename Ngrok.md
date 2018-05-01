@@ -31,6 +31,6 @@ There will be a link in your terminal like http://2c566507.ngrok.io which you ca
 If you open the link in the browser and you see a white screen that says **Invalid Host header** you simply need to explicitly declare the Host header in your `ngrok` command.
 
 ```
-ngrok http 4322 -host-header="localhost:4322"
+ngrok http --host-header=rewrite 4322
 ```
 
