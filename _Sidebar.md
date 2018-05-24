@@ -7,8 +7,7 @@
 * TypeScript notes
 
 ### Creating new components
-* Process guide
-* Component creation
+* [Setting Up Local Workspace](Setting-Up-Local-Workspace)
 * [Styling](Styling)
 * [Testing](Testing)
 * [Documenting](Using-markdown-for-Fabric-documentation)
