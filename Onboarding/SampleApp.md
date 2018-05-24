@@ -5,9 +5,12 @@ In this tutorial, let's build a simple React app with an Office UI Fabric React 
 
 ### Node.js and npm
 
-Install [Node.js and npm](https://nodejs.org/en/) if you haven't already installed in your machine. It is recommended you at least install node `version 4.x.x` and npm `version 3.x.x`.
+- Install **Node.js LTS 8** or greater from thes **[Node.js website](https://nodejs.org/en/)**.
+- Install **[Git](https://git-scm.com/)**.
+- For code editing we like **[Visual Studio Code ](https://code.visualstudio.com/)**
 
 >You can check your node and npm version by running `node -v` and `npm -v` respectively.
+
 
 ### create-react-app package
 
