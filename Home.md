@@ -22,7 +22,7 @@ Fabric React is a responsive, mobile-first collection of robust components desig
 
 ### Using Fabric React
 
-[Here is a step by step tutorial](SampleApp) on how to build a simple React app with an Office UI Fabric React component.
+[Here is a step by step tutorial](Sample-App) on how to build a simple React app with an Office UI Fabric React component.
 
 Integrating components into your project depends heavily on your setup. The recommended setup is to use a bundler such as Webpack which can resolve NPM package imports in your code and can bundle the specific things you import.
 
@@ -51,7 +51,7 @@ ReactDOM.render(
 
 ## Browser support
 
-Fabric React supports many commonly used browsers. See the [browser support doc](BrowserSupport) for more information.
+Fabric React supports many commonly used browsers. See the [browser support doc](Browser-Support) for more information.
 
 ## Server-side rendering
 
@@ -125,11 +125,11 @@ In Jest:
 
 ## Advanced usage
 
-For advanced usage including info about module vs. path-based imports, using an AMD bundler like Require, and deployment features, see our [advanced documentation](AdvancedUsage).
+For advanced usage including info about module vs. path-based imports, using an AMD bundler like Require, and deployment features, see our [advanced documentation](Advanced-Usage).
 
 ## Contribute to Fabric React
 
-Please take a look at our [contribution guidelines](Contributing) for more info. Also read [Contribute Bug fixes](BugFixes) and [Contribute New component](NewComponent).
+Please take a look at our [contribution guidelines](Contributing) for more info. Also read [Contribute Bug fixes](Bug-Fixes) and [Contribute New component](New-Component).
 
 ## Building the repo
 

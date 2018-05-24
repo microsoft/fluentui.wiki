@@ -12,7 +12,7 @@ This document describes how to setup your development environment and contribute
 
 ## Building
 
-If you do not wish to contribute chages to the **office-ui-fabric-react** project, please follow the instructions on the [README](../README.md) page. Else, keep reading.
+If you do not wish to contribute chages to the **office-ui-fabric-react** project, please follow the instructions on the [README](HOME) page. Else, keep reading.
 
 ## Creating your own fork
 

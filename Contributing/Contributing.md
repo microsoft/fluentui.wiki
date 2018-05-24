@@ -3,11 +3,11 @@
 
 Please use the following steps to contribute a new component or a bug fix to the Office UI Fabric project.
 
-* Setup your branch using instructions in [Git branch Setup](./Setup.md).
+* Setup your branch using instructions in [Git branch Setup](Setup).
 
-* Read [BugFix](./BugFixes.md) guide for preparing a bug fix and the [New Component](./NewComponent.md) guide for building a new component.
+* Read [BugFix](Bug-Fixes) guide for preparing a bug fix and the [New Component](New-Component) guide for building a new component.
 
-* Run `npm run change` and provide component details. Please read the [ChangeFiles](./ChangeFiles.md) document for more details on providing change instructions.
+* Run `npm run change` and provide component details. Please read the [Change-Files](Change-Files) document for more details on providing change instructions.
 
 * Push the changes to your remote branch.
 

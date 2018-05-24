@@ -12,9 +12,9 @@ These components are also used by third party developers building extensiblity c
 
 ## *Q. How do I get started with Office UI Fabric React?*
 
-Start with our [README](./README.md) document.
+Start with our [README](HOME) document.
 
-To create your first app using Office UI Fabric React read the [Sample App](./ghdocs/OnBoarding/SampleApp.md) document.
+To create your first app using Office UI Fabric React read the [Sample App](Sample-App) document.
 
 ## *Q. Where is the official website located?*
 
@@ -83,7 +83,7 @@ We have a very active community both outside and inside Microsoft. Please use th
 
 ## *Q. How do I contribute to Office UI Fabric React?*
 
-Start by reading our [Contributing](./ghdocs/Contributing/Contributing.md) document. Please point out any missing or incorrect details.
+Start by reading our [Contributing](Contributing) document. Please point out any missing or incorrect details.
 
 ## *Q. Can I become a part of the Fabric core team?*
 
@@ -97,21 +97,14 @@ We are very proactive and work hard to keep the outstanding pull request count l
 
 Please refer to the following documents.
 
-[**Contributing fixes and new components**](./ghdocs/Contributing/Contributing.md)
-
-[**Accessibility**](./ghdocs/BestPractices/Accessibility.md)
-
-[**Component Design**](./ghdocs/BestPractices/ComponentDesign.md)
-
-[**Styling**](./ghdocs/BestPractices/Styling.md)
-
-[**Theming**](./ghdocs/BestPractices/Theming.md)
-
-[**Testing**](./ghdocs/BestPractices/Testing.md)
-
-[**Advanced**](./ghdocs/BestPractices/Advanced.md)
-
-[**Browse Support**](./ghdocs/Testing/BrowserSupport.md)
+* [**Contributing fixes and new components**](Contributing)
+* [**Accessibility**](Accessibility)
+* [**Component Design**](Component-Design)
+* [**Styling**](Styling)
+* [**Theming**](Theming)
+* [**Testing**](Testing)
+* [**Advanced**](Advanced-Usage)
+* [**Browse Support**](Browser-Support)
 
 ## *Q. When and how does the issue Triage work?*
 
