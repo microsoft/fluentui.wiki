@@ -36,7 +36,6 @@
 * [mergeStyles reference](mergeStyles)
 * [Migration from 4.x to 5.x](Fabric5)
 * [SCSS to mergeStyles](SCSS-to-mergeStyles)
-* Coding conventions (coming soon)
 
 ### Useful Tools
 * [Ngrok - Share localhost](Ngrok)
