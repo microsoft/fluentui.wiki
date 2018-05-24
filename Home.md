@@ -7,18 +7,6 @@
 
 Fabric React is a responsive, mobile-first collection of robust components designed to make it quick and simple for you to create web experiences using the Office Design Language.
 
-## Contents
-
-- [Using Fabric React](#using-fabric-react)
-- [Browser support](#browser-support)
-- [Contribute to Fabric React](#contribute-to-fabric-react)
-- [Building the repo](#building-the-repo)
-- [Testing](#testing)
-- [Advanced usage](#advanced-usage)
-- [Advanced building tips](#advanced-building-tips)
-- [Licenses](#licenses)
-- [Changelog](#changelog)
-
 ### Using Fabric React
 
 [Here is a step by step tutorial](Sample-App) on how to build a simple React app with an Office UI Fabric React component.
