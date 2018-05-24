@@ -11,7 +11,7 @@
 * [Fixing Bugs](Bug-Fixes)
 * [Change Files](Change-Files)
 
-### Guidelines
+### Coding Guidelines
 * [Coding Style](Coding-Style)
 * [React Guidelines](React-Guidelines)
 * [TypeScript Guidelines](TypeScript-Guidelines)
