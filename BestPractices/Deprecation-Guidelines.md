@@ -14,7 +14,7 @@ An example PR following these steps can be found here:
 1. Optionally, temporarily comment out old prop to help find all uses throughout code base and change. Take care that as of writing some uses are not covered by TypeScript as part of build, such as some objects created in tests without type declaration and Screener tests in `apps/vr-tests`.
     - If you use VS Code, there is a task available to help aid called `Typescript (vr-tests) watch` which you can run via `Tasks -> Run Task`. You may have to rebuild occasionally to get the types reflected across packages correctly.
 1. Update components that consume property as needed to support both deprecated and new props.
-    - Be sure to consider other components that both use and extend the modified interface. If a component needed a change, there's a good chance it will also need to continue supporting the deprecated prop and should also have deprected tests.
+    - Be sure to consider other components that both use and extend the modified interface. If a component needed a change, there's a good chance it will also need to continue supporting the deprecated prop and should also have deprecated tests.
 1. Move deprecated prop to end of interface, update comments with deprecation description and add @deprecated.
 
     ```tsx
@@ -39,7 +39,11 @@ An example PR following these steps can be found here:
 1. warnDeprecations will most likely cause deprecated tests to fail, requiring mocking of warnDeprecations. Please make note to clear mock at end of tests as shown below.
 
     ```tsx
+    // Import statement for office-ui-fabric-react v5.X and earlier:
     import * as WarnUtil from '@uifabric/utilities/lib/warn';
+
+    // Import statement for office-ui-fabric-react v6.0 and later:
+    import * as WarnUtil from '@uifabric/utilities/lib-commonjs/warn';
 
     describe('MyTests', () => {
       beforeAll(() => {
