@@ -1,3 +1,6 @@
+
+## Ref Usage
+
 React exposes a special `ref` prop for components. If you use `ref` on an intrinsic elements such as divs or spans, React will give you a reference to the element, allowing you access to the public API for the elements.
 
 Using `ref` to access component public methods is more error prone:
@@ -6,7 +9,7 @@ Using `ref` to access component public methods is more error prone:
 
 2. Accessing the full component's public methods is probably not desirable. It isn't exactly intended to access `public render` or to allow the consumer to call `componentWillUnmount`, despite these being publicly exposed to React.
 
-# Consuming a component's public API
+### Consuming a component's public API
 
 There ARE limited cases where a component should expose a public API contract. Usually, things can be more declarative in React, but some scenarios which are perhaps easier to do imperatively are:
 
@@ -34,7 +37,7 @@ public componentDidMount() {
 }
 ```
 
-# In Fabric, extend `BaseComponent` to abstract resolving the componentRef
+### In Fabric, extend `BaseComponent` to abstract resolving the componentRef
 
 If your component extends `BaseComponent`, the `componentRef` will be auto-resolved for you and you just need to focus on exposing it in the prop typings.
 
@@ -55,4 +58,3 @@ public componentWillUnmount() {
   componentRef && componentRef(undefined);
 }
 ```
-

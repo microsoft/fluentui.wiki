@@ -3,8 +3,6 @@
 * [Create a simple app](Sample-App)
 * [The Fabric component](The-Fabric-Component)
 * [Using icons](Using-icons)
-* [Use componentRef instead of ref](Using-componentRef-instead-of-ref)
-* TypeScript notes (coming soon)
 
 ### Contributing
 * [CLA](CLA)
@@ -13,6 +11,11 @@
 * [Fixing Bugs](Bug-Fixes)
 * [Change Files](Change-Files)
 
+### Guidelines
+* [Coding Style](Coding-Style)
+* [React Guidelines](React-Guidelines)
+* [TypeScript Guidelines](TypeScript-Guidelines)
+    
 ### Creating New Components
 * [Setting Up Local Workspace](Setting-Up-Local-Workspace)
 * [Creating the Component](New-Components)
@@ -28,6 +31,7 @@
 * [Theming](Theming)
 
 ### References
+* [FAQ](FAQ)
 * [Browser Support](Browser-Support)
 * [mergeStyles reference](mergeStyles)
 * [Migration from 4.x to 5.x](Fabric5)

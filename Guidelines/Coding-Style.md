@@ -1,0 +1,98 @@
+
+## Use 2 spaces instead of tabs for indentation
+This aligns with the common practice in the open source JavaScript community.
+
+## Always surround conditionals and loops with curly braces
+### Good
+```javascript
+if (foo.length > 0) {
+  count+=1;
+}
+```
+
+### Bad
+```javascript
+if (foo.length > 0)
+  count+=1;
+```
+
+## Open curly braces always go on the same line as the code that requires the
+### Good
+```javascript
+if (foo.length > 0) {
+  count+=1;
+}
+```
+
+### Bad
+```javascript
+if (foo.length > 0)
+{
+  count+=1;
+}
+```
+
+## JSDoc
+Use [JSDoc](http://usejsdoc.org/about-getting-started.html) style comments for function, interfaces, enums, and classes. Be sure to include comments that describes the functionality of the function, interface, enum, or class.
+
+## Quoting
+Use single quotes for strings and JSX attributes.
+
+## Use camelCase when naming objects, functions, and instances.
+### Good
+```typescript
+const thisIsMyObject = {};
+function thisIsMyFunction() {}
+```
+
+## Use PascalCase only when naming constructors or classes.
+### Good
+```typescript
+class User {
+  constructor(options) {
+    this.name = options.name;
+  }
+}
+
+const good = new User({
+  name: 'yup',
+});
+```
+### Bad
+```typescript
+function user(options) {
+  this.name = options.name;
+}
+
+const bad = new user({
+  name: 'nope',
+});
+```
+## Use camelCase when you export-default a function. Your filename should be identical to your function's name
+```javascript
+function makeStyleGuide() {
+  // ...
+}
+
+export default makeStyleGuide;
+```
+
+## Use PascalCase when you export a constructor / class / singleton / function library / bare object / interface
+```javascript
+const AirbnbStyleGuide = {
+  es6: {
+  },
+};
+
+export default AirbnbStyleGuide;
+```
+## In modules with a single export, prefer default export over named export
+### Good
+```javascript
+export default function foo() {}
+```
+
+### Bad
+```javascript
+export function foo() {}
+```
