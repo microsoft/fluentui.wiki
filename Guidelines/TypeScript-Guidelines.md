@@ -8,7 +8,7 @@ Historically, the only way to create a variable in JavaScript was using the `var
 ```javascript
 function foo() {
   if (true) {
-  	var x = 3;
+    var x = 3;
   }
   console.log(x) // '3';
 }
@@ -16,8 +16,8 @@ function foo() {
 ES6 introduced `let` and `const`, which are block-scoped instead of function-scoped. The code below instead produces an error
 ```javascript
 function foo() {
-	if (true) {
-  	let x = 3;
+  if (true) {
+    const x = 3;
   }
   console.log(x); // 'x is not defined'
 }
@@ -28,11 +28,11 @@ It is often convenient to store state inside of a JavaScript object. Those comin
 
 ```typescript
 interface Person {
-    name: string;
-    age: number;
+  name: string;
+  age: number;
 }
 
-let myPerson: Person = { name : "David", age: 70 }
+const myPerson: Person = { name : "David", age: 70 };
 ```
 
 ### Use arrow functions instead of `bind`
@@ -41,7 +41,7 @@ let myPerson: Person = { name : "David", age: 70 }
 The `this` keyword in JavaScript has commonly been the source of many developer frustrations, particularly when trying to call functions within a class from a callback. To make sure that you are bound to the right `this`, developers have typically written code like this:
 
 ```javascript
-var onClick = this.callback.bind(this);
+const onClick = this.callback.bind(this);
 foo.addEventListener("click", onClick);
 ```
 
