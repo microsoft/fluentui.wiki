@@ -6,21 +6,21 @@ This aligns with the common practice in the open source JavaScript community.
 #### Good
 ```javascript
 if (foo.length > 0) {
-  count+=1;
+  count += 1;
 }
 ```
 
 #### Bad
 ```javascript
 if (foo.length > 0)
-  count+=1;
+  count += 1;
 ```
 
 ### Open curly braces always go on the same line as the code that requires the
 #### Good
 ```javascript
 if (foo.length > 0) {
-  count+=1;
+  count += 1;
 }
 ```
 
@@ -68,7 +68,8 @@ const bad = new user({
   name: 'nope',
 });
 ```
-### Use camelCase when you export-default a function. Your filename should be identical to your function's name
+### Use camelCase for functions. Your filename should be identical to your function's name (casing and all.)
+
 ```javascript
 function makeStyleGuide() {
   // ...
@@ -86,13 +87,18 @@ const AirbnbStyleGuide = {
 
 export default AirbnbStyleGuide;
 ```
-### In modules with a single export, prefer default export over named export
+### In modules with a single export, export both a default export and a named export.
+
+This allows you to import a function as a default, or, as a named entity.
+
 #### Good
 ```javascript
-export default function foo() {}
+export function foo() { ... }
+
+export default foo;
 ```
 
 #### Bad
 ```javascript
-export function foo() {}
+export default function foo() {}
 ```
