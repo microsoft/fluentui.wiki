@@ -79,8 +79,8 @@ Strive to provide type safety to your code by avoiding the use of the `any` keyw
 TypeScript has two mechanisms for declaring an array, which are shown below. We prefer the `[]` notation over the `Array` keyword since this aligns with the open source JavaScript community.
 
 ```typescript
-let list: number[] = [1, 2, 3]; // prefer this notation
-let list: Array<number> = [1, 2, 3];
+const list: number[] = [1, 2, 3]; // prefer this notation
+const list: Array<number> = [1, 2, 3];
 ```
 
 ### Use [`map`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map), [`reduce`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/reduce), [`filter`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/filter), and [`forEach`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/forEach) instead of loops
