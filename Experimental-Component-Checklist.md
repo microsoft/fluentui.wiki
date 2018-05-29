@@ -12,7 +12,7 @@
   * Are the prop descriptions consistent with other prop descriptions?
 * Are the examples inspiring, delightful, useful, straightforward?
   * Can you copy paste into a codepen? 
-* Are the features robust enough to delight? (are we missing basic fundamentals?
+* Are the features robust enough to delight? (are we missing basic fundamentals?)
 
 
 ## Checklist before graduating out of experiments
