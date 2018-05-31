@@ -1,3 +1,6 @@
+### What's new
+* [Fabric 6.0 release notes](Fabric-6-Release-Notes)
+
 ### Usage
 * [Configuring your environment](Configuring-your-environment)
 * [Create a simple app](Sample-App)
