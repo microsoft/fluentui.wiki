@@ -1,5 +1,3 @@
-# Office UI Fabric React 6.0 Release Notes
-
 Welcome to the 6.0 release of Office UI Fabric React. Version 6.0 is a mostly
 incremental release, but still has a few breaking changes that we wanted to
 get out as soon as possible. Primarily this release takes a min-bar dependency
