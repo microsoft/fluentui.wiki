@@ -9,4 +9,4 @@ Providing a CodePen exhibiting the issue you're seeing is the fastest way to get
 * [Fabric CodePen Template](https://codepen.io/FabricReact/)
 * [Fabric CodePen Examples](http://codepen.io/dzearing/pens/public/?grid_type=list)
 
-In addition, for each issue, please provide the information describe in the [issue template](https://github.com/OfficeDev/office-ui-fabric-react/blob/master/.github/ISSUE_TEMPLATE.md).
+In addition, for each issue, please provide the information described in the [issue template](https://github.com/OfficeDev/office-ui-fabric-react/blob/master/.github/ISSUE_TEMPLATE.md).
