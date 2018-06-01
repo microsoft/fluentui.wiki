@@ -7,6 +7,10 @@
 * [The Fabric component](The-Fabric-Component)
 * [Using icons](Using-icons)
 
+### Reporting Issues
+* [Overview](Reporting-Issues)
+* [Accessibility Troubleshooting](Accessibility-Troubleshooting)
+
 ### Contributing
 * [CLA](CLA)
 * [Overview](Contributing)
