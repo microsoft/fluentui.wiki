@@ -5,7 +5,7 @@
 
 2. Cross-test across browsers and between JAWS / NVDA / Narrator to narrow down issue between Fabric, Narrator and Edge. 
     * If the issue does not occur in all browsers for a given screen reader, the issue may be browser-related.
-    * If the issue does not occur for all screen readers, the issue may be screen-reader related.
+    * If the issue does not occur for all screen readers, the issue may be screen reader-related.
 
 3. Use auditing tools to validate implementation.
     * [Keros Accessibility Tools - Chrome Plugin](https://chrome.google.com/webstore/detail/keros-for-web-accessibili/pbjjkligggfmakdaogkfomddhfmpjeni)
