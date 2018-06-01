@@ -8,17 +8,17 @@
     * If the issue does not occur for all screen readers, the issue may be screen-reader related.
 
 3. Use auditing tools to validate implementation.
-    * [Keros Accessibility Tools](https://microsoft.sharepoint.com/teams/msenable/Pages/accessibility-tools.aspx)
+    * [Keros Accessibility Tools - Chrome Plugin](https://chrome.google.com/webstore/detail/keros-for-web-accessibili/pbjjkligggfmakdaogkfomddhfmpjeni)
     * Lighthouse (Chrome Dev Tools)
-        * Accessibile via `Chrome Dev Tools` -> `Audits` tab -> `Peform an audit...` -> `Accessibilty` check option -> `Run audit`.
-        * Reports can be saved locally and viewed using https://googlechrome.github.io/lighthouse/viewer2x/ 
+        * Accessible via `Chrome Dev Tools` -> `Audits` tab -> `Peform an audit...` -> `Accessibility` check option -> `Run audit`.
+        * Reports can be saved locally and viewed using [Lighthouse Viewer](https://googlechrome.github.io/lighthouse/viewer2x/). 
 
 ## Issue Reporting 
 
 ### Edge 
 1. Sign into https://issues.microsoftedge.com with your account.
 1. Check for a pre-existing issue, hit `Me too` under `Reports` on the issue if it exists. Otherwise, `Open new issue`. 
-1. Please provide the Windows build number (`Settings` > `System` > `About`) and branch if known, which screen readers replicate the issue, detailed steps to reproduce the issue, and a simplified test case, such as a JS Fiddle. 
+1. Please provide the Windows build number (`Settings` > `System` > `About`), which screen readers replicate the issue, detailed steps to reproduce the issue, and a simplified test case, such as a JS Fiddle. 
 
 ### Narrator 
 
