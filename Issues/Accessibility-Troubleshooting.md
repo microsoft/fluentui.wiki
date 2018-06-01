@@ -10,16 +10,15 @@
 3. Use auditing tools to validate implementation.
     * [Keros Accessibility Tools](https://microsoft.sharepoint.com/teams/msenable/Pages/accessibility-tools.aspx)
     * Lighthouse (Chrome Dev Tools)
-        * Accessibile via Chrome Dev Tools -> Audits Tab -> Accessibility 
+        * Accessibile via `Chrome Dev Tools` -> `Audits` tab -> `Peform an audit...` -> `Accessibilty` check option -> `Run audit`.
         * Reports can be saved locally and viewed using https://googlechrome.github.io/lighthouse/viewer2x/ 
 
 ## Issue Reporting 
 
 ### Edge 
-1. Verify that the issue is only happening in Microsoft Edge, as it may be a web dev issue or a Narrator issue.  
-1. If it’s only happening in MS Edge, sign into https://issues.microsoftedge.com with their Microsoft account (referring to public accounts, not Microsoft employee accounts) 
-1. Check for a pre-existing issue, hit “Me too” under “Reports” on the issue if it exists. Otherwise, “Open new issue” 
-1. Please provide the Windows build number (Settings > System > About) and branch if known, which screen readers replicate the issue, detailed steps to reproduce the issue, and a simplified test case, such as a JS Fiddle. 
+1. Sign into https://issues.microsoftedge.com with your account.
+1. Check for a pre-existing issue, hit `Me too` under `Reports` on the issue if it exists. Otherwise, `Open new issue`. 
+1. Please provide the Windows build number (`Settings` > `System` > `About`) and branch if known, which screen readers replicate the issue, detailed steps to reproduce the issue, and a simplified test case, such as a JS Fiddle. 
 
 ### Narrator 
 
