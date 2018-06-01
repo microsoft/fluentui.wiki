@@ -1,6 +1,6 @@
 ## Troubleshooting Issues
 
-Please consult the following troubleshooting guidelines to help categorize the issue you are seeing.
+Please consult the following troubleshooting guidelines to help categorize issues.
 * [Accessibility Troubleshooting](Accessibility-Troubleshooting)
 
 ## Creating Issues
