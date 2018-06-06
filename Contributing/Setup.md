@@ -84,7 +84,7 @@ Members on the **office-ui-fabric-react** core team will help merge your changes
 
 ## Merging upstream master into your fork master
 
-From time to time, your fork will get out of sync with the upstream remote. Use the following commands to get your fork up upto date.
+From time to time, your fork will get out of sync with the upstream remote. Use the following commands to get your fork up up to date.
 
 ```
 git fetch upstream
