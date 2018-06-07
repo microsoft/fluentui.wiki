@@ -8,7 +8,7 @@ This document describes how to setup your development environment and contribute
 - Install **Node.js LTS 8** or greater from thes **[Node.js website](https://nodejs.org/en/)**.
 - Install **[Git](https://git-scm.com/)**.
 - For code editing we like **[Visual Studio Code](https://code.visualstudio.com/)**
-  - If you use VSCode install the **[Prettier plugin](https://marketplace.visualstudio.com/items?itemName=esbenp.prettier-vscode)**
+  - If you use VSCode install we recommend the **[Prettier plugin](https://marketplace.visualstudio.com/items?itemName=esbenp.prettier-vscode)**
 - For Git branch management we like **[SourceTree](https://www.atlassian.com/software/sourcetree)**
 
 ## Building
