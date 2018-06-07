@@ -1,3 +1,8 @@
+### Auto formatting
+
+We use [Prettier](https://github.com/prettier/prettier) for keeping our code style consistent. You will not really have to worry about formatting your source code as prettier will take care of it for you. We ensure the code stays consistent by running Prettier as a pre-commit hook.
+
+> If you use VSCode you can use [this plugin](https://marketplace.visualstudio.com/items?itemName=esbenp.prettier-vscode) to help you run the formatter on save. If you don't use the plugin we still format the code as part of the pre-commit hook.
 
 ### Use 2 spaces instead of tabs for indentation
 This aligns with the common practice in the open source JavaScript community.
