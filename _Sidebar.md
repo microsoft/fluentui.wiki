@@ -27,6 +27,9 @@
 * [Setting Up Local Workspace](Setting-Up-Local-Workspace)
 * [Creating the Component](New-Components)
 * [Component Anatomy](Component-Anatomy)
+* [Styling](Component-Styling)
+* [Testing](Testing)
+* [Theming](Theming)
 * [Documenting](Using-markdown-for-Fabric-documentation)
 
 ### Best Practices
@@ -34,9 +37,6 @@
 * [Advanced Usage](Advanced-Usage)
 * [Component Design](Component-Design)
 * [Deprecation Guidelines](Deprecation-Guidelines)
-* [Styling](Styling)
-* [Testing](Testing)
-* [Theming](Theming)
 
 ### References
 * [FAQ](FAQ)
