@@ -26,6 +26,7 @@
 ### Creating New Components
 * [Setting Up Local Workspace](Setting-Up-Local-Workspace)
 * [Creating the Component](New-Components)
+* [Component Anatomy](Component-Anatomy)
 * [Documenting](Using-markdown-for-Fabric-documentation)
 
 ### Best Practices
