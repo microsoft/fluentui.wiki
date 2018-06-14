@@ -5,7 +5,7 @@ When a consumer uses a component, providing style overrides for the component sh
 A component consists of dom elements, or "areas". Each of the areas should be targetable for styling.
 
 ```tsx
-// Define styling, spit out styles for each area.
+// Define styling, split out styles for each area.
 const styles: IComponentStyles {
   root: { /* styles */ },
   child1: { /* styles */ },
@@ -16,7 +16,7 @@ const styles: IComponentStyles {
 The styling applied to each area may depend on the state of the component as well as the contextual theme settings. So you should also be able to define styles as a function of these inputs:
 
 ```tsx
-// Take in styling input, spit out styles for each area.
+// Take in styling input, split out styles for each area.
 function styles(props: IComponentStyleProps): IComponentStyles {
   return {
     root: { /* styles */ },
