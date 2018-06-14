@@ -67,8 +67,6 @@ export interface IComponentNameStyles {
 
 In the style interface, always refer to the root element using the name `root`, for predictability in styling.
 
-[To top](#component-anatomy)
-
 ## ComponentName.base.tsx
 
 1. The component should be named `{ComponentName}Base`.
@@ -112,8 +110,6 @@ export class ComponentName extends React.Component<...> {
 }
 ```
 
-[To top](#component-anatomy)
-
 ### ComponentName.styles.ts
 
 The styles file should export the `styles` function which takes in `IComponentNameStyleProps` and returns `IComponentNameStyles` (the default styling for the component.)
@@ -140,8 +136,6 @@ export const styles = (props: IComponentNameStyleProps): IComponentNameStyles =>
   })
 }
 ```
-
-[To top](#component-anatomy)
 
 ### ComponentName.tsx
 
