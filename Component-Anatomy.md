@@ -10,8 +10,8 @@ Once these are defined, you can export the component which ties it all together:
 
 Additionally, each component should have these:
 
-* [`ComponentName.checklist.ts`](#componentnamechecklistts) - A checklist status export which allows the documentation to render notes on what validation has been done on the component.
-* [`ComponentName.test.tsx`](#componentnametesttsx) - Unit tests for the component.
+* `ComponentName.checklist.ts` - A checklist status export which allows the documentation to render notes on what validation has been done on the component.
+* `ComponentName.test.tsx` - Unit tests for the component.
 
 The idea is that components, especially reusable atomic components, should by default be exported unstyled. This gives us the flexibility to create variants.
 
