@@ -100,7 +100,7 @@ Please refer to the following documents.
 * [**Contributing fixes and new components**](Contributing)
 * [**Accessibility**](Accessibility)
 * [**Component Design**](Component-Design)
-* [**Styling**](Styling)
+* [**Styling**](Component-Styling)
 * [**Theming**](Theming)
 * [**Testing**](Testing)
 * [**Advanced**](Advanced-Usage)
