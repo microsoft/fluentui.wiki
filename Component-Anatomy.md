@@ -13,8 +13,6 @@ Additionally, each component should have these:
 * `ComponentName.checklist.ts` - A checklist status export which allows the documentation to render notes on what validation has been done on the component.
 * `ComponentName.test.tsx` - Unit tests for the component.
 
-The idea is that components, especially reusable atomic components, should by default be exported unstyled. This gives us the flexibility to create variants.
-
 ## ComponentName.types.ts
 
 The types file should contain these 4 interfaces, in addition to any type definitions, enums or consts externally required:
@@ -109,6 +107,8 @@ export class ComponentName extends React.Component<...> {
   }
 }
 ```
+
+The idea is that components, especially reusable atomic components, should by default be exported unstyled. This gives us the flexibility to create variants.
 
 ### ComponentName.styles.ts
 
