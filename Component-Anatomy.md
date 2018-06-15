@@ -52,13 +52,13 @@ export interface IComponentNameStyleProps {
 }
 ```
 
-4. **IComponentNameStyles** The styles which apply to each area of the component. Each area should be listed here **required**, as an `IStyle`, with `root` always representing the root element of the component:
+4. **IComponentNameStyles** The styles which apply to each area of the component. Each area should be listed as an `IStyle`, with `root` always representing the root element of the component:
 
 ```tsx
 export interface IComponentNameStyles {
-  root: IStyle;
-  child1: IStyle;
-  child2: IStyle;
+  root?: IStyle;
+  child1?: IStyle;
+  child2?: IStyle;
   // etc.
 }
 ```
