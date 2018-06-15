@@ -8,7 +8,6 @@
     * If the issue does not occur for all screen readers, the issue may be screen reader-related.
 
 3. Use auditing tools to validate implementation.
-    * [Keros Accessibility Tools - Chrome Plugin](https://chrome.google.com/webstore/detail/keros-for-web-accessibili/pbjjkligggfmakdaogkfomddhfmpjeni)
     * Lighthouse (Chrome Dev Tools)
         * Accessible via `Chrome Dev Tools` -> `Audits` tab -> `Peform an audit...` -> `Accessibility` check option -> `Run audit`.
         * Reports can be saved locally and viewed using [Lighthouse Viewer](https://googlechrome.github.io/lighthouse/viewer2x/). 
