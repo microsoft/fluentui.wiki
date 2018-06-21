@@ -12,6 +12,10 @@
         * Accessible via `Chrome Dev Tools` -> `Audits` tab -> `Peform an audit...` -> `Accessibility` check option -> `Run audit`.
         * Reports can be saved locally and viewed using [Lighthouse Viewer](https://googlechrome.github.io/lighthouse/viewer2x/). 
 
+## References
+* [ARIA Role Definitions](https://www.w3.org/TR/wai-aria-1.1/#role_definitions) for determining component attribute behavior by component's `role` definition.
+* [ARIA Design Patterns](https://www.w3.org/TR/wai-aria-practices-1.1/#aria_ex) for specifying component behavior, such as navigation behavior.
+
 ## Issue Reporting 
 
 ### Edge 
