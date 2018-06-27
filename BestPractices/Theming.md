@@ -73,7 +73,7 @@ The theme itself gets passed to the component. As the theme changes, the state o
 This is the recommended path forward for new components, but it does have quite a learning curve.
 [todo: link to new documentation about conversion process]
 
-The `loadTheme()` call in the `styling` package will automatically invoke `loadTheme()` from `load-themed-styles` as well.
+The `loadTheme()` call in the `@uifabric/styling` package will automatically invoke `loadTheme()` from `load-themed-styles` as well.
 Thus, new environments should implement theming with the `styling` package regardless of whether they intend to do styles-in-code or styles with a CSS preprocessor.
 Additionally, the `styling` package contains logic for defining default and fallback values for certain theme slots.
 
