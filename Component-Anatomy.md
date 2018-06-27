@@ -25,7 +25,7 @@ export IComponentName {
 }
 ```
 
-2. **IComponentNameProps** - The props for the component. This should include the `componentRef` prop for accessing the public interface, the `theme` prop (which will be injected by the `@customizable` decorator), as well as the `styles` function.
+2. **IComponentNameProps** - The props for the component. This should include the `componentRef` prop for accessing the public interface, the `theme` prop (which will be injected by the `styled()` function), as well as the rendered `styles` function.
 
 Example:
 
@@ -68,7 +68,6 @@ In the style interface, always refer to the root element using the name `root`, 
 ## ComponentName.base.tsx
 
 1. The component should be named `{ComponentName}Base`.
-1. It should be decorated with the `customizable` decorator using `{ComponentName}Base` as the target name.
 1. It should use the `classNameFunction` helper to create a className generation function.
 1. It should use the `getClassNames` function to create classNames for each element with the need for a className.
 
@@ -76,8 +75,7 @@ Example:
 
 ```tsx
 import {
-  classNamesFunction,
-  customizable,
+  classNamesFunction
 } from '../../Utilities';
 import { IComponentNameProps } from './ComponentName.props';
 
@@ -87,7 +85,6 @@ const getClassNames = classNameFunction<IComponentNameStyleProps, IComponentName
  * ComponentName with no default styles.
  * [Use the `styles` API to add your own styles.](https://github.com/OfficeDev/office-ui-fabric-react/wiki/Styling)
  */
-@customizable('ComponentName', ['theme'])
 export class ComponentName extends React.Component<...> {
   public render() {
     const {
