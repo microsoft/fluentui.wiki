@@ -39,30 +39,6 @@ Until then the only option is to use semantic classNames to target these element
 }
 ```
 
-### Static Functions Do Not Work in a Decorated Class
-
-Part of the process of converting a component to MergeStyles is to add the @customizable decorator to the ComponentBase class to allow theming to work.  This will, unfortunately, break any usage of static functions.
-
-For example, the Layer component has a sibling component, LayerHost, that uses a static function from LayerBase.
-
-```js
-LayerBase.notifyHostChanged(this.props.id);
-```
-
-When LayerBase is using the @customizable decorator then the Class is no longer `LayerBase` but the outputted Class of `ComponentWithInjectedProps` which itself does not possess the static class **notifyHostChanged**, so you will get a *Not a Function* error.  There is a bug open [here](https://github.com/OfficeDev/office-ui-fabric-react/issues/3988).
-
-In the meantime there are two possible options:
-
-1. **Don't apply @customizable decorator** - This is not a good choice as we want to achieve global theme application.  However, in the example case of Layer, there are not actually any themeable styles - colors, fonts, etc - the component is just structural with a little bit of CSS to determine the layout. In this case, the @customizable decorator was skipped.
-
-1. **Convert static class functions to regular exported functions** - The difference between static class functions and regular exported functions is minimal with the big difference being how you handle the Class data so this should be possible to do, but could still be problematic.  Hopefully, this issue on Github will eliminate this soon.
-
-### Tests Fail
-
-The change in file structure and the @customizable decorator will make certain types of tests fail that might need tweaking to make sure the tests are still looking for the right Class.  Especially tests that don't fully mount the component to test a very specific case will likely fail. 
-
-For example using enzyme's `shallow()` function will no longer find the right class with **ComponentBase** nested inside or **Component** nested inside Customizable's **ComponentWithInjectedProps**. The common folder now contains a new helper function `shallowUntilTarget()` you can use instead. You can find the documentation on how to use `shallowUntilTarget()` [here](Testing#test-utilities--helpers).
-
 # Guidelines
 
 ## Component.types.ts
