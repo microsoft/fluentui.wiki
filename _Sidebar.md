@@ -36,6 +36,7 @@
 * [Accessibility](Accessibility)
 * [Advanced Usage](Advanced-Usage)
 * [Component Design](Component-Design)
+* [Component Usage](Component-Usage)
 * [Deprecation Guidelines](Deprecation-Guidelines)
 
 ### References
