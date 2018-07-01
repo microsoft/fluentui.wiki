@@ -275,6 +275,22 @@ class ItemComponent extends React.Component<...> {
 }
 ```
 
+## Adding the option to override the root DOM element
+
+Some components allow users to override the root DOM element that is rendered by the component. Our `<Link />` component is one of these. The user can provide an `as` prop to specify the root element.
+
+When designing your components you can chose to allow the user to do the same. 
+
+Your component should render a _default_ element but render the component passed through the `as` prop instead when it is provided. An example of such a component could be.
+
+```tsx
+function MyLink({ as = 'a', text = 'Hello' }) {
+  return (
+    <props.a></props.a>
+  );
+}
+```
+
 ## Extend from BaseComponent instead of React.Component in most cases.
 
 In the common folder, there exists a BaseComponent class. For simple components, it may be unnecessary to use.
