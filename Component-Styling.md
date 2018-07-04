@@ -83,10 +83,10 @@ const MyComponentVariant = styled(
 );
 ```
 
-Within the component implementation, when we need to convert these styles into class names, we will use a helper called `classNameFunction` to create a memoized function which can translate the style objects into strings:
+Within the component implementation, when we need to convert these styles into class names, we will use a helper called `classNamesFunction` to create a memoized function which can translate the style objects into strings:
 
 ```tsx
-const getClassNames = classNameFunction<ICompStyleProps, ICompStyles>();
+const getClassNames = classNamesFunction<ICompStyleProps, ICompStyles>();
 
 class Comp extends React.Component {
   public render(): JSX.Element {
