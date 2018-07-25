@@ -73,7 +73,7 @@ const styles = props => ({
 Quite often, variants of a component which use the style must be created to abstract some customizations. A `styled` HOC is provided which can make creating variants simple:
 
 ```tsx
-import { styled } from 'office-ui-fabric-react/lib/Styling';
+import { styled } from 'office-ui-fabric-react/lib/Utilities';
 import { styles } from './MyComponentVariant.styles';
 
 const MyComponentVariant = styled(
