@@ -1,13 +1,10 @@
 - [Creating A Styleable Component](#creating-a-styleable-component)
   * [Component.types.ts](#componenttypests)
-    
   * [Component.base.ts](#componentbasets)
   * [Component.ts](#componentts)
 - [Using A Styleable Component](#using-a-styleable-component)
   * [`styles` prop](#-styles--prop)
-    
   * [Styling best practices](#styling-best-practices)
-   
 - [Moving styles from scss to ts](#moving-styles-from-scss-to-ts)
   * [ClassNames logic](#classnames-logic)
   * [mixins and includes](#mixins-and-includes)
