@@ -21,9 +21,6 @@
 - [Footnotes](#footnotes)
   * [Common Fabric Snippets](#common-fabric-snippets)
   * [Motivations for moving away from SCSS](#motivations-for-moving-away-from-scss)
-    + [We can't register classes dynamically](#we-can-t-register-classes-dynamically)
-    + [Bundle size and css loading heft with scss](#bundle-size-and-css-loading-heft-with-scss)
-    + [Constant battle with specificity](#constant-battle-with-specificity)
 
 # Creating A Styleable Component
 
