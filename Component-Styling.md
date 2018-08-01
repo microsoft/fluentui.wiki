@@ -57,7 +57,7 @@ Pick< IComponentProps, 'className' | 'disabled' | 'required'>
 
 ### IComponentStyles
 
-* All IComponentStyles are required, but when using `styled` prop you will be able to pass a partial
+* All IComponentStyles are required, but when using `styles` prop you will be able to pass a partial
 
 ```js
 root: IStyle;
