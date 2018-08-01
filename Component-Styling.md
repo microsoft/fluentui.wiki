@@ -1,32 +1,136 @@
-When a consumer uses a component, providing style overrides for the component should not be a fragile guessing game. We should be able to easily tweak component styling and also create variants for subcomponents without a lot of complex effort that's bound to break later on.
+- [Creating A Styleable Component](#creating-a-styleable-component)
+  * [Component.types.ts](#componenttypests)
+    + [IComponentProps](#icomponentprops)
+    + [IComponentStyleProps](#icomponentstyleprops)
+    + [IComponentStyles interface](#icomponentstyles-interface)
+  * [Component.base.ts](#componentbasets)
+  * [Component.ts](#componentts)
+- [Using A Styleable Component](#using-a-styleable-component)
+  * [`styles` prop](#-styles--prop)
+    + [Object based Styling](#object-based-styling)
+    + [Function based Styling](#function-based-styling)
+  * [Styling best practices](#styling-best-practices)
+    + [Put selectors last](#put-selectors-last)
+    + [font-size-x variables](#font-size-x-variables)
+    + [Focus rectangles](#focus-rectangles)
+- [Moving styles from scss to ts](#moving-styles-from-scss-to-ts)
+  * [ClassNames logic](#classnames-logic)
+  * [mixins and includes](#mixins-and-includes)
+- [Common Roadblocks](#common-roadblocks)
+  * [Applying a Style Set to a Sub-component That Already Has a Root Style Set](#applying-a-style-set-to-a-sub-component-that-already-has-a-root-style-set)
+- [Footnotes](#footnotes)
+  * [Common Fabric Snippets](#common-fabric-snippets)
+  * [Motivations for moving away from SCSS](#motivations-for-moving-away-from-scss)
+    + [We can't register classes dynamically](#we-can-t-register-classes-dynamically)
+    + [Bundle size and css loading heft with scss](#bundle-size-and-css-loading-heft-with-scss)
+    + [Constant battle with specificity](#constant-battle-with-specificity)
+
+# Creating A Styleable Component
+
+## Component.types.ts
+Our CSS-in-JS approach introduces two new types of interfaces to your types file, and adds a couple props to IComponentProps:
+
+- IComponentStyleProps: These are the props passed into your styling function that can affect the returned styles. i.e. theme, disabled, required etc
+- IComponentStyles: These are the styles areas that our style function will return
+- styles prop is added to IComponentProps. It accepts either an object or function that returns an object of IComponentStyles. The props passed into the function are IComponentStyleProps
+- theme prop needs to be added to your interface so that it can be passed through as a styleprop
+
+
+### IComponentProps
+
+```js
+styles?: IStyleFunctionOrObject<IComponentStyleProps, IComponentStyles>;
+theme?: ITheme;
+```
+### IComponentStyleProps
+```js
+theme: ITheme; // note that this is required
+className?: string;
+hasCertainState: boolean;
+somePropThatDrivesDesign: IComponentVariants;
+```
+
+Props that are common with the IComponentProps interface can also be Picked from the interface
+```
+Pick< IComponentProps, 'className' | 'disabled' | 'required'>
+```
+
+### IComponentStyles interface
+
+* All IComponentStyles are required, but when using `styled` prop you will be able to pass a partial
+
+```js
+root: IStyle;
+text: IStyle;
+someContainer: IStyle;
+subComponentStyles: {
+  label: IStyleFunctionOrObject<any, any>; // these any's will go away once we're able to start using TS2.9.2 features
+  button: IStyleFunctionOrObject<any, any>;
+}
+```
+## Component.base.ts
+
+Within the component implementation, when we need to convert these styles into class names, we will use a helper called `classNamesFunction` to create a memoized function which can translate the style objects into strings:
+
+```tsx
+const getClassNames = classNamesFunction<IComponentStyleProps, IComponentStyles>();
+
+class Comp extends React.Component {
+  public render(): JSX.Element {
+    const { styles, theme } = this.props;
+    const classNames = getClassNames(styles, theme, { /* style props */ });
+
+    return (
+      <div className={ classNames.root }>...</div>
+    );
+  }
+}
+```
+
+## Component.ts
+
+Our exported components are nothing more than base components with a default `styles` prop. Using the `styled` helper function we are able to export a fully styled component that will still be able to accept a new `styles` prop that will simply be mixed on top of the default one.
+
+The `styled` function is a public export, as are our base components. This means that you can create completely custom styled components that will be functionally identical to those coming from Fabric.
+
+```tsx
+import { styled } from 'office-ui-fabric-react/lib/Utilities';
+import { styles } from './MyComponentVariant.styles';
+
+const MyComponentVariant = styled(
+  MyComponent,
+  styles
+  })
+);
+```
+
+
+# Using A Styleable Component
+
+Unlike a `style` prop that only applies styles to the root component, the `styles` prop allows you to control the styling of every part of a component. The root, the children, and even sub components. You can use this for one off component customizations, or you can create a brand new component with these custom styles. In fact, all of the variants in Fabric are just components built by passing in different values for `styles`.
 
 ## `styles` prop
 
 A component consists of dom elements, or "areas". Each of the areas should be targetable for styling.
 
+### Object based Styling
+
 ```tsx
 // Define styling, split out styles for each area.
 const styles: IComponentStyles {
   root: { /* styles */ },
-  child1: { /* styles */ },
+  child1: ['className', { /* styles */ }],
   child2: { /* styles */ }
+  subComponentStyles: {
+    subComponent: {
+      root: { /* styles */ },
+      child1: { /* styles */ },
+    }
+  }
 }
 ```
 
-The styling applied to each area may depend on the state of the component as well as the contextual theme settings. So you should also be able to define styles as a function of these inputs:
-
-```tsx
-// Take in styling input, split out styles for each area.
-function styles(props: IComponentStyleProps): IComponentStyles {
-  return {
-    root: { /* styles */ },
-    child1: { /* styles */ },
-    child2: { /* styles */ }
-  };
-}
-```
-
-With this in mind, let's make `styles` an optional prop to the component. Now style overrides can be applied as an object of targeting styles:
+__Example__
 
 ```tsx
 const theme = getTheme();
@@ -48,7 +152,32 @@ const styles = {
 };
 ```
 
-Or in a functional way that can be conditionalized depending on the component state
+### Function based Styling
+
+The styling applied to each area may depend on the state of the component as well as the contextual theme settings. So you should also be able to define styles as a function of these inputs:
+
+```tsx
+// Take in styling input, split out styles for each area.
+const styles = (props: IComponentStyleProps): IComponentStyles => {
+  return {
+    root: { /* styles */ },
+    child1: ['className', { /* styles */ }],
+    child2: ['className', props.someBoolean && { /* styles */ }],
+    subComponentStyles: {
+      subComponent: (subProps:ISubComponentStyleProps) => {
+        const { theme, disabled, hasBoolean } = props; // parent props are available in subComponents
+        const { required, hasOtherBoolean } = subProps;
+        return ({
+          root: { /* styles */ },
+          child1: { /* styles */ },
+        });
+      }
+    }
+  };
+}
+```
+
+__Example__
 
 ```tsx
 const styles = props => ({
@@ -69,113 +198,30 @@ const styles = props => ({
 
 ```
 
-## `styled` Higher-Order Component
-Quite often, variants of a component which use the style must be created to abstract some customizations. A `styled` HOC is provided which can make creating variants simple:
 
-```tsx
-import { styled } from 'office-ui-fabric-react/lib/Utilities';
-import { styles } from './MyComponentVariant.styles';
+## Styling best practices
 
-const MyComponentVariant = styled(
-  MyComponent,
-  styles
-  })
-);
-```
+### Put selectors last
 
-Within the component implementation, when we need to convert these styles into class names, we will use a helper called `classNamesFunction` to create a memoized function which can translate the style objects into strings:
+While the order of properties generally doesn't matter (alphabetical is a fair default if you have no other preference), the `selectors` property should come last. This improves readability by preventing a single property from 'hiding' below a large `selectors` property.
 
-```tsx
-const getClassNames = classNamesFunction<ICompStyleProps, ICompStyles>();
-
-class Comp extends React.Component {
-  public render(): JSX.Element {
-    const { styles, theme } = this.props;
-    const classNames = getClassNames(styles, { /* style props */ });
-
-    return (
-      <div className={ classNames.root }>...</div>
-    );
+```js
+element: {
+  color: 'blue',
+  margin: 0,
+  overflow: 'inherit',
+  padding: 0,
+  textOverflow: 'inherit',
+  selectors: {
+    '&:hover': {
+      color: 'red',
+      margin: 10
+    }
   }
 }
 ```
 
-## Customizable sub-component styling
-
-The component may also intend to provide customized styling for nested components. For example, a `CommandBar` component may want to render `CommandBarButton` components, which may take in their own styles.
-
-The recommended approach is to avoid exposing the individual `CommandBarButton` props at the `CommandBar` layer. Instead, expose a way to provide an alternative component for the `CommandBarButton` using the `as` prop convention. This lets the caller create their own `CommandBarButton` variant and use it within the `CommandBar`. It also opens up other scenarios such as providing additional default props on the sub-component, or replacing it completely.
-
-In the `CommandBar` case, we would expose an optional `buttonAs` prop. This would allow the consumer to make a `CommandBar` variant which renders red `CommandBarButton` components:
-
-```
-const RedButton = styled(CommandBarButton, { root: background: 'red' });
-
-render() {
-  return <CommandBar buttonAs={ RedButton } ... />
-```
-
-Additionally this "CommandBar with red buttons" scenario could be abstracted as its own component, by passing in the 3rd optional param to `styled`, which lets the caller provide new default prop values:
-
-```
-const RedCommandBar = styled(CommandBar, undefined, { buttonAs: RedCrumb });
-
-render() {
-  return <RedCommandBar ... />
-}
-```
-
-[To top](#component-anatomy)
-
-### ComponentName.test.tsx
-
-The test file should include:
-
-1. A snapshot test locking the component DOM structure down for the important states.
-1. Tests which simulate clicking on things, changing the state of the component, and validating things still work.
-
-[To top](#component-anatomy)
-
-## Moving styles from scss to ts
-
-Basic conversion just means copying styles from scss into ts, making prop names camelCased instead of kebab-cased, and stringifying everything except for pixel values.
-
-In addition, all static classnames embedded within the tsx file inside of the `css` helper function calls can now move into the styles file.
-
-Styles in scss:
-```css
-.list {
-  white-space: nowrap;
-  padding: 0;
-  margin: 0;
-  display: flex;
-  align-items: stretch;
-}
-```
-
-Converted to ts:
-```ts
-list: [
-  'ms-Breadcrumb-list',
-  {
-    whiteSpace: 'nowrap',
-    padding: 0,
-    margin: 0,
-    display: 'flex',
-    alignItems: 'stretch'
-  }
-],
-```
-
-Some scss special cases:
-
-### mixins and includes
-
-Sass mixins are simply an informal way of using functions. Translating them into actual javascript, where you can reuse and import/export them, is really easy.
-
-If you find some fabric-core mixins are missing, consider adding them to the `@uifabric/styling` package if they are highly reusable. However keep in mind that the PLT1 bundle size WILL be affected, so do this sparingly only for very common things.
-
-## font-size-x variables
+### font-size-x variables
 
 Use typesafe enums instead of the sass variables:
 
@@ -230,24 +276,161 @@ return ({
 })
 ```
 
+# Moving styles from scss to ts
 
-# Footnotes: Motivations for moving away from SCSS
+Basic conversion just means copying styles from scss into ts, making prop names camelCased instead of kebab-cased, and stringifying everything except for pixel values.
+
+In addition, all static classnames embedded within the tsx file inside of the `css` helper function calls can now move into the styles file.
+
+Styles in scss:
+```css
+.list {
+  white-space: nowrap;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  align-items: stretch;
+}
+```
+
+Converted to ts:
+```ts
+list: [
+  'ms-Breadcrumb-list',
+  {
+    whiteSpace: 'nowrap',
+    padding: 0,
+    margin: 0,
+    display: 'flex',
+    alignItems: 'stretch'
+  }
+],
+```
+
+Some scss special cases:
+
+## ClassNames logic
+
+Any logic for determining a component or element's classNames should reside in the Component.styles.ts file. This may mean getting rid of a few utility/state classNames in favor of props to add styles in conditionally.
+
+Example - This sass block has a few syntax specifics and a state className to change styles, and the component combined it with the className `ms-Check`. We need the component to only call one className `className={ classNames.root }`:
+
+```scss
+.root {
+  line-height: 1;
+  height: $checkBoxHeight;
+
+  &:before {
+    content: '';
+    background: $bodyBackgroundColor;
+  }
+
+  &.rootIsChecked:before {
+    background: $ms-color-themePrimary;
+    @include high-contrast {
+      background: Window;
+    }
+  }
+}
+```
+
+Here is what the resulting conversion should look like:
+
+```js
+root: [
+      'ms-Check', // Add in the className you want as a string
+
+      { // Open your styles block
+        lineHeight: '1',
+        height: checkBoxHeight, // checkBoxHeight comes from IComponentStyleProps but is set to a default value in the prop deconstructor.
+
+        selectors: {
+          '&:before': {
+            content: '""',
+            background: props.theme.semanticColors.bodyBackground,
+          }
+        }
+      },
+
+      checked && [ // checked comes from IComponentStyleProps as a boolean.
+        'is-checked',
+        {
+          selectors: {
+            '&:before': {
+              background: props.theme.palette.themePrimary,
+              selectors: {
+                [HighContrastSelector]: { // Styling library contains many useful replacements for old mixins.
+                  background: 'Window'
+                }
+              }
+            }
+          }
+        },
+      ],
+      props.className
+    ],
+```
+
+## mixins and includes
+
+Sass mixins are simply an informal way of using functions. Translating them into actual javascript, where you can reuse and import/export them, is really easy.
+
+If you find some fabric-core mixins are missing, consider adding them to the `@uifabric/styling` package if they are highly reusable. However keep in mind that the PLT1 bundle size WILL be affected, so do this sparingly only for very common things.
+
+
+
+
+# Common Roadblocks
+
+## Applying a Style Set to a Sub-component That Already Has a Root Style Set
+
+When applying style sets in a component (e.g. Nav) to a sub-component (e.g. ActionButton) which already has a root style set you will run into an issue using a `$` selector on the item like:
+
+```js
+'$link:hover &': {
+     color: blue
+}
+```
+The conflict happens because it's root style set would normally be applied to a class like **root-###**, but being applied as `link` inside the Nav component applies that style set to **link-###** class name. Styles applied using this `$` selector syntax do not render out. This is an open bug [here](https://github.com/OfficeDev/office-ui-fabric-react/issues/4138).
+
+Until then the only option is to use semantic classNames to target these elements.
+
+```js
+'.ms-Link:hover &': {
+     color: blue
+}
+```
+
+
+# Footnotes
+
+## Common Fabric Snippets
+
+There is a helpful VSCode extension containing snippets of commonly used Fabric and mergeStyles code here:
+https://marketplace.visualstudio.com/items?itemName=jordanjanzen.office-ui-fabric-react-snippets.
+
+You can also install it from the Extensions panel in VSCode.
+
+The extension readme has instructions on how to use it, but the snippets do assume a few things so it's best to review after use and make sure to remove any unnecessary code or move it into the appropriate places.
+
+
+## Motivations for moving away from SCSS
 
 SCSS a build time process of expanding a high level css-like language into raw css. Our pipeline to load the raw css goes through a javascript conversion process and gets loaded on the page via a javascript library called `load-themed-styles`. Effectively, we have a complex build process which takes rules, converts them into JavaScript, and loads them dynamically.
 
 This process is complicated and adds a number of limitations.
 
-## We can't register classes dynamically
+### We can't register classes dynamically
 
 Scenarios like "make this area of the screen use a different theme" become really complicated if build time is the only time for evaluations.
 
-## Bundle size and css loading heft with scss
+### Bundle size and css loading heft with scss
 
 If a button has 20 different possible states, using scss you must load the css for all 20 of the states pre-emptively, so you end up loading way more rules than you will ever actually use. There is no "plt1 styles vs delay loaded styles". The best you can do is to partition your css to specific modules, and delay load the modules. But in this model, you will still preempt loading a lot of rules that aren't used.
 
 Sass also encourages "mixins" as a way to have one definition of styles that can be used in multiple places. This completely fights against bundle size, since mixins simply stamp duplicates copies of the same rules wherever they're used, resulting in bloated (but highly compressible) style definitions. The compression helps but all of this could be avoided by using a different approach to defining our styling.
 
-## Constant battle with specificity
+### Constant battle with specificity
 
 Perhaps the most difficult thing to resolve is css specificity. Countless hacks have been implemented to "slightly tweak" styling of a thing in a particular context. If your rule is equally specific as an existing rule, you have a race condition; last one to register wins, resulting in hacks that only work sometimes. And even if your rule is more specific than an existing rule, there are no gates that can catch an existing rule being changed to be more specific later, resulting in breaking the workarounds.
 
