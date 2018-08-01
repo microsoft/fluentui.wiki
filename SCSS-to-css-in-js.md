@@ -1,22 +1,4 @@
-## Conversion Process
 
-As we are converting components over to mergeStyles we have come to the realization that it's just too much work to do the entire conversion in one PR. After working with a few folks on our team it's clear that when we are working on the conversion we should follow the below process. 
-
-### Pull Requests 
-
-To make life easier for folks reviewing our pull requests we need to break up the conversion into three separate parts. 
-
-#### Part One 
-
-We want to build out the mergeStyles scaffolding for each component, move the main component logic and styles to ComponentName.base.tsx and open a pull request for review before even worrying about converting the SCSS to mergeStyles.  
-
-#### Part Two 
-
-This part is a bit optional but if the component has either deeply nested styles or misuse of global styles, it should be cleaned up in this step and a PR should be opened. 
-
-#### Part Three 
-
-Convert all styles to mergeStyles and open a PR. At this point, the component accepts mergeStyles and SCSS and now we need to convert over styles and remove the old SCSS file. 
 
 ## Common Roadblocks
 
@@ -43,9 +25,38 @@ Until then the only option is to use semantic classNames to target these element
 
 ## Component.types.ts
 
+### IComponentProps
+
+```js
+styles?: IStyleFunctionOrObject<IComponentStyleProps, IComponentStyles>;
+theme?: ITheme; 
+```
+### IComponentStyleProps
+```js
+theme: ITheme; // note that this is required
+className?: string;
+hasCertainState: boolean;
+somePropThatDrivesDesign: IComponentVariants;
+```
+
+Props that are common with the IComponentProps interface can also be Picked from the interface
+```
+Pick< IComponentProps, 'className' | 'disabled' | 'required'>
+```
+
 ### IComponentStyles interface
 
-* The properties in this interface should all be required. E.g. `root: IStyle;` and not `root?: IStyle;`
+* All IComponentStyles are required, but when using `styled` prop you will be able to pass a partial
+
+```js
+root: IStyle;
+text: IStyle;
+someContainer: IStyle;
+subComponentStyles: {
+  label: IStyleFunctionOrObject<any, any>; // these any's will go away once we're able to start using TS2.9.2 features
+  button: IStyleFunctionOrObject<any, any>;
+}
+```
 
 ## ClassNames logic
 
