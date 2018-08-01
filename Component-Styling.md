@@ -1,18 +1,13 @@
 - [Creating A Styleable Component](#creating-a-styleable-component)
   * [Component.types.ts](#componenttypests)
-    + [IComponentProps](#icomponentprops)
-    + [IComponentStyleProps](#icomponentstyleprops)
-    + [IComponentStyles](#icomponentstyles)
+    
   * [Component.base.ts](#componentbasets)
   * [Component.ts](#componentts)
 - [Using A Styleable Component](#using-a-styleable-component)
   * [`styles` prop](#-styles--prop)
-    + [Object based Styling](#object-based-styling)
-    + [Function based Styling](#function-based-styling)
+    
   * [Styling best practices](#styling-best-practices)
-    + [Put selectors last](#put-selectors-last)
-    + [font-size-x variables](#font-size-x-variables)
-    + [Focus rectangles](#focus-rectangles)
+   
 - [Moving styles from scss to ts](#moving-styles-from-scss-to-ts)
   * [ClassNames logic](#classnames-logic)
   * [mixins and includes](#mixins-and-includes)
