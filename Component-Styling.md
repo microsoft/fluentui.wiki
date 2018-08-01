@@ -2,7 +2,7 @@
   * [Component.types.ts](#componenttypests)
     + [IComponentProps](#icomponentprops)
     + [IComponentStyleProps](#icomponentstyleprops)
-    + [IComponentStyles interface](#icomponentstyles-interface)
+    + [IComponentStyles](#icomponentstyles)
   * [Component.base.ts](#componentbasets)
   * [Component.ts](#componentts)
 - [Using A Styleable Component](#using-a-styleable-component)
@@ -55,7 +55,7 @@ Props that are common with the IComponentProps interface can also be Picked from
 Pick< IComponentProps, 'className' | 'disabled' | 'required'>
 ```
 
-### IComponentStyles interface
+### IComponentStyles
 
 * All IComponentStyles are required, but when using `styled` prop you will be able to pass a partial
 
