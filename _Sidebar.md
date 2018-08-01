@@ -44,7 +44,6 @@
 * [Browser Support](Browser-Support)
 * [mergeStyles reference](mergeStyles)
 * [Migration from 4.x to 5.x](Fabric5)
-* [SCSS to mergeStyles](SCSS-to-mergeStyles)
 
 ### Useful Tools
 * [Ngrok - Share localhost](Ngrok)
