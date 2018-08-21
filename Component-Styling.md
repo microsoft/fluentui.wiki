@@ -131,9 +131,12 @@ const styles = {
       selectors: {
         ':hover': {
           background: theme.palette.themeSecondary,
-        }
+        },
         '&.isExpanded': {
             display: 'block'
+        },
+        '&:hover .childElement': {
+            color: 'white' 
         }
       }
     }
