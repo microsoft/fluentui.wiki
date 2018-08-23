@@ -42,7 +42,7 @@ your `jest.config.js`:
 
 ```js
   moduleNameMapper: {
-    'office-ui-fabric-react/lib/': 'office-ui-fabric-react/lib-commonjs/'
+    'office-ui-fabric-react/lib/(.*)$': 'office-ui-fabric-react/lib-commonjs/$1'
   },
 ```
 
