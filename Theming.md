@@ -1,5 +1,3 @@
-# Theming
-
 This document describes theming at a high level. For low level technical details, follow the links.
 
 
