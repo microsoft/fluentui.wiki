@@ -1,5 +1,6 @@
 ### What's new
 * [Fabric 6.0 release notes](Fabric-6-Release-Notes)
+* [Rush 5 change notes](Rush-5-Change-Notes)
 
 ### Usage
 * [Configuring your environment](Configuring-your-environment)
