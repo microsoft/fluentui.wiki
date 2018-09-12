@@ -1,5 +1,6 @@
 ### What's new
 * [Fabric 6.0 release notes](Fabric-6-Release-Notes)
+* [Portals](Portals)
 * [Rush 5 change notes](Rush-5-Change-Notes)
 
 ### Usage
