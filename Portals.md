@@ -1,8 +1,8 @@
 `Layer` previously (< OUFR v6.66.0) used React's `unstable_renderSubtreeIntoContainer`, which will [soon be removed](https://github.com/facebook/react/issues/10143). Additionally, it's incompatible with React 16 Context and has hampered our efforts to evolve theming with Layered components. As a result, we've had to prioritize reintroducing React portals use in `Layer`.
 
-[React Portals](https://reactjs.org/docs/portals.html) introduced in [OUFR v6.66.0](https://github.com/OfficeDev/office-ui-fabric-react/releases/tag/office-ui-fabric-react_v6.66.0) more accurately respect virtual hierarchy in allowing events to bubble up and trickle down as well as in processing mouse behavior. I've reintroduced `Layer`'s use of React portals with event blocking added to more closely simulate `Layer`'s existing behavior. Event bubbling is controlled via a new `Layer` prop `eventBubblingEnabled` and is disabled by default for backwards compatibility. 
+[React Portals](https://reactjs.org/docs/portals.html) introduced in [OUFR v6.66.0](https://github.com/OfficeDev/office-ui-fabric-react/releases/tag/office-ui-fabric-react_v6.66.0) more accurately respect virtual hierarchy in allowing events to bubble up and trickle down as well as in processing mouse behavior. `Layer`'s use of React portals has been implement with event blocking added to more closely simulate `Layer`'s previous behavior. Event bubbling is controlled via a new `Layer` prop `eventBubblingEnabled` and is disabled by default for backwards compatibility. 
 
-However, portals and this PR do introduce a couple of known behavior changes regarding the following events:
+However, React portals do introduce a couple of known behavior changes regarding the following events. These behavioral changes will affect both app code and components that have any portals as part of their hierarchy.
  * Capture events
  * `onMouseEnter` / `onMouseLeave`
 
