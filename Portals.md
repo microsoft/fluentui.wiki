@@ -32,9 +32,11 @@ If you have app or component code with capture or `onMouseEnter` / `onMouseLeave
 
 `Layer` can capture events that bubble up and prevent them from traversing up the hierarchy. However, capture events trickle down and cannot be easily blocked or controlled by `Layer`. Since Portals more accurately respect virtual hierarchy, capture events will now trickle down through content to any components contained in the `Layer`. (This didn't happen with old Layer because these events just traversed directly to the Layer subtree attached to root.) 
 
+![image](https://user-images.githubusercontent.com/26070760/45439777-914a7080-b66f-11e8-8c9d-db95bfe382ba.png)
+
 The effect is that when any of the components listed above are interacted with, existing capture handlers in their ancestors will now fire when they haven't previously. In cases where this causes undesired behavior, a `utilities` helper `portalContainsElement` was added to help work around this specific example:
 
-For example, one case of undesired behavior in Fabric was in the `BaseButton` component. This new utility was used to properly manage focus for expanded splitbutton menus:
+For example, one case of undesired behavior in Fabric was in the `BaseButton` component. This new utility was used to properly manage focus for expanded SplitButton dropdown menus:
 
 ```
   private _onSplitContainerFocusCapture = (ev: React.FocusEvent<HTMLDivElement>) => {
