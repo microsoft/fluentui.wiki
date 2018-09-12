@@ -2,7 +2,7 @@
 
 `Layer` previously (< OUFR v6.66.0) used React's `unstable_renderSubtreeIntoContainer`, which will [soon be removed](https://github.com/facebook/react/issues/10143). 
 
-[React Portals](https://reactjs.org/docs/portals.html) introduced in [OUFR v6.66.0](https://github.com/OfficeDev/office-ui-fabric-react/releases/tag/office-ui-fabric-react_v6.66.0) more accurately respect virtual hierarchy in allowing events to bubble up and trickle down as well as in processing mouse behavior. `Layer`'s use of React portals has been implement with event blocking added to more closely simulate `Layer`'s previous behavior. Event bubbling is controlled via a new `Layer` prop `eventBubblingEnabled` and is disabled by default for backwards compatibility. 
+[React Portals](https://reactjs.org/docs/portals.html) introduced in [OUFR v6.66.0](https://github.com/OfficeDev/office-ui-fabric-react/releases/tag/office-ui-fabric-react_v6.66.0) more accurately respect virtual hierarchy in allowing events to bubble up and trickle down as well as in processing mouse behavior. `Layer`'s use of React portals has been implemented with event blocking added to more closely simulate `Layer`'s previous behavior. Event bubbling is controlled via a new `Layer` prop `eventBubblingEnabled` and is disabled by default for backwards compatibility. 
 
 ## Known Behavior Changes
 
