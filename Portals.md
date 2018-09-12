@@ -29,7 +29,7 @@ If you have app or component code with capture or `onMouseEnter` / `onMouseLeave
 
 ## Capture Events
 
-`Layer` can capture events that bubble up and prevent them from traversing up the hierarchy. However, capture events trickle down and cannot be easily blocked or controlled by `Layer`. Since Portals more accurately respect virtual hierarchy, capture events will now trickle down through content to any components contained in the `Layer`. (This didn't happen with old Layer because these events just traversed directly to the Layer subtree attached to root.) 
+`Layer` can block events that bubble up and prevent them from traversing up the hierarchy. However, capture events trickle down and cannot be easily blocked or controlled by `Layer`. Since Portals more accurately respect virtual hierarchy, capture events will now trickle down through content to any components contained in the `Layer`. (This didn't happen with old Layer because these events just traversed directly to the Layer subtree attached to root.) 
 
 ![image](https://user-images.githubusercontent.com/26070760/45439777-914a7080-b66f-11e8-8c9d-db95bfe382ba.png)
 
