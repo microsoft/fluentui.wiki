@@ -22,7 +22,6 @@ If you have app or component code with capture or `onMouseEnter` / `onMouseLeave
     * TeachingBubble
     * Tooltip
 * Coachmark
-* DetailsHeader
 * Layer
 * Modal
   * Dialog
