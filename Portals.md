@@ -1,20 +1,63 @@
-`Layer` previously (< OUFR v6.66.0) used React's `unstable_renderSubtreeIntoContainer`, which will [soon be removed](https://github.com/facebook/react/issues/10143). Additionally, it's incompatible with React 16 Context and has hampered our efforts to evolve theming with Layered components. As a result, we've had to prioritize reintroducing React portals use in `Layer`.
+## Overview
+
+`Layer` previously (< OUFR v6.66.0) used React's `unstable_renderSubtreeIntoContainer`, which will [soon be removed](https://github.com/facebook/react/issues/10143). 
 
 [React Portals](https://reactjs.org/docs/portals.html) introduced in [OUFR v6.66.0](https://github.com/OfficeDev/office-ui-fabric-react/releases/tag/office-ui-fabric-react_v6.66.0) more accurately respect virtual hierarchy in allowing events to bubble up and trickle down as well as in processing mouse behavior. `Layer`'s use of React portals has been implement with event blocking added to more closely simulate `Layer`'s previous behavior. Event bubbling is controlled via a new `Layer` prop `eventBubblingEnabled` and is disabled by default for backwards compatibility. 
+
+## Known Behavior Changes
 
 However, React portals do introduce a couple of known behavior changes regarding the following events. These behavioral changes will affect both app code and components that have any portals as part of their hierarchy.
  * Capture events
  * `onMouseEnter` / `onMouseLeave`
 
-## Capture Events Events
+## Who is Affected
+If you have app or component code with capture or `onMouseEnter` / `onMouseLeave` handlers and that code has any of the following components as children, you should be aware of these changes.
+* Callout
+    * ComboBox
+    * ContextualMenu
+    * DatePicker
+    * Dropdown
+    * ExpandingCard
+    * Keytip
+    * TeachingBubble
+    * Tooltip
+* Coachmark
+* DetailsHeader
+* Layer
+* Modal
+  * Dialog
+* Panel
+
+## Capture Events
+
+`Layer` can capture events that bubble up and prevent them from traversing up the hierarchy. However, capture events trickle down and cannot be easily blocked or controlled by `Layer`. Since Portals more accurately respect virtual hierarchy, capture events will now trickle down through content to any components contained in the `Layer`. (This didn't happen with old Layer because these events just traversed directly to the Layer subtree attached to root.) 
+
+The effect is that when any of the components listed above are interacted with, existing capture handlers in their ancestors will now fire when they haven't previously. In cases where this causes undesired behavior, a `utilities` helper `portalContainsElement` was added to help work around this specific example:
+
+For example, one case of undesired behavior in Fabric was in the `BaseButton` component. This new utility was used to properly manage focus for expanded splitbutton menus:
+
+```
+  private _onSplitContainerFocusCapture = (ev: React.FocusEvent<HTMLDivElement>) => {
+    const container = this._splitButtonContainer.current;
+	
+    // If the target is coming from the portal we do not need to set focus on the container.
+    if (!container || (ev.target && portalContainsElement(ev.target, container))) {
+      return;
+    }
+
+    ...
+  };
+```
 
 ## onMouseEnter / onMouseLeave Events
 
+When any of the components listed above are moused over, [every `onMouseEnter` handler along the subtree from the common ancestor of the component left down to the Layered component will be triggered](https://reactjs.org/docs/events.html#mouse-events). (This didn't happen with old Layer because these events just traversed directly to / from the `Layer` subtree attached to root.) 
+
 ![image](https://user-images.githubusercontent.com/26070760/45056057-a3f8f000-b046-11e8-8d3d-bfeef864f51b.png)
 
-These events cannot be blocked without breaking backwards compatibility and invasive and hacky changes to how React operates. With portals, when Layered components are moused over, [every `onMouseEnter` handler along the subtree from the common ancestor of the component left down to the Layered component will be triggered](https://reactjs.org/docs/events.html#mouse-events). (This didn't happen with old Layer because these events just traversed directly to the Layer subtree attached to root.) 
+For example, if a `Tooltip` contains a `Modal` and the `Modal` is open, the `Tooltip` will appear over the Modal when the mouse enters the browser window. This happens because `Tooltip`'s `onMouseEnter` handler is now triggered with portals where it wasn't before. 
 
-For example, if a `Tooltip` contains a `Modal` and the `Modal` is open, the `Tooltip` will appear over the Modal when the mouse enters the browser window. This happens because `Tooltip`'s `onMouseEnter` handler is now triggered with portals where it wasn't before. For these types of cases, a `utilities` helper `portalContainsElement` was added to help work around this specific example:
+The same `portalContainsElement` utility mentioned for capture handlers can be used in these scenarios. For example, to prevent `Tooltips` from appearing over child `Modals`, the following code was added to `TooltipHost`:
 
 ```
   private _onTooltipMouseEnter = (ev): void => {
