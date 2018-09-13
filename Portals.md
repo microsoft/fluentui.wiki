@@ -11,7 +11,7 @@ However, React portals do introduce a couple of known behavior changes regarding
  * `onMouseEnter` / `onMouseLeave`
 
 ## Who is Affected
-If you have app or component code with capture or `onMouseEnter` / `onMouseLeave` handlers and that code has any of the following components as children, you should be aware of these changes.
+If you have app or component code with localized, non-window capture or `onMouseEnter` / `onMouseLeave` handlers and that code has any of the following components as children, you should be aware of these changes.
 * Callout
     * ComboBox
     * ContextualMenu
