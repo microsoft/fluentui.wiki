@@ -7,7 +7,7 @@
 ## Known Behavior Changes
 
 However, React portals do introduce a couple of known behavior changes regarding the following events. These behavioral changes will affect both app code and components that have any portals as part of their hierarchy.
- * Capture events
+ * Capture events (localized, non-window handlers)
  * `onMouseEnter` / `onMouseLeave`
 
 ## Who is Affected
