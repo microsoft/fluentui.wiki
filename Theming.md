@@ -27,6 +27,7 @@ For example, you could change the light gray color of a disabled checkbox withou
 This wouldn't be possible with Fabric palette slots.
 We highly recommend using semantic slots wherever possible.
 
+<a name="add-semantic-slot"></a>
 > **NOTE:** The semantic slot list is fairly comprehensive, and should satisfy the vast majority of theming needs. Fabric's policy is that semantic slots may NEVER be removed from the list, so any additions are permanent. _Adding new slots should be a rare event that requires ample justification._
 >
 > If a designer can make a case that a new semantic slot is needed, **a new slot can be added to Fabric with the following process:**
