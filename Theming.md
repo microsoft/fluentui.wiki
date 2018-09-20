@@ -27,6 +27,16 @@ For example, you could change the light gray color of a disabled checkbox withou
 This wouldn't be possible with Fabric palette slots.
 We highly recommend using semantic slots wherever possible.
 
+> **NOTE:** The semantic slot list is fairly comprehensive, and should satisfy the vast majority of theming needs. Fabric's policy is that semantic slots may NEVER be removed from the list, so any additions are permanent. _Adding new slots should be a rare event that requires ample justification._
+>
+> If a designer can make a case that a new semantic slot is needed, **a new slot can be added to Fabric with the following process:**
+>
+> 1. The new slot must be approved by the Fabric theming feature crew
+> 2. Add the slot definition to the [interface](https://github.com/OfficeDev/office-ui-fabric-react/blob/master/packages/styling/src/interfaces/ISemanticColors.ts), with a description on how it can be used
+>     - Follow the naming convention at the top, and try to fit it in a category
+> 3. Add the slot's default palette color in the default blue theme in [_makeSemanticColorsFromPalette()](https://github.com/OfficeDev/office-ui-fabric-react/blob/master/packages/styling/src/styles/theme.ts)
+> 4. Add the variant-specific logic to the [variants package](https://github.com/OfficeDev/office-ui-fabric-react/blob/master/packages/variants/src/variants.ts)
+> 5. For backwards-compatibility with SASS, add the semantic slot and raw default color to the [fallback scss file](https://github.com/OfficeDev/office-ui-fabric-react/blob/master/packages/office-ui-fabric-react/src/common/_semanticSlots.scss)
 
 ## How do I make a theme?
 
