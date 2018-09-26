@@ -184,7 +184,8 @@ if (foo.length > 0) {
 #### Bad
 
 ```ts
-if (foo.length > 0) {
+if (foo.length > 0)
+{
   count += 1;
 }
 ```
