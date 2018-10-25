@@ -19,6 +19,7 @@
 * [Setup](Setup)
 * [Fixing Bugs](Bug-Fixes)
 * [Change Files](Change-Files)
+* [API Extractor](API-Extractor)
 
 ### Coding Guidelines
 * [Coding Style](Coding-Style)
