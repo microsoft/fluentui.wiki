@@ -25,14 +25,14 @@ API Extractor requires the package code that it analyzes to adhere to certain co
 ##### Good
 ```
 /**
- * @param myParam - Description of myParam
+ * @param myParam - Description of myParam.
  */
 ```
 
 ##### Bad
 ```
 /**
- * @param myParam {number} Description of myParam
+ * @param myParam {number} Description of myParam.
  */
 ```
 
@@ -86,7 +86,7 @@ API Extractor requires the package code that it analyzes to adhere to certain co
 ##### Good
 ```
 /**
- * Render a custom divider in place of the default chevron `>`
+ * Render a custom divider in place of the default chevron `>`.
  */
 ```
 
