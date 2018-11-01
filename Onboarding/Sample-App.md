@@ -59,14 +59,14 @@ To use Fabric React in your project, you will need to first install the `office-
 npm install office-ui-fabric-react --save
 ```
 
+>If you have `npm start` command still running, terminate the command by pressing `Ctrl+C`.
+
 ## Step 3: Install All Dependencies
 All dependencies of the sample project need to be installed before the project can be launched. To install all dependencies, type the following:
 
 ```
 npm install
 ```
-
->If you have `npm start` command still running, terminate the command by pressing `Ctrl+C`.
 
 ## Step 4: Add DocumentCardBasic component
 Open the `documentcardbasic-demo` project folder in Visual Studio Code.
