@@ -174,6 +174,20 @@ storiesOf('Slider', module)
     />
   ));
 ```
+
+The `addStory` method can be used to add stories with additional configuration options. Currently, `addStory` supports an optional flag that allows the story to run twice: once in left-to-right mode and once in right-to-left mode (using Fabric's `setRTL` method to render the story in the correct mode).
+```jsx
+storiesOf('Panel', module)
+  .addDecorator(FabricDecorator)
+  .addDecorator(story => <Screener steps={new Screener.Steps().snapshot('default').end()}>{story()}</Screener>)
+  .addStory('Small left w/ close button', () => (
+    <Panel {...defaultProps} hasCloseButton type={PanelType.smallFixedNear} headerText="Small" />
+  ), { rtl: true })
+  .addStory('Small fixed right w/ close button', () => (
+    <Panel {...defaultProps} hasCloseButton type={PanelType.smallFixedFar} headerText="Small fixed" />
+  ), { rtl: true })
+```
+
 ### Test Utilities & Helpers
 #### shallowUntilTarget Function
 
