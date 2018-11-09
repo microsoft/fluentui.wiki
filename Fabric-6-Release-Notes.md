@@ -116,6 +116,7 @@ changes.
   instead. (#4779)
 * Label: Interface improvements. (#4745)
 * Toggle: Interface improvements. (#4745)
+* ResizeGroup: Remove classNamesFunction (#6389)
 
 ### Utilities
 * Selection utility: getSelectedIndices is now a mandatory member of the
