@@ -116,7 +116,6 @@ changes.
   instead. (#4779)
 * Label: Interface improvements. (#4745)
 * Toggle: Interface improvements. (#4745)
-* ResizeGroup: Remove classNamesFunction (#6389)
 
 ### Utilities
 * Selection utility: getSelectedIndices is now a mandatory member of the
@@ -139,3 +138,8 @@ changes.
 
 ### Utilities
 * Positioning utility: correctly position callout without beak. (#4841)
+
+## Breaking changes since the 6.0 release
+### Components
+* ResizeGroup: Remove classNamesFunction to reduce bundle size when using the component alone (#6389)
+* Dropdown: directionHintFixed now defaults to false to better mirror standard HTML behavior (#5771)
