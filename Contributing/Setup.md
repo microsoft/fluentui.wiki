@@ -11,6 +11,18 @@ This document describes how to set up your development environment and contribut
   - If you use VSCode install we recommend the **[Prettier plugin](https://marketplace.visualstudio.com/items?itemName=esbenp.prettier-vscode)**
 - For Git branch management we like **[SourceTree](https://www.atlassian.com/software/sourcetree)**
 
+### Verify your environment works
+
+Open a command line and run these:
+
+* Run `node -v` to check your node version. It should be 8.x.x.
+
+* Run `npm -v` to check your npm version. If your version is below 5.x.x, run `npm install -g npm@5.x.x` to update it.
+
+* Go to a folder and run `code .` to open VS Code in a folder. If you don't have VS Code in your path, you can open VS Code and press f1, type `path`, and select the `Install 'code' command in PATH` option.
+
+* Run `git --version` to make sure you have Git.
+
 ## Building
 
 If you do not wish to contribute chages to the **office-ui-fabric-react** project, please follow the instructions on the [README](HOME) page. Else, keep reading.
