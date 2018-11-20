@@ -10,7 +10,7 @@ initializeIcons(/* optional base url */);
 
 ### Alternative CDN options
 
-By default, the icon fonts will be pulled from the SharePoint CDN. The default endpoint is `spoprod-a.akamaihd.net`, but if you run into access/security issues from the Akamai domain, you can also pass in `static2.sharepointonline.com/files/fabric/assets/icons/` as the `baseUrl`.
+By default, the icon fonts will be pulled from the SharePoint CDN. The default endpoint is `spoprod-a.akamaihd.net`, but if you run into access/security issues from the Akamai domain, you can also pass in `https://static2.sharepointonline.com/files/fabric/assets/icons/` as the `baseUrl`.
 
 If you would like the icons to be served from your own CDN, simply copy the files from `@uifabric/icons/lib/fonts` to your CDN. A build step is recommended to automate this. Then, in `initializeIcons`, provide the base URL to access those fonts. Note that it will require a trailing slash.  
 
