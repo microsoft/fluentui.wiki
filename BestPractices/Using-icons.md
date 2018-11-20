@@ -10,9 +10,14 @@ initializeIcons(/* optional base url */);
 
 ### Alternative CDN options
 
-By default, the icon font will be pulled from the SharePoint CDN.
+By default, the icon fonts will be pulled from the SharePoint CDN. The default endpoint is `spoprod-a.akamaihd.net`, but if you run into access/security issues from the Akamai domain, you can also pass in `static2.sharepointonline.com/files/fabric/assets/icons/` as the `baseUrl`.
 
-If you would like the icons to be served from your cdn, simply copy the files from the package's `fonts` folder to your cdn, and in `initializeIcons`, provide the base url to access those fonts (Note that it will require a trailing slash.)
+If you would like the icons to be served from your own CDN, simply copy the files from `@uifabric/icons/lib/fonts` to your CDN. A build step is recommended to automate this. Then, in `initializeIcons`, provide the base URL to access those fonts. Note that it will require a trailing slash.  
+
+### Fabric icons
+The Fabric Icons tool, https://aka.ms/uifabric-icons, lets you search and browse all of Fabric's icons. You can also use it to create and maintain subsets of the icon font to use in your web apps, which are drop-in replacements for the default Fabric Core and Fabric React icon sets. In addition, the Fabric Icons tool is updated with new icons several times a month, whereas the default Fabric set is updated only occasionally. You can see detailed docs for the tool at https://aka.ms/uifabric-icons?help.
+
+Note that if you use the Fabric icons tool to create your own icon subset, you will also need to host those assets on your own CDN.
 
 ### What does `initializeIcons` do?
 
