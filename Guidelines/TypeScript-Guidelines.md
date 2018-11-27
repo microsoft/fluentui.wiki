@@ -60,7 +60,7 @@ interface IPerson {
   age: number;
 }
 
-let myPerson: Person = { name: "David", age: 70 };
+let myPerson: Person = { name: 'David', age: 70 };
 ```
 
 ### Use arrow functions instead of `bind`
@@ -69,13 +69,13 @@ The `this` keyword in JavaScript has commonly been the source of many developer 
 
 ```ts
 var onClick = this.callback.bind(this);
-foo.addEventListener("click", onClick);
+foo.addEventListener('click', onClick);
 ```
 
 Starting with ES6, this can instead be achieved using arrow functions like this:
 
 ```ts
-foo.addEventListener("click", () => this.callback());
+foo.addEventListener('click', () => this.callback());
 ```
 
 For classes, you can also declare [instance functions](https://github.com/Microsoft/TypeScript/wiki/'this'-in-TypeScript) in TypeScript
@@ -115,11 +115,11 @@ JavaScript has some great built in functions for common operations that happen i
 
 IE11 does not support a number of features: `[].find`, `WeakMap`, some features in `Map`, `IntersectionObserver`, `Promise` and `Object.assign` are some of them. Be aware that these require polyfills if you use them, so avoid them or ensure your downstream use cases can polyfill them.
 
-Most of these can faily type checking if you set your `lib` in `tsconfig.json` to `['dom']` only.
+Most of these can fail type checking if you set your `lib` in `tsconfig.json` to `['dom']` only.
 
 ### Use `===` and `!==` over `==` and `!=`
 
-Use the type safe versions of the equality checks whenever possible. Remember, `8 == "8"` is true, but `8 === "8"` is false.
+Use the type safe versions of the equality checks whenever possible. Remember, `8 == '8'` is true, but `8 === '8'` is false.
 
 ### Use shortcuts for booleans, but explicit comparisons for strings and numbers
 
@@ -140,7 +140,7 @@ if (name) {
 }
 
 // good
-if (name !== "") {
+if (name !== '') {
   // ...
 }
 
@@ -212,6 +212,8 @@ With the exception of JSX attributes, use single quotes for strings.
 
 #### Good
 
+(Note that JSX attributes use double quotes to mimic HTML standards.)
+
 ```jsx
 <Foo bar="bar" />
 ```
@@ -219,7 +221,7 @@ With the exception of JSX attributes, use single quotes for strings.
 #### Bad
 
 ```jsx
-<Foo bar="bar" />
+<Foo bar='bar' />
 ```
 
 ## Casing
@@ -243,7 +245,7 @@ function user(options) {
 }
 
 export const bad = new user({
-  name: "nope"
+  name: 'nope'
 });
 ```
 
@@ -257,7 +259,7 @@ class User {
 }
 
 export const Good = new User({
-  name: "yup"
+  name: 'yup'
 });
 ```
 
@@ -302,7 +304,7 @@ export function foo() {}
 
 ### Prefix interfaces and types with I
 
-TypeScript interfaces produce no code in the transpiled JavaScript output. This is an important distinction to understand and visualize, as we can aleviate bundle size increase concerns when they are used. Because of this, we prefix both interfaces and types with I.
+TypeScript interfaces produce no code in the transpiled JavaScript output. This is an important distinction to understand and visualize, as we can alleviate bundle size increase concerns when they are used. Because of this, we prefix both interfaces and types with I.
 
 #### Bad
 
