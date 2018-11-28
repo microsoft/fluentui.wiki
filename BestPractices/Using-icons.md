@@ -27,6 +27,44 @@ What we're trying to optimize here is download size. We define a map of icon cod
 
 The `@uifabric/icons` packages can resolve over 1000 different icons, and will download from the 10+ font partitions, minimizing download overhead. We also include the most common icons in the first partition, optimizing for the basic scenarios. If there are commonly used icons missing in there, please file an issue so that we can evaluate adjusting the primary partition.
 
+### Registering custom icons
+If you are using your own icon font, such as [Font Awesome](https://fontawesome.com/), you can use `registerIcons` to add custom icons.
+
+```tsx
+import { registerIcons } from '@uifabric/styling';
+import Icon from '@fortawesome/react-fontawesome';
+
+registerIcons({
+  icons: {
+    'Home': <Icon icon={['fal', 'home']} />,
+    'HomeSolid': <Icon icon={['fas', 'home']} />,
+  }
+});
+```
+
+You can then use those icons anywhere you'd normally use icons, such as the `Icon` component or in `iconProps`:
+
+```tsx
+import { Button } from 'office-ui-fabric-react/lib/Button';
+
+const IconTest = () => <Button iconProps={{ iconName: 'HomeSolid' }} />
+```
+
+You can also use this with custom font families:
+```tsx
+import { registerIcons } from '@uifabric/styling';
+
+registerIcons({
+  fontFace: {
+      fontFamily: `"CustomFontFamily"`
+  },
+  icons: {
+      'Up': '\uE417',
+      'Down': '\uE416'
+  }
+});
+```
+
 ## Disabling generated warnings
 
 When icons are rendered using the `Icon` component, but have not yet been registered, you will see console errors indicating so. In most cases, this can be addressed by registering the icons. But there are 2 cases, where this isn't desirable:
@@ -53,5 +91,3 @@ import { initializeIcons } from '@uifabric/icons';
 
 initializeIcons(undefined, { disableWarnings: true });
 ```
-
-
