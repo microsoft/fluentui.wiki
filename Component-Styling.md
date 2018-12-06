@@ -17,12 +17,12 @@
 # Creating A Styleable Component
 
 ## Component.types.ts
-Our CSS-in-JS approach introduces two new types of interfaces to your types file, and adds a couple props to IComponentProps:
+Our CSS-in-JS approach introduces two new types of interfaces to your types file, and adds a couple of props to IComponentProps:
 
-- IComponentStyleProps: These are the props passed into your styling function that can affect the returned styles. i.e. theme, disabled, required etc
-- IComponentStyles: These are the styles areas that our style function will return
-- styles prop is added to IComponentProps. It accepts either an object or function that returns an object of IComponentStyles. The props passed into the function are IComponentStyleProps
-- theme prop needs to be added to your interface so that it can be passed through as a styleprop
+- IComponentStyleProps: Props passed into your styling function are used to determine the returned styles such as theme, disabled, required, etc.
+- IComponentStyles: An object defining the styles for the component, broken up into specific areas such as header and footer.
+- `styles` prop is added to IComponentProps. It accepts either an object or function that returns an object of IComponentStyles. The props passed into the function are IComponentStyleProps.
+- `theme` prop needs to be added to your interface so that it can be passed through as a style prop.
 
 
 ### IComponentProps
