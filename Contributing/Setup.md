@@ -47,9 +47,8 @@ Next, clone and build the code.
 
 ```
 > git clone https://github.com/johndoe/office-ui-fabric-react.git
+> cd office-ui-fabric-react
 > npm install
-> cd packages/office-ui-fabric-react
-> npm run build
 > npm start
 ```
 
