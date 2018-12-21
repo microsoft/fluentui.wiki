@@ -113,7 +113,7 @@ export const getClassNames = (): IComponentClassNames => {
     root: {
         background: 'red'
       }
-    ),
+    },
 
     button: {
       backgroundColor: 'green',
