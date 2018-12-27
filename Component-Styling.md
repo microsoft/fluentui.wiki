@@ -59,7 +59,7 @@ subComponentStyles: {
 ```
 ## Component.base.ts
 
-Within the component implementation, when we need to convert these styles into class names, we will use a helper called `classNamesFunction` to create a memoized function which can translate the style objects into strings:
+Within the component implementation, when we need to convert these styles into class names, we will use a helper called `classNamesFunction` to create a function which can translate the style objects into strings:
 
 ```tsx
 const getClassNames = classNamesFunction<IComponentStyleProps, IComponentStyles>();
