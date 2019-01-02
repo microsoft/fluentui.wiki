@@ -213,6 +213,21 @@ element: {
 }
 ```
 
+### Using Pseudo Elements
+
+Due to the values passed into the styling objects needing to be strings, and the `content` property of a pseudo element needing to be a string, you will need to nest a string in a string
+
+```js
+element: {
+  selectors: {
+    '&:after': {
+      display: 'block',
+      content: "'Content'"
+    }
+  }
+}
+```
+
 ### font-size-x variables
 
 Use typesafe enums instead of the sass variables:
