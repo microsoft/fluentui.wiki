@@ -20,6 +20,7 @@
 * [Fixing Bugs](Bug-Fixes)
 * [Change Files](Change-Files)
 * [API Extractor](API-Extractor)
+* [Build Commands](Build-Commands)
 
 ### Coding Guidelines
 * [Coding Style](Coding-Style)
