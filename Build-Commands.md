@@ -74,9 +74,13 @@ You can also update the API snapshots one package at a time. Again, it is recomm
 
 Innerloop development of any of the packages other than OUFR would require you to run `npm start` at the right package. Note that `npm` recognizes `start` as a command and means exactly the same thing as `npm run start`.
 
-## `npm start-test`
+## `npm run start-test`
 
 This enables an innerloop development of `jest` tests. It fires up `jest` in watch mode, and by default will only run tests that it detected has changed according to what files had been modified.
+
+When you are focusing on a single unit test file, you can use the `jest` test file pattern feature to scope the run to make it faster:
+
+`npm run start-test footest` 
 
 ## `npm run just`
 
