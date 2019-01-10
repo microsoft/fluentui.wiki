@@ -23,6 +23,14 @@ When you've built before and want to just simply build all that had changed, run
 
 After you've checked into a local branch some changes. You'll need to check in a changefile which a file that instructs `Rush` to understand how to increment the semantic version (semver) upon publish. This is equivalent to `rush change`.
 
+## `npm run update-snapshots`: update `jest` snapshots
+
+We use `jest` snapshot heavily in our repository. In fact all the examples are snapshotted. So, even the most granular change within our component code will probably require an update to the snapshots. These updates are expected to be checked in along with the component code.
+
+## `npm run update-api`: update `api-extractor` snapshots
+
+In order for Fabric to have a consistent API that is semver friendly, our developers need a way to make sure any public API changes are vetted in our PR review process. When a public API is changed, you will need to run `npm run update-api` to update that snapshot. These updates need to be reviewed and checked in along with the API code changes themselves. 
+
 ## `npm run rush-update`: updates the lock files for when dependencies are modified
 
 Sometimes during development, npm package dependencies are modified in some `package.json` file. Be sure to run `npm run rush-update` to install these new dependencies and update the dependency version lock files. These updated lock files *should* be checked in along with the `package.json` file.
@@ -50,4 +58,33 @@ There are some commands that are only for individual packages during development
 
 This is just like the build command for the repo, but targeted within a single package. It can take in some flags like `npm run build -- --production`. Note that since this is a npm run script, any flags passed in should be separated with a `--`.
 
+## `npm run clean`
+
+Cleans the package build artifacts. Combined with the `npm run build` command, this has the effect of a rebuild.
+
+## `npm run update-snapshots`
+
+You can update `jest` snapshots one package at a time. Though it is recommended to just do this at the repo level.
+
+## `npm run update-api`
+
+You can also update the API snapshots one package at a time. Again, it is recommended that you would run this at the repo root level.
+
+## `npm start`
+
+Innerloop development of any of the packages other than OUFR would require you to run `npm start` at the right package. Note that `npm` recognizes `start` as a command and means exactly the same thing as `npm run start`.
+
+## `npm start-test`
+
+This enables an innerloop development of `jest` tests. It fires up `jest` in watch mode, and by default will only run tests that it detected has changed according to what files had been modified.
+
+## `npm run just`
+
+Fabric uses the [`just`](https://github.com/kenotron/just-task) build system. All build, test, lint tasks are defined as `just` tasks. These tasks are sequenced in parallel and series in a deterministic way according to the definition inside `/scripts/just-task.js`. To run some of these tasks individually, you can call it this way:
+
+`npm run just ts:commonjs` 
+
+or 
+
+`npm run just jest-watch`
  
