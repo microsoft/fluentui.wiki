@@ -1,8 +1,12 @@
 We use tooling to convert comments in code to documentation. Please follow the conventions below when writing public facing API comments.
 
+First take a look here on general guidance in tone, inclusion, etc:
+
+https://docs.microsoft.com/en-us/style-guide/welcome/
+
 # General strategy
 
-When writing public facing comments, think like the consumer, not like the developer writing code. Ask yourself, why would I use this property/method? 
+When writing public facing comments, think like the consumer, not like the developer writing code. Ask yourself, why would I use this property/method?
 
 Don't be too verbose. Try to convey purpose in the a single sentence, and only use multiple sentences if you need to.
 
@@ -16,7 +20,7 @@ When cross-linking isn't available but you are still referencing a code construc
 
 # Input prop comments
 
-Props should start with the word "Defines".
+Props should start with a verb of what they do. Typically props "define" a value, but they can also "disable" a feature or 
 
 Good:
 
