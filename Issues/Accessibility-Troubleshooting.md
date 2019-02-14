@@ -4,7 +4,7 @@
     * Determine what `role` the component is using. This is most often accomplished by looking for `role` attribute value either in the source code or by inspecting the element's `role` attribute in a browser.
     * The easiest way to find a reference is to search for `aria role x` or `aria attribute y` where `x` is the component role and `y` is the attribute name. For example searching `aria grid role` brings up some reference implementations for various grid implementations.
 
-2. Cross-test across browsers and between JAWS / NVDA / Narrator to narrow down issue between Fabric, Narrator and Edge. 
+2. Cross-test across browsers and between JAWS / NVDA / Narrator to narrow down issue between Fabric, Narrator and Microsoft Edge. 
     * If the issue does not occur in all browsers for a given screen reader, the issue may be browser-related.
     * If the issue does not occur for all screen readers, the issue may be screen reader-related.
 
@@ -19,7 +19,7 @@
 
 ## Issue Reporting 
 
-### Edge 
+### Microsoft Edge 
 1. Sign into https://issues.microsoftedge.com with your account.
 1. Check for a pre-existing issue, hit `Me too` under `Reports` on the issue if it exists. Otherwise, `Open new issue`. 
 1. Please provide the Windows build number (`Settings` > `System` > `About`), which screen readers replicate the issue, detailed steps to reproduce the issue, and a simplified test case, such as a JS Fiddle. 
