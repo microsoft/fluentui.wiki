@@ -58,76 +58,7 @@ Fundamental components are the official React representation of our [Adobe XD To
 
 ### Start coding your component
 
-#### Creating a component via the command line
-1. This is the recommended way of creating a new component.
-2. Open a command prompt in the root directory of your project.
-3. Run `npm run create-component -- --name ExcitingNewComponent`.
-
-#### Creating a component manually
-1. From the root of the project, navigate to `packages/experiments/src/components/`
-2. Create a new folder here with your component name
-   * Our components use the Pascal Case naming convention.
-   * In this example the component will be called `ExcitingNewComponent`.
-3. Create a `ExcitingNewComponent.types.ts` file that will contain an interface for your component props
-   * Import React
-     * `import * as React from 'react'`;
-   * Import ExcitingNewComponent
-     * `import { ExcitingNewComponent } from './ExcitingNewComponent'`;
-     * Note: This class and file don't exist yet but they will during step 4 of this small tutorial.
-   * Create an empty interface `IExcitingNewComponent`
-     * `export interface IExcitingNewComponent {}`
-   * Add your props interface to this file.
-     * `export interface IExcitingNewComponentProps extends React.Props<ExcitingNewComponent> { … Props }`
-
-4. Create a react file, `ExcitingNewComponent.tsx`.
-
-```ts
-import * as React from 'react';
-import { BaseComponent } from '../../Utilities';
-import { IExcitingNewComponentProps } from './ExcitingNewComponent.types';
-
-export class ExcitingNewComponent extends BaseComponent <IExcitingNewComponentProps, {}> {
-  public render(): JSX.Element {
-    return(
-      <div>Hello World!</div>
-    );
-  }
-}
-```
-
-5. Create a class names file `ExcitingNewComponent.styles.ts`
-
-```ts
-import { memoizeFunction } from '../../Utilities';
-import { mergeStyleSets, IStyle } from '../../Styling';
-
-export interface IExcitingNewComponentStyles {
-   /**
-   * Style for the root element in the default enabled/unchecked state.
-   */
-  root?: IStyle;
-}
-
-export interface IExcitingNewComponentNames {
-  /**
-   * Root html container for this component.
-   */
-  root?: string;
-}
-
-export const getClassNames = memoizeFunction((): IExcitingNewComponentNames => {
-  return mergeStyleSets({
-    root: []
-  });
-});
-```
-
-6. Create an exports file `index.ts`
-
-```ts
-export * from './ExcitingNewComponent';
-export * from './ExcitingNewComponent.types';
-```
+See [Creating a Component](https://github.com/OfficeDev/office-ui-fabric-react/wiki/Slots-&-Tokens#creating-a-component) for instructions on how to use the create component script.
 
 ### Unit tests and screener tests
 
