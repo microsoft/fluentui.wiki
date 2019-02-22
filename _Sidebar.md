@@ -1,4 +1,5 @@
 ### What's new
+* [Slots & Tokens](Slots-&-Tokens)
 * [Portals](Portals)
 * [Rush 5 change notes](Rush-5-Change-Notes)
 * [Fabric 6.0 release notes](Fabric-6-Release-Notes)
