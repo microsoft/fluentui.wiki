@@ -1,3 +1,13 @@
+## Assumptions
+
+### [No ARIA is better than bad ARIA.](https://www.w3.org/TR/wai-aria-practices-1.1/#no_aria_better_bad_aria)
+
+Don't assume:
+* That any reported issue must be fixed.
+* That any missing ARIA attribute is required. 
+* That any ARIA is better than no ARIA.
+* That the issue is with Fabric as opposed to Edge/Narrator/consuming app/third-party software.
+
 ## General Troubleshooting Guidelines 
 
 1. Find a reference example implementing the same [ARIA `role`](https://www.w3.org/TR/wai-aria-1.1/#role_definitions) and see if the reference exhibits the same behavior. 
@@ -13,8 +23,13 @@
         * Accessible via `Chrome Dev Tools` -> `Audits` tab -> `Peform an audit...` -> `Accessibility` check option -> `Run audit`.
         * Reports can be saved locally and viewed using [Lighthouse Viewer](https://googlechrome.github.io/lighthouse/viewer2x/). 
 
+## Fixing Issues
+
+Before modifying roles, attributes or navigation behavior, make sure you check the [ARIA Role Definitions](https://www.w3.org/TR/wai-aria-1.1/#role_definitions), [ARIA Attributes](https://www.w3.org/TR/wai-aria-1.1/#state_prop_def), and [ARIA Design Patterns](https://www.w3.org/TR/wai-aria-practices-1.1/#aria_ex) to verify correct behavior.
+
 ## References
 * [ARIA Role Definitions](https://www.w3.org/TR/wai-aria-1.1/#role_definitions) for determining component attribute behavior by component's `role` definition.
+* [ARIA Attributes](https://www.w3.org/TR/wai-aria-1.1/#state_prop_def) for determining required attributes and correct attribute behavior.
 * [ARIA Design Patterns](https://www.w3.org/TR/wai-aria-practices-1.1/#aria_ex) for specifying component behavior, such as navigation behavior.
 
 ## Issue Reporting 
