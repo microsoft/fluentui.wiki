@@ -34,9 +34,9 @@ Let's say we have an issue that says `aria-label` must be added to `Toggle` for 
 > If the label text is visible on screen, authors SHOULD use aria-labelledby and SHOULD NOT use aria-label. There may be instances where the name of an element cannot be determined programmatically from the content of the element, and there are cases where providing a visible label is not the desired user experience. Most host languages provide an attribute that could be used to name the element (e.g., the title attribute in HTML), yet this could present a browser tooltip. In the cases where a visible label or visible tooltip is undesirable, authors MAY set the accessible name of the element using aria-label. As required by the text alternative computation, user agents give precedence to aria-labelledby over aria-label when computing the accessible name property.
 
 What does this tell us?
-* `aria-label` is not a required property
+* `aria-label` is **not** a required property
 * We shouldn’t be providing `aria-label` if the description is available onscreen. Rather, we should be using `aria-labelledby` attribute.
-* `aria-label` should only be used if no descriptive text is available elsewhere on the screen.
+* `aria-label` should **only be used** if no descriptive text is available elsewhere on the screen.
 
 What can we conclude?
 * Since `Toggle` provides an onscreen description already, it doesn't make sense to always provide `aria-label`.
