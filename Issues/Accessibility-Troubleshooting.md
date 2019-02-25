@@ -32,7 +32,9 @@ Before modifying roles, attributes or navigation behavior, make sure you check t
 
 ### Example of Reported Issue
 
-Let's say we have an issue that says `aria-label` must be added to `Toggle` for voice dictation.
+Let's say we have an issue that says `Toggle` is not dictating its description AND `aria-label` must be added to `Toggle` for voice dictation.
+
+The first observation is that this is actually two different bugs, both of which should be verified. They are not necessarily related.
 
 `Toggle` has the `role` of `switch`. We can review the [`switch` role reference](https://www.w3.org/TR/wai-aria-1.1/#switch) to find required attributes. It tells us that `aria-label` is **not** a required attribute.
 
