@@ -1,6 +1,6 @@
-## Assumptions
+## [No ARIA is better than bad ARIA.](https://www.w3.org/TR/wai-aria-practices-1.1/#no_aria_better_bad_aria)
 
-### [No ARIA is better than bad ARIA.](https://www.w3.org/TR/wai-aria-practices-1.1/#no_aria_better_bad_aria)
+## Assumptions
 
 Don't assume:
 * That any reported issue must be fixed.
