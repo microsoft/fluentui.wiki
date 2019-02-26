@@ -50,7 +50,7 @@ What can we conclude?
 * Since `Toggle` provides an onscreen description already, it doesn't make sense to always provide `aria-label`.
 * If `Toggle` has a descriptive label on it, we should **NOT** be redundantly putting this information in `aria-label`. Instead, we should be using `aria-labelledby` to point to the existing label text.
 * We should make sure `Toggle` has an `aria-labelledby` attribute pointing to the existing onscreen description. Users should be able to optionally set `aria-label` for instances where an onscreen description is not available.
-* If `Toggle` is doing what it should according to the ARIA reference, we can also consider that this may be an browser or voice dictation bug.
+* If `Toggle` is doing what it should according to the ARIA reference, we can also consider that this may be a browser or voice dictation bug.
 
 ## References
 * [ARIA Role Definitions](https://www.w3.org/TR/wai-aria-1.1/#role_definitions) for determining component attribute behavior by component's `role` definition.
