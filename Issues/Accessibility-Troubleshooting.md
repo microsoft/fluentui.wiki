@@ -3,7 +3,6 @@
 ## Assumptions
 
 Don't assume:
-* That any reported issue must be fixed.
 * That any missing ARIA attribute is required. 
 * That any ARIA is better than no ARIA.
 * That the issue is with Fabric as opposed to MS Edge/Narrator/consuming app/third-party software.
