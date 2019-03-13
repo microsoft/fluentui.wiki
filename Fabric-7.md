@@ -66,19 +66,19 @@ const TargetedCustomizations = {
   settings: FluentCustomizations.settings,
   
   // scopedSettings is what defines Fluent styling by component.
-  // A full list of components styled by Fluent can be found here:
-  // https://github.com/OfficeDev/office-ui-fabric-react/blob/master/packages/fluent-theme/src/fluent/FluentStyles.ts
   scopedSettings: { 
     Breadcrumb: FluentStyles.Breadcrumb,
     // TODO: you can comment this in to also target Button
     // DefaultButton: FluentStyles.DefaultButton,
     Label: FluentStyles.Label,
     Toggle: FluentStyles.Toggle
+    // You can add more components as needed here. A full list of components styled by Fluent can be found here:
+    // https://github.com/OfficeDev/office-ui-fabric-react/blob/master/packages/fluent-theme/src/fluent/FluentStyles.ts
   }
 
 render() {
   return (
-    <Customizer {...TargetedCustomizations }>
+    <Customizer {...TargetedCustomizations}>
       ...
     </Customizer>
   );
