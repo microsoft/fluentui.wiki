@@ -6,7 +6,7 @@ releases available in April).
 
 :exclamation: **In order to prepare for the upcoming release, please consider building your application today against `React >= 16.8.1` using `TypeScript >= 3.3.1`.**
 
-:exclamation: **While on Fabric 6, you can also individually migrate components with Fluent styling as shown below.**
+:exclamation: **While on Fabric 6, you can also individually migrate components to Fluent styling as shown below.**
 
 Fabric 7 will contain several improvements. The list below highlights changes that will require attention by consumers of Fabric in the coming months.
 
