@@ -78,7 +78,7 @@ const TargetedCustomizations = {
 
 render() {
   return (
-    <Customizer {...FluentCustomizations}>
+    <Customizer {...TargetedCustomizations }>
       ...
     </Customizer>
   );
