@@ -6,6 +6,8 @@ releases available in April).
 
 :exclamation: **In order to prepare for the upcoming release, please consider building your application today against `React >= 16.8.1` using `TypeScript >= 3.3.1`.**
 
+:exclamation: **While on Fabric 6, you can also individually migrate components with Fluent styling as shown below.**
+
 Fabric 7 will contain several improvements. The list below highlights changes that will require attention by consumers of Fabric in the coming months.
 
 ## Fluent theme by default
@@ -27,9 +29,55 @@ issues to watch out for when upgrading from Fabric 6, whether or not
 you're using the Fluent theme. Note that the existing MDL2 styles will
 only be available on Fabric 6.x and will not be retained in Fabric 7.
 
+### Try Fluent on Fabric 6!
 To make sure your app will be ready for the new Fluent styles, we
 strongly encourage you to start using `@uifabric/fluent-theme` now.
 
+You can temporarily use `Customizer` to test Fluent styling on your components using Fabric 6 now!
+
+You can either use `FluentCustomizations` or create your own targeted customizations to slowly test and migrate your components to Fluent styling one at a time. [This CodePen](https://codepen.io/jasongore/pen/pYpZqX) shows examples of both.
+
+To target all components with Fluent styling, you can use `Customizer` and `FluentCustomizations`:
+
+```tsx
+import { FluentCustomizations } from '@uifabric/fluent-theme';
+
+render() {
+  return (
+    <Customizer {...FluentCustomizations}>
+      ...
+    </Customizer>
+  );
+}
+```
+
+You can also target components and slowly migrate them over to Fluent styling by constructing your own customizations based on `FluentCustomizations`:
+
+```tsx
+// Constructing TargetedCustomizations allows us to target specific components.
+const TargetedCustomizations = {
+  // Fluent Theme is pulled in here. This may affect coloring on all components within Customizer, even those not targeted by scopedSettings.
+  settings: FluentCustomizations.settings,
+  
+  // scopedSettings is what defines Fluent styling by component.
+  // A full list of components styled by Fluent can be found here:
+  // https://github.com/OfficeDev/office-ui-fabric-react/blob/master/packages/fluent-theme/src/fluent/FluentStyles.ts
+  scopedSettings: { 
+    Breadcrumb: FluentCustomizations.scopedSettings.Breadcrumb,
+    // TODO: you can comment this in to also target Button
+    // DefaultButton: FluentCustomizations.scopedSettings.DefaultButton,
+    Label: FluentCustomizations.scopedSettings.Label,
+    Toggle: FluentCustomizations.scopedSettings.Toggle
+  }
+
+render() {
+  return (
+    <Customizer {...FluentCustomizations}>
+      ...
+    </Customizer>
+  );
+};
+```
 ## Dependencies
 
 Additionally, two specific dependency upgrades are important, as they
