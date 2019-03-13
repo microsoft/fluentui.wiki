@@ -30,12 +30,9 @@ you're using the Fluent theme. Note that the existing MDL2 styles will
 only be available on Fabric 6.x and will not be retained in Fabric 7.
 
 ### [Try Fluent on Fabric 6!](https://codepen.io/jasongore/pen/pYpZqX)
-To make sure your app will be ready for the new Fluent styles, we
-strongly encourage you to start using `@uifabric/fluent-theme` now.
-
 You can temporarily use `Customizer` to test Fluent styling on your components using Fabric 6 now!
 
-You can either use `FluentCustomizations` or create your own targeted customizations to slowly test and migrate your components to Fluent styling one at a time. 
+To make sure your app will be ready for the new Fluent styles, we strongly encourage you to start using `@uifabric/fluent-theme` now. You can either use `FluentCustomizations` or create your own targeted customizations to slowly test and migrate your components to Fluent styling one at a time. 
 
 [**This CodePen**](https://codepen.io/jasongore/pen/pYpZqX) shows examples of both.
 
