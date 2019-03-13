@@ -58,7 +58,7 @@ You can also target components and slowly migrate them over to Fluent styling by
 
 ```tsx
 import { Customizer } from 'office-ui-fabric-react';
-import { FluentCustomizations } from '@uifabric/fluent-theme';
+import { FluentCustomizations, FluentStyles } from '@uifabric/fluent-theme';
 
 // Constructing TargetedCustomizations allows us to target specific components.
 const TargetedCustomizations = {
@@ -69,11 +69,11 @@ const TargetedCustomizations = {
   // A full list of components styled by Fluent can be found here:
   // https://github.com/OfficeDev/office-ui-fabric-react/blob/master/packages/fluent-theme/src/fluent/FluentStyles.ts
   scopedSettings: { 
-    Breadcrumb: FluentCustomizations.scopedSettings.Breadcrumb,
+    Breadcrumb: FluentStyles.Breadcrumb,
     // TODO: you can comment this in to also target Button
-    // DefaultButton: FluentCustomizations.scopedSettings.DefaultButton,
-    Label: FluentCustomizations.scopedSettings.Label,
-    Toggle: FluentCustomizations.scopedSettings.Toggle
+    // DefaultButton: FluentStyles.DefaultButton,
+    Label: FluentStyles.Label,
+    Toggle: FluentStyles.Toggle
   }
 
 render() {
