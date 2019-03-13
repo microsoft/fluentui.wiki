@@ -42,6 +42,7 @@ You can either use `FluentCustomizations` or create your own targeted customizat
 To target all components with Fluent styling, you can use `Customizer` and `FluentCustomizations`:
 
 ```tsx
+import { Customizer } from 'office-ui-fabric-react';
 import { FluentCustomizations } from '@uifabric/fluent-theme';
 
 render() {
@@ -56,6 +57,9 @@ render() {
 You can also target components and slowly migrate them over to Fluent styling by constructing your own customizations based on `FluentCustomizations`:
 
 ```tsx
+import { Customizer } from 'office-ui-fabric-react';
+import { FluentCustomizations } from '@uifabric/fluent-theme';
+
 // Constructing TargetedCustomizations allows us to target specific components.
 const TargetedCustomizations = {
   // Fluent Theme is pulled in here. This may affect coloring on all components within Customizer, even those not targeted by scopedSettings.
