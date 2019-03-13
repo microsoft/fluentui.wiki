@@ -117,6 +117,8 @@ instead use accurate types.
 
 :exclamation: **In order to prepare for the upcoming release, please consider building your application today against `React >= 16.8.1` using `TypeScript >= 3.3.1`.**
 
+:exclamation: **While on Fabric 6, you can also individually migrate components to Fluent styling as shown below.**
+
 We expect to have pre-release builds of Fabric 7 available early April 2019.
 These pre-release builds will contain dependency upgrades and will also see
 several deprecated APIs from Fabric 6 removed entirely. We would love
