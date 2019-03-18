@@ -4,18 +4,18 @@ This document describes how to set up your development environment and contribut
 
 ## Setup
 
-- Make sure you have a **GitHub** account. If not, create one.
-- Install **Node.js LTS 8** from the **[Node.js website](https://nodejs.org/en/)**.
+- Make sure you have a **GitHub** account. If not, [create one](https://github.com/join).
+- Install **Node.js LTS 10** from the **[Node.js website](https://nodejs.org/en/)**.
 - Install **[Git](https://git-scm.com/)**.
 - For code editing we like **[Visual Studio Code](https://code.visualstudio.com/)**
-  - If you use VSCode install we recommend the **[Prettier plugin](https://marketplace.visualstudio.com/items?itemName=esbenp.prettier-vscode)**
+  - If you use VS Code, we recommend the **[Prettier plugin](https://marketplace.visualstudio.com/items?itemName=esbenp.prettier-vscode)**
 - For Git branch management we like **[SourceTree](https://www.atlassian.com/software/sourcetree)**
 
 ### Verify your environment works
 
 Open a command line and run these:
 
-* Run `node -v` to check your node version. It should be 8.x.x.
+* Run `node -v` to check your node version. It should be 10.x.x.
 
 * Run `npm -v` to check your npm version. If your version is below 5.x.x, run `npm install -g npm@5.x.x` to update it.
 
@@ -25,13 +25,13 @@ Open a command line and run these:
 
 ## Building
 
-If you do not wish to contribute chages to the **office-ui-fabric-react** project, please follow the instructions on the [README](HOME) page. Else, keep reading.
+If you do not wish to contribute changes, please follow the instructions on the [README](HOME) page. Else, keep reading.
 
 ## Creating your own fork
 
-If you wish to contribute changes back to the **office-ui-fabric-react** repository, start by creating your own fork of the repository. This is essential. This will keep the number of branches on the main repository to a small count. There are lots of developers in this project and creating lots of branches on the main repository does not scale. In your own fork, you can create as many branches as you like.
+If you wish to contribute changes back to the **office-ui-fabric-react** repository, start by creating your own fork of the repository. This is essential. This will keep the number of branches on the main repository to a small number. There are lots of developers in this project and creating lots of branches on the main repository does not scale. In your own fork, you can create as many branches as you like.
 
-- Navigate to **[GitHub](https://www.github.com)** with a browser and log in to your GitHub account. For the sake of this document, let's assume your username is **johndoe**.
+- Ensure you are logged in to GitHub. For the sake of this document, let's assume your username is **johndoe**.
 - Navigate to the **[office-ui-fabric-react](https://github.com/OfficeDev/office-ui-fabric-react)** repository in the same browser session.
 - Click on the **Fork** button at the top right corner of the page.
 - Create the fork under your account. Your GitHub profile should now show **office-ui-fabric-react** as one of your repositories.
