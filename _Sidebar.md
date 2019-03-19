@@ -6,7 +6,7 @@
 * [Fabric 6.0 release notes](Fabric-6-Release-Notes)
 
 ### Usage
-* [Configuring your environment](Configuring-your-environment)
+* [Setup (configuring your environment)](Setup)
 * [Create a simple app](Sample-App)
 * [The Fabric component](The-Fabric-Component)
 * [Using icons](Using-icons)
