@@ -5,13 +5,13 @@
 [![npm version](https://badge.fury.io/js/office-ui-fabric-react.svg)](https://badge.fury.io/js/office-ui-fabric-react)
 [![Build Status](https://travis-ci.org/OfficeDev/office-ui-fabric-react.svg?branch=master)](https://travis-ci.org/OfficeDev/office-ui-fabric-react)
 
-Fabric React is a responsive, mobile-first collection of robust components designed to make it quick and simple for you to create web experiences using the Office Design Language.
+Fabric React is a responsive, mobile-first collection of robust components designed to make it quick and simple for you to create web experiences using the Microsoft Design Language.
 
 ### Using Fabric React
 
 [Here is a step by step tutorial](Sample-App) on how to build a simple React app with an Office UI Fabric React component.
 
-Integrating components into your project depends heavily on your setup. The recommended setup is to use a bundler such as Webpack which can resolve NPM package imports in your code and can bundle the specific things you import.
+The best way to integrate components into your project depends heavily on your setup. The recommended setup is to use a bundler such as [Webpack](https://webpack.js.org/) which can resolve NPM package imports in your code and bundle only the specific things you import.
 
 Within an npm project, you should install the package and save it as a dependency:
 
@@ -19,9 +19,9 @@ Within an npm project, you should install the package and save it as a dependenc
 npm install --save office-ui-fabric-react
 ```
 
-This will add the fabric-react project as a dependency in your package.json file, and will drop the project under node_modules/office-ui-fabric-react.
+This will add the project as a dependency in your `package.json` file and download the project under `node_modules/office-ui-fabric-react`.
 
-The library includes commonjs entry points under the lib folder. To use a control, you should be able to import it and use it in your render method:
+The library includes ES2015 module entry points under the `lib` folder (use `lib-amd` if you need AMD modules, or `lib-commonjs` if you need commonjs). To use a control, you should be able to import it and use it in your render method:
 
 ```js
 import * as React from 'react';
@@ -42,7 +42,7 @@ Fabric React supports many commonly used browsers. See the [browser support doc]
 
 ## Contribute to Fabric React
 
-Please take a look at our [contribution guidelines](Contributing) for more info. Also read [Contribute Bug fixes](Bug-Fixes) and [Contribute New component](New-Components).
+Please take a look at our [contribution guidelines](Contributing) for more info. Also read [Contribute bug fixes](Bug-Fixes) and [Contribute new component](New-Components).
 
 ## Building the repo
 
@@ -51,14 +51,15 @@ Before you get started, **make sure you have read the [Git branch setup instruci
 To view the documentation including examples, contracts, component status, and to add functionality or fix issues locally, you can:
 
 1. `git clone https://github.com/OfficeDev/office-ui-fabric-react.git`
-2. `npm install`
-3. `npm start`
+2. `cd office-ui-fabric-react`
+3. `npm install`
+4. `npm start`
 
 This will start a demo page from the office-ui-fabric-react package folder, which will open a web browser with the example page. You can make changes to the code which will automatically build and refresh the page using live-reload.
 
-To build and run tests for all packages in the repo, you can run `npm run build` from the root.
+To build and run tests for all packages in the repo, run `npm run build` from the root.
 
-To build individual packages within the `packages/*/` folders, you can use `npm run build` in each individually. Note that because the packages are symlinked together, you must manage building dependencies in the right order, or use the `rush` tool to build to the specific package you want. (See advanced tips below.)
+To build individual packages within the `packages/*/` folders, you can use `npm run build` in each package folder individually. Note that because the packages are symlinked together, you must manage building dependencies in the right order, or use the `rush` tool to build to the specific package you want. (See advanced tips below.)
 
 ## Testing
 
@@ -66,19 +67,19 @@ For testing see our [testing documentation](Testing).
 
 ## Advanced usage
 
-For advanced usage including info about module vs. path-based imports, using an AMD bundler like Require, and deployment features, see our [advanced documentation](Advanced-Usage).
+For advanced usage including info about module vs. path-based imports, using an AMD bundler like require.js, and deployment features, see our [advanced documentation](Advanced-Usage).
 
 ## Advanced building tips
 
-The repo contains many packages, each which may have dependencies on each other. You can use the rush tool to build projects in the correct order, if you have it globally installed.
+The repo contains many packages, each which may have dependencies on each other. You can use Rush to build projects in the correct order, if you have it globally installed.
 
 ```bash
 npm install -g @microsoft/rush
 ```
 
-To use rush to build, you can run `rush build`, which will incrementally build the entire repo (only build what has changed since the last build.)
+To use Rush to build, you can run `rush build`, which will incrementally build the entire repo (only build what has changed since the last build.)
 
-To can also build up to a specific project using the `--to <package>` argument. For example, to build up to `office-ui-fabric-react`, you can run:
+To build up to a specific project, use the `--to <package>` argument. For example, to build up to `office-ui-fabric-react`, you can run:
 
 ```bash
 rush build --to office-ui-fabric-react
@@ -100,5 +101,5 @@ This project has adopted the [Microsoft Open Source Code of Conduct](https://ope
 
 ## Issue management and `Stale-bot`
 
-If you are getting `stale[bot]` messages and/or want to understand how we manage issues, please search for 'issue Triage' and/or 'stale[bot]' in the [FAQ](FAQ).
+If you are getting `stale[bot]` messages and/or want to understand how we manage issues, please search for 'issue triage' and/or 'stale[bot]' in the [FAQ](FAQ).
 
