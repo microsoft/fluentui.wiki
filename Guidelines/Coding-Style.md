@@ -13,7 +13,9 @@ Prettier handles elements of formatting including:
 
 In addition, we use TSLint rules to enforce certain other formatting guidelines. TSLint is run while building and as a pre-commit hook.
 
-## Guidelines
+## Other guidelines
+
+Some of these guidelines are enforced by TSLint rules, while others are just considered good practice.
 
 ### JSDoc
 Use [JSDoc](http://usejsdoc.org/about-getting-started.html) style comments for function, interfaces, enums, and classes. Be sure to include comments that describes the functionality of the function, interface, enum, or class.
