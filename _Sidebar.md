@@ -10,6 +10,7 @@
 * [Create a simple app](Sample-App)
 * [The Fabric component](The-Fabric-Component)
 * [Using icons](Using-icons)
+* [Server-side rendering and browserless testing](Server-side-rendering-and-browserless-testing)
 
 ### Reporting Issues
 * [Overview](Reporting-Issues)
