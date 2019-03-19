@@ -1,109 +1,81 @@
-### Auto formatting
+## Auto formatting
 
-We use [Prettier](https://github.com/prettier/prettier) for keeping our code style consistent. You do not have to worry about formatting your source code as prettier will take care of it for you. We ensure the code stays consistent by running Prettier as a pre-commit hook.
+We use [Prettier](https://github.com/prettier/prettier) to keep our code style consistent. You do not have to worry about formatting your source code as Prettier will take care of it for you. We ensure the code stays consistent by running Prettier as a pre-commit hook.
 
-> If you use VSCode you can use [this plugin](https://marketplace.visualstudio.com/items?itemName=esbenp.prettier-vscode) to help you run the formatter on save. If you don't use the plugin we still format the code as part of the pre-commit hook.
+> If you use VS Code, you can use [this plugin](https://marketplace.visualstudio.com/items?itemName=esbenp.prettier-vscode) to help you run the formatter on save. If you don't use the plugin, we still format the code as part of the pre-commit hook.
 
-### Use 2 spaces instead of tabs for indentation
-This aligns with the common practice in the open source JavaScript community.
+Prettier handles elements of formatting including:
+- Single quotes
+- 2 spaces for indentation
+- Semicolons
+- Curly braces around conditionals and loops
+- Open curly braces don't go on a separate line
 
-### Always surround conditionals and loops with curly braces
-#### Good
-```javascript
-if (foo.length > 0) {
-  count += 1;
-}
-```
+In addition, we use TSLint rules to enforce certain other formatting guidelines. TSLint is run while building and as a pre-commit hook.
 
-#### Bad
-```javascript
-if (foo.length > 0)
-  count += 1;
-```
-
-### Open curly braces always go on the same line as the code that requires the
-#### Good
-```javascript
-if (foo.length > 0) {
-  count += 1;
-}
-```
-
-#### Bad
-```javascript
-if (foo.length > 0)
-{
-  count+=1;
-}
-```
+## Guidelines
 
 ### JSDoc
 Use [JSDoc](http://usejsdoc.org/about-getting-started.html) style comments for function, interfaces, enums, and classes. Be sure to include comments that describes the functionality of the function, interface, enum, or class.
 
-### Quoting
-Use single quotes for strings and JSX attributes.
-
 ### Use camelCase when naming objects, functions, and instances.
-#### Good
-```typescript
+
+This applies regardless of whether the function is internal or exported.
+
+**Good**
+```ts
 const thisIsMyObject = {};
 function thisIsMyFunction() {}
 ```
 
-### Use PascalCase only when naming constructors or classes.
-#### Good
-```typescript
+For utility files exporting a single function, the filename should be identical to the function's name (casing and all).
+
+### Use PascalCase for classes / components / interfaces
+**Good**
+```tsx
 class User {
   constructor(options) {
     this.name = options.name;
   }
 }
 
-const good = new User({
-  name: 'yup',
-});
+// React component
+const MyComponent = props => <div>{props.name}</div>;
+
+interface ISampleInterface {
+  name: string;
+}
 ```
-#### Bad
-```typescript
-function user(options) {
-  this.name = options.name;
+
+**Bad**
+```ts
+class user {
+  constructor(options) {
+    this.name = options.name;
+  }
 }
 
-const bad = new user({
-  name: 'nope',
-});
-```
-### Use camelCase for functions. Your filename should be identical to your function's name (casing and all.)
+// React component
+const myComponent = props => <div>{props.name}</div>;
 
-```javascript
-function makeStyleGuide() {
-  // ...
+interface sampleInterface {
+  name: string;
 }
-
-export default makeStyleGuide;
 ```
 
-### Use PascalCase when you export a constructor / class / singleton / function library / bare object / interface
-```javascript
-const AirbnbStyleGuide = {
-  es6: {
-  },
-};
+### Avoid default exports
 
-export default AirbnbStyleGuide;
-```
-### In modules with a single export, export both a default export and a named export.
+We typically don't use default exports in Fabric. If you do want to export something as default, you should also export it as a named entity.
 
-This allows you to import a function as a default, or, as a named entity.
-
-#### Good
-```javascript
+```js
+// Good
 export function foo() { ... }
 
+// Acceptable
 export default foo;
 ```
 
-#### Bad
-```javascript
+```js
+// Bad
 export default function foo() {}
 ```
