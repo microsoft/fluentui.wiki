@@ -9,4 +9,6 @@ Fabric React is a collection of robust React-based components designed to make i
 
 ## Using Fabric React
 
-For information about using, building, and contributing to Fabric React, see the [README](https://github.com/OfficeDev/office-ui-fabric-react/blob/master/README.md#using-fabric-react).
+For information about basics of using, building, and contributing to Fabric React, see the [README](https://github.com/OfficeDev/office-ui-fabric-react/blob/master/README.md#using-fabric-react).
+
+For more detailed information, see the topics in the sidebar.
