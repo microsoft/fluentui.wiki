@@ -25,7 +25,7 @@ Open a command line and run these:
 
 ## Building
 
-If you do not wish to contribute changes, please follow the instructions on the [README](HOME) page for how to build. Else, keep reading.
+If you do not wish to contribute changes, please follow the instructions on the [README](https://github.com/OfficeDev/office-ui-fabric-react#building-the-repo) page for how to build. Else, keep reading.
 
 # Contributing changes
 
