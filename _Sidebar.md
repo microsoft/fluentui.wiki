@@ -30,7 +30,6 @@
 * [TypeScript Guidelines](TypeScript-Guidelines)
     
 ### Creating New Components
-* [Setting Up Local Workspace](Setting-Up-Local-Workspace)
 * [Creating the Component](New-Components)
 * [Component Anatomy](Component-Anatomy)
 * [Styling](Component-Styling)
