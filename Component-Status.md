@@ -1,9 +1,3 @@
-;; This buffer is for text that is not saved, and for Lisp evaluation.
-;; To create a file, visit it with <open> and enter text in its buffer.
-
-mailm
-
-
 | Name              | Has State?     | Needs State?            | Props/State Mismatch? | Controlled? | Uncontrolled? | Sample                                              | Notes                                        |
 |-------------------|----------------|-------------------------|-----------------------|-------------|---------------|-----------------------------------------------------|----------------------------------------------|
 | ActivityItem      | No             | No                      | No                    |             |               |                                                     |                                              |
