@@ -1,3 +1,4 @@
+
 | Name              | Has State?     | Needs State?            | Props/State Mismatch? | Controlled? | Uncontrolled? | Sample                                              | Notes                                        |
 |-------------------|----------------|-------------------------|-----------------------|-------------|---------------|-----------------------------------------------------|----------------------------------------------|
 | ActivityItem      | No             | No                      | No                    |             |               |                                                     |                                              |
@@ -59,11 +60,9 @@
 | Spinner           |                |                         |                       |             |               |                                                     |                                              |
 | Stack             |                |                         |                       |             |               |                                                     |                                              |
 | Sticky            |                |                         |                       |             |               |                                                     |                                              |
-| SwatchColorPicker |                |                         |                       |             |               |                                                     |                                              |
-| TeachingBubble    |                |                         |                       |             |               |                                                     |                                              |
+| SwatchColorPicker | Yes (exported) | Yes (uncontrolled)      | Yes                   | No          | Yes           | https://codepen.io/jdh-msft/pen/wZBXzz              |                                              |
+| TeachingBubble    | Yes (exported) | No                      | No (state unused)     | Yes         | No            |                                                     |                                              |
 | Text              | No             | No                      | No                    |             |               |                                                     |                                              |
-| TextField         | Yes (exported) | Yes            | Yes                            |  Yes        | Yes           | https://codepen.io/jdh-msft/pen/wZBXzz        |                                              |
-| Theme             |                |                         |                       |             |               |                                                     |                                              |
-| ThemeGenerator    |                |                         |                       |             |               |                                                     |                                              |
+| TextField         | Yes (exported) | Yes            | Yes                            |  Yes        | Yes           | https://codepen.io/jdh-msft/pen/NmPzZX              |                                              |
 | Toggle            | Yes (exported) | Yes (uncontrolled) | No                      |   Yes          | Yes              |                                                     |                                              |
 | Tooltip           | Yes (exported) | Yes                     | No                    |             |               |                                                     |                                              |
