@@ -65,5 +65,5 @@
 | TextField         |                |                         |                       |             |               |                                                     |                                              |
 | Theme             |                |                         |                       |             |               |                                                     |                                              |
 | ThemeGenerator    |                |                         |                       |             |               |                                                     |                                              |
-| Toggle            |                |                         |                       |             |               |                                                     |                                              |
+| Toggle            | Yes (exported) | Yes (uncontrolled) | No                      |   Yes          | Yes              |                                                     |                                              |
 | Tooltip           | Yes (exported) | Yes                     | No                    |             |               |                                                     |                                              |
