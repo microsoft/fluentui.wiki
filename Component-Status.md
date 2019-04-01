@@ -1,3 +1,8 @@
+;; This buffer is for text that is not saved, and for Lisp evaluation.
+;; To create a file, visit it with <open> and enter text in its buffer.
+
+mailm
+
 
 | Name              | Has State?     | Needs State?            | Props/State Mismatch? | Controlled? | Uncontrolled? | Sample                                              | Notes                                        |
 |-------------------|----------------|-------------------------|-----------------------|-------------|---------------|-----------------------------------------------------|----------------------------------------------|
@@ -55,10 +60,10 @@
 | SearchBox         |                |                         |                       |             |               |                                                     |                                              |
 | SelectedItemsList |                |                         |                       |             |               |                                                     |                                              |
 | Shimmer           |                |                         |                       |             |               |                                                     |                                              |
-| Slider            |                |                         |                       |             |               |                                                     |                                              |
-| SpinButton        |                |                         |                       |             |               |                                                     |                                              |
-| Spinner           |                |                         |                       |             |               |                                                     |                                              |
-| Stack             |                |                         |                       |             |               |                                                     |                                              |
+| Slider            | Yes            | Yes (uncontrolled)      | Yes                   | Yes (broken) | Yes              |  https://codepen.io/jdh-msft/pen/VNYBzp         |                                              |
+| SpinButton        | Yes            | Yes (uncontrolled)      | Yes                   | Yes (broken) | Yes              |  https://codepen.io/jdh-msft/pen/dLPjZN         |                                              |
+| Spinner           | No             | No                      | No                    | Yes         | No            |                                                     |                                              |
+| Stack             | No             | No                      | No                    | Yes         | No            |                                                     |                                              |
 | Sticky            |                |                         |                       |             |               |                                                     |                                              |
 | SwatchColorPicker | Yes (exported) | Yes (uncontrolled)      | Yes                   | No          | Yes           | https://codepen.io/jdh-msft/pen/wZBXzz              |                                              |
 | TeachingBubble    | Yes (exported) | No                      | No (state unused)     | Yes         | No            |                                                     |                                              |
