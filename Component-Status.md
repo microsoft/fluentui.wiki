@@ -62,7 +62,7 @@
 | SwatchColorPicker |                |                         |                       |             |               |                                                     |                                              |
 | TeachingBubble    |                |                         |                       |             |               |                                                     |                                              |
 | Text              | No             | No                      | No                    |             |               |                                                     |                                              |
-| TextField         |                |                         |                       |             |               |                                                     |                                              |
+| TextField         | Yes (exported) | Yes            | Yes                            |  Yes        | Yes           | https://codepen.io/jdh-msft/pen/wZBXzz        |                                              |
 | Theme             |                |                         |                       |             |               |                                                     |                                              |
 | ThemeGenerator    |                |                         |                       |             |               |                                                     |                                              |
 | Toggle            | Yes (exported) | Yes (uncontrolled) | No                      |   Yes          | Yes              |                                                     |                                              |
