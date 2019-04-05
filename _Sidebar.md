@@ -53,4 +53,4 @@
 
 ### Useful Tools
 * [Ngrok - Share localhost](Ngrok)
-* [Advanced auto-merge commands](Advanced-automerge)
+* [Advanced auto-merge commands](Advanced-auto-merge)
