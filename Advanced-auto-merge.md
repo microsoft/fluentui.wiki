@@ -24,9 +24,9 @@ Examples of what to say:
 ### Changing the time the pull-request is held open before the bot merges the pull request on your behalf
 
 Examples of what to say:
-* > require approvals from @kkjeer and @JasonGore
-* > make sure @cliffkoh has a chance to review before you merge
-* > do not merge unless @cliffkoh approves.
+* > hold this pr for the next 2 hours
+* > please wait 1 more day before merging this
+* > delay merging this pull request for 2 hours 30 mins 
 
 
 ***
