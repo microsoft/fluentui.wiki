@@ -1,5 +1,3 @@
-# Advanced auto-merge commands
-
 You can give the bot commands to customize how the bot assists you with merging your pull request when all merge policies pass.
 
 To customize the auto-merge parameters, @ mention the bot (e.g. `@msft-github-bot`) and provide your instruction in English. Note that for all scenarios below, pre-configured merge policies at the GitHub level must still be satisfied (i.e. the bot will never bypass merge policies for you). Note that you must be a contributor - the bot will ignore all commands given by non-contributors.
