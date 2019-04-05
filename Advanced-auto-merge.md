@@ -1,0 +1,36 @@
+# Advanced auto-merge commands
+
+You can give the bot commands to customize how the bot assists you with merging your pull request when all merge policies pass.
+
+To customize the auto-merge parameters, @ mention the bot (e.g. `@msft-github-bot`) and provide your instruction in English. Note that for all scenarios below, pre-configured merge policies at the GitHub level must still be satisfied (i.e. the bot will never bypass merge policies for you).
+
+At this time, the bot supports the following scenarios:
+
+### Requiring a specific, minimum number of approvals
+
+Examples of what to say:
+* > Only merge this pull request if it has 2 approvals.
+* > require 3 sign offs.
+* > Please make sure there are at least two approving reviews.
+
+### Requiring an approval from a specific person
+
+Examples of what to say:
+* > require approvals from @kkjeer and @JasonGore
+* > make sure @cliffkoh has a chance to review before you merge
+* > do not merge unless @cliffkoh approves.
+
+
+### Changing the time the pull-request is held open before the bot merges the pull request on your behalf
+
+Examples of what to say:
+* > require approvals from @kkjeer and @JasonGore
+* > make sure @cliffkoh has a chance to review before you merge
+* > do not merge unless @cliffkoh approves.
+
+
+***
+
+Note that the examples above of what to say are only meant to be illustrative and not definitive. 
+
+Additionally, if the bot has misinterpreted you or you have changed your mind, you can express such an intent with a phrase like "nevermind" or "forget what I just told you".
