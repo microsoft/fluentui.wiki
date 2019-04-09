@@ -15,7 +15,7 @@
 | CommandBar        | No             | No                      | No                    |              |               |                                                     |                                              |
 | ContextualMenu    | Yes (exported) | Yes                     | No                    |              |               |                                                     |                                              |
 | DatePicker        | Yes (exported) | Yes                     | No                    |              |               |                                                     |                                              |
-| DetailsList       |                |                         |                       |              |               |                                                     |                                              |
+| DetailsList       | Yes (exported) | Yes     |                       |              |               |                                                     |                                              |
 | Dialog            | No             | No                      | No                    |              |               |                                                     |                                              |
 | Divider           | No             | No                      | No                    |              |               |                                                     |                                              |
 | DocumentCard      | Yes (exported) | Maybe (debounce resize) | No                    |              |               |                                                     |                                              |
