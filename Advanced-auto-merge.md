@@ -16,10 +16,19 @@ Examples of what to say:
 ### Requiring an approval from a specific person
 
 Examples of what to say:
-* > require approvals from @kkjeer and @JasonGore
 * > make sure @cliffkoh has a chance to review before you merge
 * > do not merge unless @cliffkoh approves.
 
+### Requiring approvals from multiple people
+
+Examples of what to say:
+* > require approvals from @kkjeer and @JasonGore
+* > require approvals from all of the following: @kkjeer, @JasonGore, @dzearing
+
+### Requiring approvals from one of several people
+Examples of what to say:
+* > require approvals from @kkjeer, @dzearing or @JasonGore
+* > require approvals from any one of the following: @kkjeer, @JasonGore, @dzearing
 
 ### Changing the time the pull-request is held open before the bot merges the pull request on your behalf
 
