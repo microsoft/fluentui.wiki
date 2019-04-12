@@ -22,12 +22,12 @@ Examples of what to say:
 ### Requiring approvals from multiple people
 
 Examples of what to say:
-* > require approvals from @kkjeer and @JasonGore
-* > require approvals from all of the following: @kkjeer, @JasonGore, @dzearing
+* > require sign-offs from @kkjeer and @JasonGore
+* > hold this pr until all of the following approve: @kkjeer, @JasonGore, @dzearing
 
 ### Requiring approvals from one of several people
 Examples of what to say:
-* > require approvals from @kkjeer, @dzearing or @JasonGore
+* > make sure @kkjeer, @dzearing or @JasonGore gets to approve
 * > require approvals from any one of the following: @kkjeer, @JasonGore, @dzearing
 
 ### Changing the time the pull-request is held open before the bot merges the pull request on your behalf
