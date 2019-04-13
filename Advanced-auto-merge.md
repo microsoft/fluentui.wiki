@@ -8,31 +8,32 @@ At this time, the bot supports the following scenarios:
 
 ### Requiring a specific, minimum number of approvals
 
-Examples of what to say:
+Examples of what to say (illustrative, not prescriptive):
 * > Only merge this pull request if it has 2 approvals.
 * > require 3 sign offs.
 * > Please make sure there are at least two approving reviews.
 
 ### Requiring an approval from a specific person
 
-Examples of what to say:
+Examples of what to say (illustrative, not prescriptive):
 * > make sure @cliffkoh has a chance to review before you merge
 * > do not merge unless @cliffkoh approves.
 
+
 ### Requiring approvals from multiple people
 
-Examples of what to say:
+Examples of what to say (illustrative, not prescriptive):
 * > require sign-offs from @kkjeer and @JasonGore
 * > hold this pr until all of the following approve: @kkjeer, @JasonGore, @dzearing
 
 ### Requiring approvals from one of several people
-Examples of what to say:
+Examples of what to say (illustrative, not prescriptive):
 * > make sure @kkjeer, @dzearing or @JasonGore gets to approve
 * > require approvals from any one of the following: @kkjeer, @JasonGore, @dzearing
 
 ### Changing the time the pull-request is held open before the bot merges the pull request on your behalf
 
-Examples of what to say:
+Examples of what to say (illustrative, not prescriptive):
 * > hold this pr for the next 2 hours
 * > please wait 1 more day before merging this
 * > delay merging this pull request for 2 hours 30 mins 
