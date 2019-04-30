@@ -22,7 +22,7 @@ This scaffold uses the [`just`](https://github.com/microsoft/just) build library
 
 The UI Fabric also provides a precanned `create-react-app` version of the above application due to its popularity and community support. 
 
-Simply clone or fork this repo: https://github.com/kenotron/create-react-app-uifabric
+Clone or fork this repo: https://github.com/kenotron/create-react-app-uifabric
 
 ```
 git clone https://github.com/kenotron/create-react-app-uifabric.git my-app
