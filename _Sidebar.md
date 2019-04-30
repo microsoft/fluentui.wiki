@@ -7,7 +7,7 @@
 
 ### Usage
 * [Setup (configuring your environment)](Setup)
-* [Create a simple app](Sample-App)
+* [Getting Started With UI Fabric](Getting-Started-with-UI-Fabric)
 * [The Fabric component](The-Fabric-Component)
 * [Using icons](Using-icons)
 * [Server-side rendering and browserless testing](Server-side-rendering-and-browserless-testing)
