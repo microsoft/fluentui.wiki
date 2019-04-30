@@ -25,7 +25,8 @@ The UI Fabric also provides a precanned `create-react-app` version of the above 
 Simply clone or fork this repo: https://github.com/kenotron/create-react-app-uifabric
 
 ```
-git clone https://github.com/kenotron/create-react-app-uifabric.git
+git clone https://github.com/kenotron/create-react-app-uifabric.git my-app
+cd my-app
 yarn
 yarn start
 ```
