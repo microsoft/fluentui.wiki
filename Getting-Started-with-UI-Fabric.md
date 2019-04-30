@@ -2,7 +2,7 @@
 
 The UI Fabric library is really easy to use! To get started, make sure you have the latest LTS node.js installed:
 
-- https://nodejs.org/en/
+- https://nodejs.org
 
 After you have downloaded and installed this, simply run this command in a folder in which you want to have the project created:
 
