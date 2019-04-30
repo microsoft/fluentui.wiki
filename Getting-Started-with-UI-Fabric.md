@@ -26,6 +26,8 @@ Simply clone or fork this repo: https://github.com/kenotron/create-react-app-uif
 
 ```
 git clone https://github.com/kenotron/create-react-app-uifabric.git
+yarn
+yarn start
 ```
 
 ## Next Steps
