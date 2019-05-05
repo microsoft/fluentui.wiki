@@ -102,7 +102,7 @@ Unlike a `style` prop that only applies styles to the root component, the `style
 
 A component consists of dom elements, or "areas". Each of the areas should be targetable for styling.
 
-### Object based Styling
+### Object-based Styling
 
 ```tsx
 // Define styling, split out styles for each area.
@@ -144,7 +144,7 @@ const styles = {
 };
 ```
 
-### Function based Styling
+### Function-based Styling
 
 The styling applied to each area may depend on the state of the component as well as the contextual theme settings. So you should also be able to define styles as a function of these inputs:
 
