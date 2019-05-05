@@ -1,8 +1,8 @@
-- [Creating A Styleable Component](#creating-a-styleable-component)
+- [Creating a Styleable Component](#creating-a-styleable-component)
   * [Component.types.ts](#componenttypests)
   * [Component.base.ts](#componentbasets)
   * [Component.ts](#componentts)
-- [Using A Styleable Component](#using-a-styleable-component)
+- [Using a Styleable Component](#using-a-styleable-component)
   * [`styles` prop](#-styles--prop)
   * [Styling best practices](#styling-best-practices)
 - [Moving styles from scss to ts](#moving-styles-from-scss-to-ts)
@@ -14,7 +14,7 @@
   * [Common Fabric Snippets](#common-fabric-snippets)
   * [Motivations for moving away from SCSS](#motivations-for-moving-away-from-scss)
 
-# Creating A Styleable Component
+# Creating a Styleable Component
 
 ## Component.types.ts
 Our CSS-in-JS approach introduces two new types of interfaces to your types file, and adds a couple of props to IComponentProps:
@@ -94,7 +94,7 @@ const MyComponentVariant = styled(
 ```
 
 
-# Using A Styleable Component
+# Using a Styleable Component
 
 Unlike a `style` prop that only applies styles to the root component, the `styles` prop allows you to control the styling of every part of a component. The root, the children, and even sub components. You can use this for one off component customizations, or you can create a brand new component with these custom styles. In fact, all of the variants in Fabric are just components built by passing in different values for `styles`.
 
