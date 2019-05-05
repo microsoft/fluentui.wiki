@@ -41,8 +41,7 @@ We highly recommend using semantic slots wherever possible.
 
 ## How do I make a theme?
 
-Check out the [Theme Generator](https://developer.microsoft.com/en-us/fabric#/styles/themegenerator) tool to quickly create a custom theme.
-Currently only Fabric palette slots are generated. Semantic slots can be manually added to the resulting output.
+Check out the [Theme Designer](https://aka.ms/themedesigner) tool to quickly create a custom theme.
 
 You can define just the subset of slots you want to customize.
 For instance, you could overwrite all the `neutral*`s with shades of red.
@@ -80,10 +79,12 @@ Styles are defined in a JSON format and managed in code, avoiding issues like sp
 The theme itself gets passed to the component. As the theme changes, the state of the component changes as well, and it will modify its own CSS to match.
 
 This is the recommended path forward for new components, but it does have quite a learning curve.
-[todo: link to new documentation about conversion process]
+(todo: link to new documentation about conversion process)
 
 The `loadTheme()` call in the `@uifabric/styling` package will automatically invoke `loadTheme()` from `load-themed-styles` as well.
+
 Thus, new environments should implement theming with the `@uifabric/styling` package regardless of whether they intend to do styles-in-code or styles with a CSS preprocessor.
+
 Additionally, the `@uifabric/styling` package contains logic for defining default and fallback values for certain theme slots.
 
 
