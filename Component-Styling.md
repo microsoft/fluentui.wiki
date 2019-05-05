@@ -1,18 +1,128 @@
+- [Using a Styleable Component](#using-a-styleable-component)
+  * [`styles` prop](#-styles--prop)
+  * [Styling best practices](#styling-best-practices)
 - [Creating a Styleable Component](#creating-a-styleable-component)
   * [Component.types.ts](#componenttypests)
   * [Component.base.ts](#componentbasets)
   * [Component.ts](#componentts)
-- [Using a Styleable Component](#using-a-styleable-component)
-  * [`styles` prop](#-styles--prop)
-  * [Styling best practices](#styling-best-practices)
 - [Moving styles from scss to ts](#moving-styles-from-scss-to-ts)
   * [ClassNames logic](#classnames-logic)
   * [mixins and includes](#mixins-and-includes)
 - [Common Roadblocks](#common-roadblocks)
-  * [Applying a Style Set to a Sub-component That Already Has a Root Style Set](#applying-a-style-set-to-a-sub-component-that-already-has-a-root-style-set)
+  * [Applying a style set to a sub-component that already has a root style set](#applying-a-style-set-to-a-sub-component-that-already-has-a-root-style-set)
 - [Footnotes](#footnotes)
   * [Common Fabric Snippets](#common-fabric-snippets)
   * [Motivations for moving away from SCSS](#motivations-for-moving-away-from-scss)
+
+# Using a Styleable Component
+
+Unlike a `style` prop that only applies styles to the root component, the `styles` prop (provided by most Fabric components) allows you to control the styling of every part of a component: the root, the children, and even sub-components. You can use this for one-off component customizations, or you can create a brand new component with these custom styles. In fact, all of the variants in Fabric are just components built by passing in different values for `styles`.
+
+## `styles` prop
+
+A component consists of DOM elements, or "areas." Each of the areas should be targetable for styling.
+
+To find the available areas for a component, use intellisense or look at the `IComponentStyles` interface in the component's `Component.types.ts` file (substituting the actual component name for "Component').
+
+### Object-based Styling
+
+```tsx
+// Define styling, split out styles for each area.
+const styles: IComponentStyles {
+  root: { /* styles */ },
+  child1: ['className', { /* styles */ }],
+  child2: { /* styles */ }
+  subComponentStyles: {
+    subComponent: {
+      root: { /* styles */ },
+      child1: { /* styles */ },
+    }
+  }
+}
+
+// In render()
+return <Component styles={styles} ... />;
+```
+
+__Example__
+
+```tsx
+const theme = getTheme();
+const styles = {
+  root: [
+    {
+      background: theme.palette.themePrimary,
+      display: 'none',
+      selectors: {
+        ':hover': {
+          background: theme.palette.themeSecondary,
+        },
+        '&.isExpanded': {
+            display: 'block'
+        },
+        '&:hover .childElement': {
+            color: 'white' 
+        }
+      }
+    }
+  ]
+};
+
+// In render()
+return <Component styles={styles} ... />;
+```
+
+### Function-based Styling
+
+The styling applied to each area may depend on the state of the component as well as the contextual theme settings. So you should also be able to define styles as a function of these inputs:
+
+```tsx
+// Take in styling input, split out styles for each area.
+const styles = (props: IComponentStyleProps): IComponentStyles => {
+  return {
+    root: { /* styles */ },
+    child1: ['className', { /* styles */ }],
+    child2: ['className', props.someBoolean && { /* styles */ }],
+    subComponentStyles: {
+      subComponent: (subProps:ISubComponentStyleProps) => {
+        const { theme, disabled, hasBoolean } = props; // parent props are available in subComponents
+        const { required, hasOtherBoolean } = subProps;
+        return ({
+          root: { /* styles */ },
+          child1: { /* styles */ },
+        });
+      }
+    }
+  };
+}
+
+// In render()
+return <Component styles={styles} ... />;
+```
+
+__Example__
+
+```tsx
+const styles = props => ({
+  root: [
+    {
+      background: props.theme.palette.themePrimary,
+      selectors: {
+        ':hover': {
+          background: props.theme.palette.themeSecondary,
+        }
+      }
+    },
+    props.isExpanded
+      ? { display: 'block' }
+      : { display: 'none' }
+  ]
+});
+
+// In render()
+return <Component styles={styles} ... />;
+```
+
 
 # Creating a Styleable Component
 
@@ -27,36 +137,45 @@ Our CSS-in-JS approach introduces two new types of interfaces to your types file
 
 ### IComponentProps
 
-```js
-styles?: IStyleFunctionOrObject<IComponentStyleProps, IComponentStyles>;
-theme?: ITheme;
+```ts
+interface IComponentProps {
+  styles?: IStyleFunctionOrObject<IComponentStyleProps, IComponentStyles>;
+  theme?: ITheme;
+}
 ```
+
 ### IComponentStyleProps
-```js
-theme: ITheme; // note that this is required
-className?: string;
-hasCertainState: boolean;
-somePropThatDrivesDesign: IComponentVariants;
+```ts
+interface IComponentStyleProps {
+  theme: ITheme; // note that this is required
+  className?: string;
+  hasCertainState: boolean;
+  somePropThatDrivesDesign: IComponentVariants;
+}
 ```
 
 Props that are common with the IComponentProps interface can also be Picked from the interface
 ```
-Pick< IComponentProps, 'className' | 'disabled' | 'required'>
+Pick<IComponentProps, 'className' | 'disabled' | 'required'>
 ```
 
 ### IComponentStyles
 
 * All IComponentStyles are required, but when using `styles` prop you will be able to pass a partial
 
-```js
-root: IStyle;
-text: IStyle;
-someContainer: IStyle;
-subComponentStyles: {
-  label: IStyleFunctionOrObject<any, any>; // these any's will go away once we're able to start using TS2.9.2 features
-  button: IStyleFunctionOrObject<any, any>;
+```ts
+interface IComponentStyles {
+  root: IStyle;
+  text: IStyle;
+  someContainer: IStyle;
+  subComponentStyles: {
+    // these any's will go away once we're able to start using TS2.9.2 features
+    label: IStyleFunctionOrObject<any, any>;
+    button: IStyleFunctionOrObject<any, any>;
+  }
 }
 ```
+
 ## Component.base.ts
 
 Within the component implementation, when we need to convert these styles into class names, we will use a helper called `classNamesFunction` to create a function which can translate the style objects into strings:
@@ -84,110 +203,13 @@ The `styled` function is a public export, as are our base components. This means
 
 ```tsx
 import { styled } from 'office-ui-fabric-react/lib/Utilities';
+import { IMyComponentProps, IMyComponentStyleProps, IMyComponentStyles } from './MyComponent.types';
 import { styles } from './MyComponentVariant.styles';
 
-const MyComponentVariant = styled(
+const MyComponentVariant = styled<IMyComponentProps, IMyComponentStyleProps, IMyComponentStyles>(
   MyComponent,
   styles
-  })
 );
-```
-
-
-# Using a Styleable Component
-
-Unlike a `style` prop that only applies styles to the root component, the `styles` prop allows you to control the styling of every part of a component. The root, the children, and even sub components. You can use this for one off component customizations, or you can create a brand new component with these custom styles. In fact, all of the variants in Fabric are just components built by passing in different values for `styles`.
-
-## `styles` prop
-
-A component consists of dom elements, or "areas". Each of the areas should be targetable for styling.
-
-### Object-based Styling
-
-```tsx
-// Define styling, split out styles for each area.
-const styles: IComponentStyles {
-  root: { /* styles */ },
-  child1: ['className', { /* styles */ }],
-  child2: { /* styles */ }
-  subComponentStyles: {
-    subComponent: {
-      root: { /* styles */ },
-      child1: { /* styles */ },
-    }
-  }
-}
-```
-
-__Example__
-
-```tsx
-const theme = getTheme();
-const styles = {
-  root: [
-    {
-      background: theme.palette.themePrimary,
-      display: 'none',
-      selectors: {
-        ':hover': {
-          background: theme.palette.themeSecondary,
-        },
-        '&.isExpanded': {
-            display: 'block'
-        },
-        '&:hover .childElement': {
-            color: 'white' 
-        }
-      }
-    }
-  ]
-};
-```
-
-### Function-based Styling
-
-The styling applied to each area may depend on the state of the component as well as the contextual theme settings. So you should also be able to define styles as a function of these inputs:
-
-```tsx
-// Take in styling input, split out styles for each area.
-const styles = (props: IComponentStyleProps): IComponentStyles => {
-  return {
-    root: { /* styles */ },
-    child1: ['className', { /* styles */ }],
-    child2: ['className', props.someBoolean && { /* styles */ }],
-    subComponentStyles: {
-      subComponent: (subProps:ISubComponentStyleProps) => {
-        const { theme, disabled, hasBoolean } = props; // parent props are available in subComponents
-        const { required, hasOtherBoolean } = subProps;
-        return ({
-          root: { /* styles */ },
-          child1: { /* styles */ },
-        });
-      }
-    }
-  };
-}
-```
-
-__Example__
-
-```tsx
-const styles = props => ({
-  root: [
-    {
-      background: props.theme.palette.themePrimary,
-      selectors: {
-        ':hover': {
-          background: props.theme.palette.themeSecondary,
-        }
-      }
-    },
-    props.isExpanded
-    ? { display: 'block' }
-    : { display: 'none' }
-  ]
-});
-
 ```
 
 
@@ -198,16 +220,18 @@ const styles = props => ({
 While the order of properties generally doesn't matter (alphabetical is a fair default if you have no other preference), the `selectors` property should come last. This improves readability by preventing a single property from 'hiding' below a large `selectors` property.
 
 ```js
-element: {
-  color: 'blue',
-  margin: 0,
-  overflow: 'inherit',
-  padding: 0,
-  textOverflow: 'inherit',
-  selectors: {
-    '&:hover': {
-      color: 'red',
-      margin: 10
+{
+  element: {
+    color: 'blue',
+    margin: 0,
+    overflow: 'inherit',
+    padding: 0,
+    textOverflow: 'inherit',
+    selectors: {
+      '&:hover': {
+        color: 'red',
+        margin: 10
+      }
     }
   }
 }
@@ -218,11 +242,13 @@ element: {
 Due to the values passed into the styling objects needing to be strings, and the `content` property of a pseudo element needing to be a string, you will need to nest a string in a string
 
 ```js
-element: {
-  selectors: {
-    '&:after': {
-      display: 'block',
-      content: "'Content'"
+{
+  element: {
+    selectors: {
+      '&:after': {
+        display: 'block',
+        content: "'Content'"
+      }
     }
   }
 }
@@ -230,7 +256,7 @@ element: {
 
 ### font-size-x variables
 
-Use typesafe enums instead of the sass variables:
+Use type-safe enums instead of the sass variables:
 
 ```ts
 import {
@@ -302,21 +328,23 @@ Styles in scss:
 
 Converted to ts:
 ```ts
-list: [
-  'ms-Breadcrumb-list',
-  {
-    whiteSpace: 'nowrap',
-    padding: 0,
-    margin: 0,
-    display: 'flex',
-    alignItems: 'stretch'
-  }
-],
+{
+  list: [
+    'ms-Breadcrumb-list',
+    {
+      whiteSpace: 'nowrap',
+      padding: 0,
+      margin: 0,
+      display: 'flex',
+      alignItems: 'stretch'
+    }
+  ],
+}
 ```
 
 Some scss special cases:
 
-## ClassNames logic
+## classNames logic
 
 Any logic for determining a component or element's classNames should reside in the Component.styles.ts file. This may mean getting rid of a few utility/state classNames in favor of props to add styles in conditionally.
 
@@ -344,52 +372,55 @@ Example - This sass block has a few syntax specifics and a state className to ch
 Here is what the resulting conversion should look like:
 
 ```js
-root: [
-      'ms-Check', // Add in the className you want as a string
+{
+  root: [
+    'ms-Check', // Add in the className you want as a string
 
-      { // Open your styles block
-        lineHeight: '1',
-        height: checkBoxHeight, // checkBoxHeight comes from IComponentStyleProps but is set to a default value in the prop deconstructor.
+    { // Open your styles block
+      lineHeight: '1',
+      // checkBoxHeight comes from IComponentStyleProps but is set to a default value in the prop deconstructor.
+      height: checkBoxHeight,
 
+      selectors: {
+        '&:before': {
+          content: '""',
+          background: props.theme.semanticColors.bodyBackground,
+        }
+      }
+    },
+
+    checked && [ // checked comes from IComponentStyleProps as a boolean.
+      'is-checked',
+      {
         selectors: {
           '&:before': {
-            content: '""',
-            background: props.theme.semanticColors.bodyBackground,
-          }
-        }
-      },
-
-      checked && [ // checked comes from IComponentStyleProps as a boolean.
-        'is-checked',
-        {
-          selectors: {
-            '&:before': {
-              background: props.theme.palette.themePrimary,
-              selectors: {
-                [HighContrastSelector]: { // Styling library contains many useful replacements for old mixins.
-                  background: 'Window'
-                }
+            background: props.theme.palette.themePrimary,
+            selectors: {
+              [HighContrastSelector]: { // Styling library contains many useful replacements for old mixins.
+                background: 'Window'
               }
             }
           }
-        },
-      ],
-      props.className
+        }
+      },
     ],
+    props.className
+  ],
+}
 ```
 
 ## mixins and includes
 
 Sass mixins are simply an informal way of using functions. Translating them into actual javascript, where you can reuse and import/export them, is really easy.
 
-If you find some fabric-core mixins are missing, consider adding them to the `@uifabric/styling` package if they are highly reusable. However keep in mind that the PLT1 bundle size WILL be affected, so do this sparingly only for very common things.
+If you find some fabric-core mixins are missing, consider adding them to the `@uifabric/styling` package if they are highly reusable. However keep in mind that the PLT1 (initial page load) bundle size WILL be affected, so do this sparingly only for very common things.
 
 
 
 
 # Common Roadblocks
 
-## Applying a Style Set to a Sub-component That Already Has a Root Style Set
+## Applying a style set to a sub-component that already has a root style set
 
 When applying style sets in a component (e.g. Nav) to a sub-component (e.g. ActionButton) which already has a root style set you will run into an issue using a `$` selector on the item like:
 
@@ -433,7 +464,7 @@ Scenarios like "make this area of the screen use a different theme" become reall
 
 ### Bundle size and css loading heft with scss
 
-If a button has 20 different possible states, using scss you must load the css for all 20 of the states pre-emptively, so you end up loading way more rules than you will ever actually use. There is no "plt1 styles vs delay loaded styles". The best you can do is to partition your css to specific modules, and delay load the modules. But in this model, you will still preempt loading a lot of rules that aren't used.
+If a button has 20 different possible states, using scss you must load the css for all 20 of the states preemptively, so you end up loading way more rules than you will ever actually use. There is no "plt1 styles vs delay loaded styles." The best you can do is to partition your css to specific modules, and delay load the modules. But in this model, you will still preempt loading a lot of rules that aren't used.
 
 Sass also encourages "mixins" as a way to have one definition of styles that can be used in multiple places. This completely fights against bundle size, since mixins simply stamp duplicates copies of the same rules wherever they're used, resulting in bloated (but highly compressible) style definitions. The compression helps but all of this could be avoided by using a different approach to defining our styling.
 
