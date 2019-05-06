@@ -1,3 +1,7 @@
+Fabric's recommended styling approach uses CSS-in-JS and revolves around the `styles` prop, which is provided by most Fabric components and allows strongly-typed customizations to individual areas of a component. This article explains how to customize existing styled components, write your own styled components, and convert an existing component which uses SCSS into a styled component.
+
+If you'd like to customize colors and more for the whole app in one place, take a look at the [Theming](../Theming) article instead.
+
 - [Using a Styleable Component](#using-a-styleable-component)
   * [`styles` prop](#-styles--prop)
   * [Styling best practices](#styling-best-practices)
@@ -123,96 +127,6 @@ const styles = props => ({
 return <Component styles={styles} ... />;
 ```
 
-
-# Creating a Styleable Component
-
-## Component.types.ts
-Our CSS-in-JS approach introduces two new types of interfaces to your types file, and adds a couple of props to IComponentProps:
-
-- IComponentStyleProps: Props passed into your styling function are used to determine the returned styles such as theme, disabled, required, etc.
-- IComponentStyles: An object defining the styles for the component, broken up into specific areas such as header and footer.
-- `styles` prop is added to IComponentProps. It accepts either an object or function that returns an object of IComponentStyles. The props passed into the function are IComponentStyleProps.
-- `theme` prop needs to be added to your interface so that it can be passed through as a style prop.
-
-
-### IComponentProps
-
-```ts
-interface IComponentProps {
-  styles?: IStyleFunctionOrObject<IComponentStyleProps, IComponentStyles>;
-  theme?: ITheme;
-}
-```
-
-### IComponentStyleProps
-```ts
-interface IComponentStyleProps {
-  theme: ITheme; // note that this is required
-  className?: string;
-  hasCertainState: boolean;
-  somePropThatDrivesDesign: IComponentVariants;
-}
-```
-
-Props that are common with the IComponentProps interface can also be Picked from the interface
-```
-Pick<IComponentProps, 'className' | 'disabled' | 'required'>
-```
-
-### IComponentStyles
-
-* All IComponentStyles are required, but when using `styles` prop you will be able to pass a partial
-
-```ts
-interface IComponentStyles {
-  root: IStyle;
-  text: IStyle;
-  someContainer: IStyle;
-  subComponentStyles: {
-    // these any's will go away once we're able to start using TS2.9.2 features
-    label: IStyleFunctionOrObject<any, any>;
-    button: IStyleFunctionOrObject<any, any>;
-  }
-}
-```
-
-## Component.base.ts
-
-Within the component implementation, when we need to convert these styles into class names, we will use a helper called `classNamesFunction` to create a function which can translate the style objects into strings:
-
-```tsx
-const getClassNames = classNamesFunction<IComponentStyleProps, IComponentStyles>();
-
-class Comp extends React.Component {
-  public render(): JSX.Element {
-    const { styles, theme } = this.props;
-    const classNames = getClassNames(styles, theme, { /* style props */ });
-
-    return (
-      <div className={ classNames.root }>...</div>
-    );
-  }
-}
-```
-
-## Component.ts
-
-Our exported components are nothing more than base components with a default `styles` prop. Using the `styled` helper function we are able to export a fully styled component that will still be able to accept a new `styles` prop that will simply be mixed on top of the default one.
-
-The `styled` function is a public export, as are our base components. This means that you can create completely custom styled components that will be functionally identical to those coming from Fabric.
-
-```tsx
-import { styled } from 'office-ui-fabric-react/lib/Utilities';
-import { IMyComponentProps, IMyComponentStyleProps, IMyComponentStyles } from './MyComponent.types';
-import { styles } from './MyComponentVariant.styles';
-
-const MyComponentVariant = styled<IMyComponentProps, IMyComponentStyleProps, IMyComponentStyles>(
-  MyComponent,
-  styles
-);
-```
-
-
 ## Styling best practices
 
 ### Put selectors last
@@ -308,6 +222,97 @@ return ({
   ]
 })
 ```
+
+
+
+# Creating a Styleable Component
+
+## Component.types.ts
+Our CSS-in-JS approach introduces two new types of interfaces to your types file, and adds a couple of props to IComponentProps:
+
+- IComponentStyleProps: Props passed into your styling function are used to determine the returned styles such as theme, disabled, required, etc.
+- IComponentStyles: An object defining the styles for the component, broken up into specific areas such as header and footer.
+- `styles` prop is added to IComponentProps. It accepts either an object or function that returns an object of IComponentStyles. The props passed into the function are IComponentStyleProps.
+- `theme` prop needs to be added to your interface so that it can be passed through as a style prop.
+
+
+### IComponentProps
+
+```ts
+interface IComponentProps {
+  styles?: IStyleFunctionOrObject<IComponentStyleProps, IComponentStyles>;
+  theme?: ITheme;
+}
+```
+
+### IComponentStyleProps
+```ts
+interface IComponentStyleProps {
+  theme: ITheme; // note that this is required
+  className?: string;
+  hasCertainState: boolean;
+  somePropThatDrivesDesign: IComponentVariants;
+}
+```
+
+Props that are common with the IComponentProps interface can also be Picked from the interface
+```
+Pick<IComponentProps, 'className' | 'disabled' | 'required'>
+```
+
+### IComponentStyles
+
+* All IComponentStyles are required, but when using `styles` prop you will be able to pass a partial
+
+```ts
+interface IComponentStyles {
+  root: IStyle;
+  text: IStyle;
+  someContainer: IStyle;
+  subComponentStyles: {
+    // these any's will go away once we're able to start using TS2.9.2 features
+    label: IStyleFunctionOrObject<any, any>;
+    button: IStyleFunctionOrObject<any, any>;
+  }
+}
+```
+
+## Component.base.ts
+
+Within the component implementation, when we need to convert these styles into class names, we will use a helper called `classNamesFunction` to create a function which can translate the style objects into strings:
+
+```tsx
+const getClassNames = classNamesFunction<IComponentStyleProps, IComponentStyles>();
+
+class Comp extends React.Component {
+  public render(): JSX.Element {
+    const { styles, theme } = this.props;
+    const classNames = getClassNames(styles, theme, { /* style props */ });
+
+    return (
+      <div className={ classNames.root }>...</div>
+    );
+  }
+}
+```
+
+## Component.ts
+
+Our exported components are nothing more than base components with a default `styles` prop. Using the `styled` helper function we are able to export a fully styled component that will still be able to accept a new `styles` prop that will simply be mixed on top of the default one.
+
+The `styled` function is a public export, as are our base components. This means that you can create completely custom styled components that will be functionally identical to those coming from Fabric.
+
+```tsx
+import { styled } from 'office-ui-fabric-react/lib/Utilities';
+import { IMyComponentProps, IMyComponentStyleProps, IMyComponentStyles } from './MyComponent.types';
+import { styles } from './MyComponentVariant.styles';
+
+const MyComponentVariant = styled<IMyComponentProps, IMyComponentStyleProps, IMyComponentStyles>(
+  MyComponent,
+  styles
+);
+```
+
 
 # Moving styles from scss to ts
 
