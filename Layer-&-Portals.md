@@ -8,9 +8,11 @@ Since pre-Portals `Layer` events never bubbled up to its ancestors prior to Reac
 
 ## Known Behavior Changes
 
-However, React portals do introduce a couple of known behavior changes regarding the following events. These behavioral changes will affect both app code and components that have any portals as part of their hierarchy.
+However, React portals do introduce a couple of known behavior changes regarding the following events:
  * Capture events (for localized, non-window capture handlers)
  * `onMouseEnter` / `onMouseLeave`
+
+These behavioral changes will affect both app code and components that have any portals as part of their hierarchy.
 
 ## Who is Affected
 If you have app or component code with localized, non-window capture or `onMouseEnter` / `onMouseLeave` handlers and that code has any of the following components as children, you should be aware of these changes.
