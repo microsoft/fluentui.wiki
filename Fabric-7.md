@@ -29,6 +29,12 @@ issues to watch out for when upgrading from Fabric 6, whether or not
 you're using the Fluent theme. Note that the existing MDL2 styles will
 only be available on Fabric 6.x and will not be retained in Fabric 7.
 
+### [Beta Builds!](https://www.npmjs.com/package/office-ui-fabric-react?activeTab=versions)
+
+There are [beta builds of Fabric 7](https://www.npmjs.com/package/office-ui-fabric-react?activeTab=versions) being published that you can try. As of writing, the most current release is `alpha019`: 
+
+`npm i --save 'office-ui-fabric-react@7.0.0-alpha019`
+
 ### [Try Fluent on Fabric 6!](https://codepen.io/jasongore/pen/pYpZqX)
 You can temporarily use `Customizer` to test Fluent styling on your components using Fabric 6 now!
 
