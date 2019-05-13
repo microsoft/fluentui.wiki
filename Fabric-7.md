@@ -1,7 +1,7 @@
 # Fabric 7.0 Update
 
 Work is underway on the next major release of Fabric, which will be
-released as Fabric 7 around the first part of May 2019 (with beta
+released as Fabric 7 around the end of May 2019 (with beta
 releases available in April).
 
 :exclamation: **In order to prepare for the upcoming release, please consider building your application today against `React >= 16.8.1` using `TypeScript >= 3.3.1`.**
