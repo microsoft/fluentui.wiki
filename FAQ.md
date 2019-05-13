@@ -120,3 +120,7 @@ We try to fix high priority bugs ASAP.
 Other bugs will qualify as Normal or lower priority and will get fixed as a part of the normal release cadence.
 
 From time to time we do plan to close issues that are very old and have no activity.
+
+## *Q. Will there a UI Fabric React for Angular?*
+
+A UI Fabric project for Angular is not currently on our roadmap. [UI Fabric Core](https://github.com/OfficeDev/office-ui-fabric-core) is a set of classes that give you access to our palette, typography and iconography, and can be used with any framework.
