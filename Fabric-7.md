@@ -9,15 +9,16 @@ _On June 11th, the `fabric-7` and `master` branch will be "locked" in order to e
 
 ## Changelog
 
-|Package|Change type|Description|Commit|Migration|
+_Only `major` and `minor` changes included in this list; several more `patch` level changes exist in package's own changelog._
+
+|Package|Type|Description|Commit|Migration|
 |:-|:-|:-|:-|:-|
-|@uifabric/file-type-icons|major|Update file type icons to use new Fluent assets by default|[`5e46b40`](https://github.com/OfficeDev/office-ui-fabric-react/commit/5e46b402ec5ecc8326451b06cf07a0ab95246f45)||
-|@uifabric/utilities|major|createRef: removed (use React.createRef instead)|[`d7dff28`](https://github.com/OfficeDev/office-ui-fabric-react/commit/d7dff286902cc947fceba7048150e76927143fdb)||
-|@uifabric/utilities|major|Remove deprecated `autobind` decorator.|[`d7dd099`](https://github.com/OfficeDev/office-ui-fabric-react/commit/d7dd09998172855cfd005aa2ec901a575b838619)||
-|office-ui-fabric-react|major|SearchBox: pass event to onChange|[`a41bd00`](https://github.com/OfficeDev/office-ui-fabric-react/commit/a41bd0018eb07f1713a2a533ef16f8219cba00ed)||
-|office-ui-fabric-react|major|ComboBox: *Breaking Change* deprecated props `value` and `onChanged` removed|[`ff16255`](https://github.com/OfficeDev/office-ui-fabric-react/commit/ff162559fc3d8e8a7eedc3101ae6f9f2eb283b68)||
-|office-ui-fabric-react|major|Move Calendar and DatePicker to legacy package|[`5e4f160`](https://github.com/OfficeDev/office-ui-fabric-react/commit/5e4f160e47e77f4ccdb0457160b22d321b25d4fc)||
-|office-ui-fabric-react|major|Remove use of deprecated @autobind decorator|[`d7dd099`](https://github.com/OfficeDev/office-ui-fabric-react/commit/d7dd09998172855cfd005aa2ec901a575b838619)||
+|@uifabric/file-type-icons|major|Update file type icons to use new Fluent assets by default|[`5e46b40`](https://github.com/OfficeDev/office-ui-fabric-react/commit/5e46b402ec5ecc8326451b06cf07a0ab95246f45)|n/a|
+|@uifabric/utilities|major|createRef: removed (use React.createRef instead)|[`d7dff28`](https://github.com/OfficeDev/office-ui-fabric-react/commit/d7dff286902cc947fceba7048150e76927143fdb)|[✅ ](https://github.com/OfficeDev/office-ui-fabric-react/blob/fabric-7/packages/migration/src/mods/7.0.0/createRefFromReact.ts)|
+|@uifabric/utilities|major|Remove deprecated `autobind` decorator.|[`d7dd099`](https://github.com/OfficeDev/office-ui-fabric-react/commit/d7dd09998172855cfd005aa2ec901a575b838619)|[✅ ](https://github.com/OfficeDev/office-ui-fabric-react/blob/fabric-7/packages/migration/src/mods/7.0.0/warnAutobindRemoved.ts)|
+|office-ui-fabric-react|major|SearchBox: pass event to onChange|[`a41bd00`](https://github.com/OfficeDev/office-ui-fabric-react/commit/a41bd0018eb07f1713a2a533ef16f8219cba00ed)|[✅ ](https://github.com/OfficeDev/office-ui-fabric-react/blob/fabric-7/packages/migration/src/mods/7.0.0/searchBoxPropsArgs.ts)|
+|office-ui-fabric-react|major|ComboBox: *Breaking Change* deprecated props `value` and `onChanged` removed|[`ff16255`](https://github.com/OfficeDev/office-ui-fabric-react/commit/ff162559fc3d8e8a7eedc3101ae6f9f2eb283b68)|[✅ ](https://github.com/OfficeDev/office-ui-fabric-react/blob/fabric-7/packages/migration/src/mods/7.0.0/comboboxValuePropChange.ts)|
+|office-ui-fabric-react|major|Remove use of deprecated @autobind decorator|[`d7dd099`](https://github.com/OfficeDev/office-ui-fabric-react/commit/d7dd09998172855cfd005aa2ec901a575b838619)|[✅ ](https://github.com/OfficeDev/office-ui-fabric-react/blob/fabric-7/packages/migration/src/mods/7.0.0/warnAutobindRemoved.ts)|
 |office-ui-fabric-react|major|Rating: *Breaking change* is `rating` prop is passed, control will reflect value always.|[`2ffdd29`](https://github.com/OfficeDev/office-ui-fabric-react/commit/2ffdd290a40c70017cb23cea55818c266720c2ec)||
 |@uifabric/experiments|minor|SplitButton: Improving screenreader narration for secondary action and fixing styling in fabric 7 branch.|[`f815723`](https://github.com/OfficeDev/office-ui-fabric-react/commit/f81572376bc29b57a53a34f359b799e1be519844)||
 |@uifabric/experiments|minor|SplitButton: Adding ability to use Alt+Down key combination from first focus stop and cleaning up API.|[`3e3bc89`](https://github.com/OfficeDev/office-ui-fabric-react/commit/3e3bc89d8de0580dce51dc285c54010635ba1710)||
