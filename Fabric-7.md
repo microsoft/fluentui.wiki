@@ -1,12 +1,10 @@
 # Fabric 7.0 Update
 
 Work is underway on the next major release of Fabric, which will be
-released as Fabric 7 around the end of May 2019 (with beta
-releases available in April).
+released as Fabric 7 on June 11th 2019.
+_On June 11th, the `fabric-7` and `master` branch will be "locked" in order to ensure a thorough and well-tested merge from `master` one last time._
 
-:exclamation: **In order to prepare for the upcoming release, please consider building your application today against `React >= 16.8.1` using `TypeScript >= 3.3.1`.**
-
-:exclamation: **While on Fabric 6, you can also individually migrate components to Fluent styling as shown below.**
+:exclamation: **In order to prepare for the upcoming release, please consider building your application today against `React >= 16.8.1` using `TypeScript >= 3.5.1`.**
 
 Fabric 7 will contain several improvements. The list below highlights changes that will require attention by consumers of Fabric in the coming months.
 
@@ -31,9 +29,10 @@ only be available on Fabric 6.x and will not be retained in Fabric 7.
 
 ### [Beta Builds!](https://www.npmjs.com/package/office-ui-fabric-react?activeTab=versions)
 
-There are [beta builds of Fabric 7](https://www.npmjs.com/package/office-ui-fabric-react?activeTab=versions) being published that you can try. As of writing, the most current release is `alpha019`: 
+There are [beta builds of Fabric 7](https://www.npmjs.com/package/office-ui-fabric-react?activeTab=versions) being published that you can try. As of writing, the most current release is `alpha030`: 
 
-`npm i --save 'office-ui-fabric-react@7.0.0-alpha019`
+`npm i --save 'office-ui-fabric-react@7.0.0-alpha030`
+
 
 ### [Try Fluent on Fabric 6!](https://codepen.io/jasongore/pen/pYpZqX)
 You can temporarily use `Customizer` to test Fluent styling on your components using Fabric 6 now!
@@ -81,6 +80,15 @@ render() {
   );
 };
 ```
+
+## Migration
+
+Fabric 7 is shipping the package `@uifabric/migration` which will ease the transition from Fabric 6 to Fabric 7.
+
+Consider running the below in your source code directory. Beware that when run with the `-w` option it will modify files in-place, so ensure that files are committed to source control beforehand.
+
+    npx '@uifabric/migration@7.0.0-alpha030' 7.0.0
+
 ## Dependencies
 
 Additionally, two specific dependency upgrades are important, as they
@@ -98,7 +106,7 @@ with deprecated lifecycle methods available in older versions of react
 componentWillUpdate), but provides the opportunity to use the next
 generation methods as well.
 
-### TypeScript 3.3.x set as minimum version
+### TypeScript 3.5.x set as minimum version
 
 https://github.com/OfficeDev/office-ui-fabric-react/issues/8040
 
@@ -106,13 +114,13 @@ As we continue to iterate Fabric and add features (such as Slots and
 Tokens -
 https://github.com/OfficeDev/office-ui-fabric-react/wiki/Slots-&-Tokens
 ), we intend to provide the best available story around type checking.
-TypeScript 3.3 builds on the success 3.x releases and adds more
+TypeScript 3.5 builds on the success 3.x releases and adds more
 intelligent checks that let us reduce the use of "any" in types and
 instead use accurate types.
 
 ## What's next?
 
-:exclamation: **In order to prepare for the upcoming release, please consider building your application today against `React >= 16.8.1` using `TypeScript >= 3.3.1`.**
+:exclamation: **In order to prepare for the upcoming release, please consider building your application today against `React >= 16.8.1` using `TypeScript >= 3.5.1`.**
 
 :exclamation: **While on Fabric 6, you can also individually migrate components to Fluent styling as shown below.**
 
