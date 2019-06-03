@@ -106,7 +106,7 @@ with deprecated lifecycle methods available in older versions of react
 componentWillUpdate), but provides the opportunity to use the next
 generation methods as well.
 
-### TypeScript 3.5.x set as minimum version
+### TypeScript 3.x
 
 https://github.com/OfficeDev/office-ui-fabric-react/issues/8040
 
