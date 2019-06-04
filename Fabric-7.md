@@ -1,5 +1,3 @@
-# Fabric 7.0 Update
-
 Work is underway on the next major release of Fabric, which will be
 released as Fabric 7 on June 11th 2019.
 _On June 11th, the `fabric-7` and `master` branch will be "locked" in order to ensure a thorough and well-tested merge from `master` one last time._
