@@ -4,7 +4,11 @@ Work is underway on the next major release of Fabric, which will be
 released as Fabric 7 on June 11th 2019.
 _On June 11th, the `fabric-7` and `master` branch will be "locked" in order to ensure a thorough and well-tested merge from `master` one last time._
 
-:exclamation: **In order to prepare for the upcoming release, please consider building your application today against `React >= 16.8.1` using `TypeScript >= 3.5.1`.**
+## Dependencies
+
+**React >= 16.8.1** - Required
+
+**TypeScript >= 3.3** - Required. (`TypeScript >= 3.5` recommended as it catches more type issues with JSX)
 
 
 ## Changelog
@@ -159,18 +163,3 @@ https://github.com/OfficeDev/office-ui-fabric-react/wiki/Slots-&-Tokens
 TypeScript 3.5 builds on the success 3.x releases and adds more
 intelligent checks that let us reduce the use of "any" in types and
 instead use accurate types.
-
-## What's next?
-
-:exclamation: **In order to prepare for the upcoming release, please consider building your application today against `React >= 16.8.1` using `TypeScript >= 3.5.1`.**
-
-:exclamation: **While on Fabric 6, you can also individually migrate components to Fluent styling as shown below.**
-
-We expect to have pre-release builds of Fabric 7 available early April 2019.
-These pre-release builds will contain dependency upgrades and will also see
-several deprecated APIs from Fabric 6 removed entirely. We would love
-feedback on these builds so that we can continue to iterate towards the
-release of Fabric 7 around May 1st.
-
-Issues and work in progress can be seen at
-https://github.com/OfficeDev/office-ui-fabric-react/projects/29
