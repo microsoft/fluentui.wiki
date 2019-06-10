@@ -50,6 +50,7 @@ _Only `major` and `minor` changes included in this list; several more `patch` le
 |@uifabric/migration|minor|Non-destructive run by default, show affected files.|[`9dd16b5`](https://github.com/OfficeDev/office-ui-fabric-react/commit/9dd16b5d5317ca28df279ef7c5fbfa0392370291)||
 |@uifabric/react-cards|minor|Card: Improving CardItem and adding CardSection to allow Card children to fill the Card's margins.|[`77a9195`](https://github.com/OfficeDev/office-ui-fabric-react/commit/77a91958ee5e37fb6c2991fd22275ec379f4c914)||
 |@uifabric/styling|minor|Extend `getFocusStyle` to include named parameters.|[`73f2ff2`](https://github.com/OfficeDev/office-ui-fabric-react/commit/73f2ff26c052d1833fe49590660edf78a4cdf634)||
+|@uifabric/styling|minor|Remap existing font variables and new ones.|[`31d3fd9`](https://github.com/OfficeDev/office-ui-fabric-react/commit/31d3fd9455c8ba205ef775461463175a78ff6f92)||
 |office-ui-fabric-react|minor|Stack: Adding relevant Stack and StackItem tokens.|[`77a9195`](https://github.com/OfficeDev/office-ui-fabric-react/commit/77a91958ee5e37fb6c2991fd22275ec379f4c914)||
 |office-ui-fabric-react|minor|Do not export Foundation package.|[`5cfbccb`](https://github.com/OfficeDev/office-ui-fabric-react/commit/5cfbccb1d6a8f130b4c40c5ceeb20d2e7490a201)||
 |office-ui-fabric-react|minor|Support slots API changes.|[`37a5246`](https://github.com/OfficeDev/office-ui-fabric-react/commit/37a52465422d2622d52b7339ac2f9b2f234300da)||
