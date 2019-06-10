@@ -79,7 +79,7 @@ only be available on Fabric 6.x and will not be retained in Fabric 7.
 
 ### Font size and weight changes
 
-As part of fluent by default strategy, a new type ramp variable to value mapping is proposed. The main change that will affect text content on a page that was styled using `FontSizes` from `@uifabric.styling` package or `theme.fonts` object provided by the default theme, is the replacement of all odd pixel values with even values one step down or up. For maximum backwards compatibility when upgrading from `Fabric` **6** to **7**, some of the font variables will end up having the same values and some variables are new. Along with the font sizes change, font weight changed with the most significant changes in the upper half of the variables from `light` to `semibold`. Below is a comparison table to get an idea of how these changes will affect your app in regards to font usage:
+As part of the Fluent by default strategy, we have a new type ramp. The change will affect text content on a page that was styled using `FontSizes` from `@uifabric.styling` package or `theme.fonts` object provided by the default theme. All font sizes except the largest one will shift by at most a single pixel. Many font weights change as well, with the most significant changes in the larger half of the ramp, changing from `light` to `semibold`. These changes are backwards compatible. Below is a comparison table between Fabric 6 and 7:
 
 |Variable name|Current (pre-Fluent) font size/weight|Fluent font size/weight|
 |:-|:-|:-|
@@ -91,9 +91,9 @@ As part of fluent by default strategy, a new type ramp variable to value mapping
 |`mediumPlus`|**15px** / regular|**16px** / regular|
 |`large`|**17px** / **semilight**|**18px** / **regular**|
 |`xLarge`|**21px** / **light**|**20px** / **semibold**|
-|`xLargePlus` ***new**|24px / **light** (back-ported)|24px / **semibold**|
+|`xLargePlus` ***new**|21px / **light** (back-ported)|24px / **semibold**|
 |`xxLarge`|28px / **light**|28px / **semibold**|
-|`xxLargePlus` ***new**|32px / **light** (back-ported)|32px / **semibold**|
+|`xxLargePlus` ***new**|28px / **semibold** (back-ported)|32px / **semibold**|
 |`superLarge`|42px / **light**|42px / **semibold**|
 |`mega`|**72px** / **light**|**68px** / **semibold**|
 
