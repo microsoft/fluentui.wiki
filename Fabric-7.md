@@ -71,6 +71,28 @@ issues to watch out for when upgrading from Fabric 6, whether or not
 you're using the Fluent theme. Note that the existing MDL2 styles will
 only be available on Fabric 6.x and will not be retained in Fabric 7.
 
+
+### Font size and weight changes
+
+As part of fluent by default strategy, a new type ramp variable to value mapping is proposed. The main change that will affect text content on a page that was styled using `FontSizes` from `@uifabric.styling` package or `theme.fonts` object provided by the default theme, is the replacement of all odd pixel values with even values one step down or up. For maximum backwards compatibility when upgrading from `Fabric` **6** to **7**, some of the font variables will end up having the same values and some variables are new. Along with the font sizes change, font weight changed with the most significant changes in the upper half of the variables from `light` to `semibold`. Below is a comparison table to get an idea of how these changes will affect your app in regards to font usage:
+
+|Variable name|Current (pre-Fluent) font size/weight|Fluent font size/weight|
+|:-|:-|:-|
+|`tiny`|10px / **semibold**|10px / **regular**|
+|`xSmall`|**11px** / regular|**10px** / regular|
+|`small`|12px / regular|12px / regular|
+|`smallPlus`|**13px** / regular|**12px** / regular|
+|`medium`|14px / regular|14px / regular|
+|`mediumPlus`|**15px** / regular|**16px** / regular|
+|`large`|**17px** / **semilight**|**18px** / **regular**|
+|`xLarge`|**21px** / **light**|**20px** / **semibold**|
+|`xLargePlus` ***new**|24px / **light** (back-ported)|24px / **semibold**|
+|`xxLarge`|28px / **light**|28px / **semibold**|
+|`xxLargePlus` ***new**|32px / **light** (back-ported)|32px / **semibold**|
+|`superLarge`|42px / **light**|42px / **semibold**|
+|`mega`|**72px** / **light**|**68px** / **semibold**|
+
+
 ### [Beta Builds!](https://www.npmjs.com/package/office-ui-fabric-react?activeTab=versions)
 
 There are [beta builds of Fabric 7](https://www.npmjs.com/package/office-ui-fabric-react?activeTab=versions) being published that you can try. As of writing, the most current release is `alpha030`: 
