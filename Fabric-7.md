@@ -25,6 +25,7 @@ _Only `major` and `minor` changes included in this list; several more `patch` le
 |office-ui-fabric-react|major|Dropdown: className should be applied to the root|||
 |office-ui-fabric-react|major|DetailsList, DetailsRow, DetailsRowFields: remove deprecated props, logic and styles related to `Shimmer`.|[`e3080da`](https://github.com/OfficeDev/office-ui-fabric-react/commit/e3980da346f82e29100462934bfc0cee25600d42)||
 |office-ui-fabric-react|major|ShimmerDetailsList: remove deprecated props and style props.|[`baa1060`](https://github.com/OfficeDev/office-ui-fabric-react/commit/baa1060c5d3579d3bb51fcd77a00126ce51629e8)||
+|@uifabric/experiments|major|Remove `Shimmer` control.|[`615c8a6`](https://github.com/OfficeDev/office-ui-fabric-react/commit/615c8a68a2ce6cb866974aca07b06f808f2e5798)||
 |@uifabric/experiments|minor|SplitButton: Improving screenreader narration for secondary action and fixing styling in fabric 7 branch.|[`f815723`](https://github.com/OfficeDev/office-ui-fabric-react/commit/f81572376bc29b57a53a34f359b799e1be519844)||
 |@uifabric/experiments|minor|SplitButton: Adding ability to use Alt+Down key combination from first focus stop and cleaning up API.|[`3e3bc89`](https://github.com/OfficeDev/office-ui-fabric-react/commit/3e3bc89d8de0580dce51dc285c54010635ba1710)||
 |@uifabric/experiments|minor|Button: Adding toggle/checked functionality to Button.|[`65d3dec`](https://github.com/OfficeDev/office-ui-fabric-react/commit/65d3dece099cf1ae247de1d761992f8265e23294)||
