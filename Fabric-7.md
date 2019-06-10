@@ -91,9 +91,9 @@ As part of the Fluent by default strategy, we have a new type ramp. The change w
 |`mediumPlus`|**15px** / regular|**16px** / regular|
 |`large`|**17px** / **semilight**|**18px** / **regular**|
 |`xLarge`|**21px** / **light**|**20px** / **semibold**|
-|`xLargePlus` ***new**|21px / **light** (back-ported)|24px / **semibold**|
+|`xLargePlus` ***new**|**21px** / **light** (back-ported)|24px / **semibold**|
 |`xxLarge`|28px / **light**|28px / **semibold**|
-|`xxLargePlus` ***new**|28px / **semibold** (back-ported)|32px / **semibold**|
+|`xxLargePlus` ***new**|**28px** / **light** (back-ported)|32px / **semibold**|
 |`superLarge`|42px / **light**|42px / **semibold**|
 |`mega`|**72px** / **light**|**68px** / **semibold**|
 
