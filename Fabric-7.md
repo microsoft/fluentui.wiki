@@ -18,7 +18,7 @@ Consider running the below in your source code directory. Beware that when run w
 npx @uifabric/migration 7.0.0
 ```
 
-For a complete list of migration changes that are applied when running this tool, see our TODO wiki page.
+For a complete list of migration changes that are applied when running this tool, see our [migrations](uifabric-migration) wiki page.
 
 ## Changes related to the Fluent theme
 
