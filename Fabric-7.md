@@ -1,33 +1,28 @@
-## Dependencies
+Fabric 7 introduces Microsoft's new Fluent design language by default. There are a variety of adjustments, described below. We've also taken a dependency on *React 16.8.1*, which will allow for future bundle size improvements as we can move much of our redundant state management over to hooks.
 
-**React >= 16.8.1** - Required
+We've also taken a minbar dependency on *TypeScript 3.3*, which includes improved type safety features we need to avoid breaking partners. While 3.3 works, we recommend using at least 3.5 or above.
 
-**TypeScript >= 3.3** - Required. (`TypeScript >= 3.5` recommended as it catches more type issues with JSX)
+## Migration
 
+Fabric 7 is shipping the package `@uifabric/migration` which will ease the transition from Fabric 6 to Fabric 7.
 
-## Fluent theme by default
+Consider running the below in your source code directory. Beware that when run with the `-w` option it will modify files in-place, so ensure that files are committed to source control beforehand.
 
-https://github.com/OfficeDev/office-ui-fabric-react/issues/8038
+```bash
+npx @uifabric/migration 7.0.0
+```
 
-For the 7.0 release, we'll be switching the default styling for Fabric
-React from MDL2 to Fluent, using the `@uifabric/fluent-theme` as the
-base. We will strive to keep the delta between `@uifabric/fluent-theme`
-and the default 7.0 Fluent styles as minimal as possible.
+For a complete list of migration changes that are applied when running this tool, see our TODO wiki page.
 
-At a high level, this effort will be covered by two projects:
--   Applying Fluent styles to the default styles in `@uifabric/styling`.
--   Applying Fluent styles to all office-ui-fabric-react components.
+## Changes related to the Fluent theme
 
-A log will be kept at
-https://github.com/OfficeDev/office-ui-fabric-react/issues/8038 of any
-issues to watch out for when upgrading from Fabric 6, whether or not
-you're using the Fluent theme. Note that the existing MDL2 styles will
-only be available on Fabric 6.x and will not be retained in Fabric 7.
-
+To learn more about Microsoft's Fluent design language, visit our [Fluent design website](https://www.microsoft.com/design/fluent/#/).
 
 ### Font size and weight changes
 
-As part of the Fluent by default strategy, we have a new type ramp. The change will affect text content on a page that was styled using `FontSizes` from `@uifabric.styling` package or `theme.fonts` object provided by the default theme. All font sizes except the largest one will shift by at most a single pixel. Many font weights change as well, with the most significant changes in the larger half of the ramp, changing from `light` to `semibold`. These changes are backwards compatible. Below is a comparison table between Fabric 6 and 7:
+As part of the Fluent by default strategy, we have a new type ramp. The change will affect text content on a page that was styled using `FontSizes` from `@uifabric.styling` package or `theme.fonts` object provided by the default theme. All font sizes except the largest one will shift by at most a single pixel. Many font weights change as well, with the most significant changes in the larger half of the ramp, changing from `light` to `semibold`. These changes are backwards compatible. 
+
+Below is a comparison table between Fabric 6 and 7:
 
 |Variable name|Current (pre-Fluent) font size/weight|Fluent font size/weight|
 |:-|:-|:-|
@@ -44,16 +39,6 @@ As part of the Fluent by default strategy, we have a new type ramp. The change w
 |`xxLargePlus` ***new**|**28px** / **light** (back-ported)|**32px** / **semibold**|
 |`superLarge`|42px / **light**|42px / **semibold**|
 |`mega`|**72px** / **light**|**68px** / **semibold**|
-
-
-
-## Migration
-
-Fabric 7 is shipping the package `@uifabric/migration` which will ease the transition from Fabric 6 to Fabric 7.
-
-Consider running the below in your source code directory. Beware that when run with the `-w` option it will modify files in-place, so ensure that files are committed to source control beforehand.
-
-    npx '@uifabric/migration@7.0.0-alpha030' 7.0.0
 
 ## Changelog
 
