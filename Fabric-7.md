@@ -2,6 +2,12 @@ Fabric 7 introduces Microsoft's new Fluent design language by default. There are
 
 We've also taken a minbar dependency on **TypeScript 3.3**, which includes improved type safety features we need to avoid breaking partners. While 3.3 works, we recommend using at least 3.5 or above.
 
+## What about Fabric 6? (or 5?)
+
+We will continue to support both Fabric 5 and 6. These versions will live within the `5.0` and `6.0` branches respectively. Please make sure to target the appropriate branch if make PRs for those versions.
+
+We do not plan on cherrypicking all Fabric 7 fixes into 6.0. We will certainly cherrypick any severe bugs or impactful low-risk performance improvements. The same release pipeline running for 6.0 today (releasing each day if changes have been made) will still continue.
+
 ## Migration
 
 Fabric 7 is shipping the package `@uifabric/migration` which will ease the transition from Fabric 6 to Fabric 7.
