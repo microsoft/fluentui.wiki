@@ -1,13 +1,59 @@
-Work is underway on the next major release of Fabric, which will be
-released as Fabric 7 on June 11th 2019.
-_On June 11th, the `fabric-7` and `master` branch will be "locked" in order to ensure a thorough and well-tested merge from `master` one last time._
-
 ## Dependencies
 
 **React >= 16.8.1** - Required
 
 **TypeScript >= 3.3** - Required. (`TypeScript >= 3.5` recommended as it catches more type issues with JSX)
 
+
+## Fluent theme by default
+
+https://github.com/OfficeDev/office-ui-fabric-react/issues/8038
+
+For the 7.0 release, we'll be switching the default styling for Fabric
+React from MDL2 to Fluent, using the `@uifabric/fluent-theme` as the
+base. We will strive to keep the delta between `@uifabric/fluent-theme`
+and the default 7.0 Fluent styles as minimal as possible.
+
+At a high level, this effort will be covered by two projects:
+-   Applying Fluent styles to the default styles in `@uifabric/styling`.
+-   Applying Fluent styles to all office-ui-fabric-react components.
+
+A log will be kept at
+https://github.com/OfficeDev/office-ui-fabric-react/issues/8038 of any
+issues to watch out for when upgrading from Fabric 6, whether or not
+you're using the Fluent theme. Note that the existing MDL2 styles will
+only be available on Fabric 6.x and will not be retained in Fabric 7.
+
+
+### Font size and weight changes
+
+As part of the Fluent by default strategy, we have a new type ramp. The change will affect text content on a page that was styled using `FontSizes` from `@uifabric.styling` package or `theme.fonts` object provided by the default theme. All font sizes except the largest one will shift by at most a single pixel. Many font weights change as well, with the most significant changes in the larger half of the ramp, changing from `light` to `semibold`. These changes are backwards compatible. Below is a comparison table between Fabric 6 and 7:
+
+|Variable name|Current (pre-Fluent) font size/weight|Fluent font size/weight|
+|:-|:-|:-|
+|`tiny`|10px / **semibold**|10px / **regular**|
+|`xSmall`|**11px** / regular|**10px** / regular|
+|`small`|12px / regular|12px / regular|
+|`smallPlus`|**13px** / regular|**12px** / regular|
+|`medium`|14px / regular|14px / regular|
+|`mediumPlus`|**15px** / regular|**16px** / regular|
+|`large`|**17px** / **semilight**|**18px** / **regular**|
+|`xLarge`|**21px** / **light**|**20px** / **semibold**|
+|`xLargePlus` ***new**|**21px** / **light** (back-ported)|**24px** / **semibold**|
+|`xxLarge`|28px / **light**|28px / **semibold**|
+|`xxLargePlus` ***new**|**28px** / **light** (back-ported)|**32px** / **semibold**|
+|`superLarge`|42px / **light**|42px / **semibold**|
+|`mega`|**72px** / **light**|**68px** / **semibold**|
+
+
+
+## Migration
+
+Fabric 7 is shipping the package `@uifabric/migration` which will ease the transition from Fabric 6 to Fabric 7.
+
+Consider running the below in your source code directory. Beware that when run with the `-w` option it will modify files in-place, so ensure that files are committed to source control beforehand.
+
+    npx '@uifabric/migration@7.0.0-alpha030' 7.0.0
 
 ## Changelog
 
@@ -57,134 +103,3 @@ _Only `major` and `minor` changes included in this list; several more `patch` le
 |office-ui-fabric-react|minor|Changes to support slots API refactoring.|[`14b1d77`](https://github.com/OfficeDev/office-ui-fabric-react/commit/14b1d77fc97fffb1c333a3601d62c3e30c4cf3b0)||
 
 
-## Fluent theme by default
-
-https://github.com/OfficeDev/office-ui-fabric-react/issues/8038
-
-For the 7.0 release, we'll be switching the default styling for Fabric
-React from MDL2 to Fluent, using the `@uifabric/fluent-theme` as the
-base. We will strive to keep the delta between `@uifabric/fluent-theme`
-and the default 7.0 Fluent styles as minimal as possible.
-
-At a high level, this effort will be covered by two projects:
--   Applying Fluent styles to the default styles in `@uifabric/styling`.
--   Applying Fluent styles to all office-ui-fabric-react components.
-
-A log will be kept at
-https://github.com/OfficeDev/office-ui-fabric-react/issues/8038 of any
-issues to watch out for when upgrading from Fabric 6, whether or not
-you're using the Fluent theme. Note that the existing MDL2 styles will
-only be available on Fabric 6.x and will not be retained in Fabric 7.
-
-
-### Font size and weight changes
-
-As part of the Fluent by default strategy, we have a new type ramp. The change will affect text content on a page that was styled using `FontSizes` from `@uifabric.styling` package or `theme.fonts` object provided by the default theme. All font sizes except the largest one will shift by at most a single pixel. Many font weights change as well, with the most significant changes in the larger half of the ramp, changing from `light` to `semibold`. These changes are backwards compatible. Below is a comparison table between Fabric 6 and 7:
-
-|Variable name|Current (pre-Fluent) font size/weight|Fluent font size/weight|
-|:-|:-|:-|
-|`tiny`|10px / **semibold**|10px / **regular**|
-|`xSmall`|**11px** / regular|**10px** / regular|
-|`small`|12px / regular|12px / regular|
-|`smallPlus`|**13px** / regular|**12px** / regular|
-|`medium`|14px / regular|14px / regular|
-|`mediumPlus`|**15px** / regular|**16px** / regular|
-|`large`|**17px** / **semilight**|**18px** / **regular**|
-|`xLarge`|**21px** / **light**|**20px** / **semibold**|
-|`xLargePlus` ***new**|**21px** / **light** (back-ported)|**24px** / **semibold**|
-|`xxLarge`|28px / **light**|28px / **semibold**|
-|`xxLargePlus` ***new**|**28px** / **light** (back-ported)|**32px** / **semibold**|
-|`superLarge`|42px / **light**|42px / **semibold**|
-|`mega`|**72px** / **light**|**68px** / **semibold**|
-
-
-### [Beta Builds!](https://www.npmjs.com/package/office-ui-fabric-react?activeTab=versions)
-
-There are [beta builds of Fabric 7](https://www.npmjs.com/package/office-ui-fabric-react?activeTab=versions) being published that you can try. As of writing, the most current release is `alpha030`: 
-
-`npm i --save 'office-ui-fabric-react@7.0.0-alpha030`
-
-
-### [Try Fluent on Fabric 6!](https://codepen.io/jasongore/pen/pYpZqX)
-You can temporarily use `Customizer` to test Fluent styling on your components using Fabric 6 now!
-
-To make sure your app will be ready for the new Fluent styles, we strongly encourage you to start using `@uifabric/fluent-theme` now. You can either use `FluentCustomizations` or create your own targeted customizations to slowly test and migrate your components to Fluent styling one at a time. 
-
-[**This CodePen**](https://codepen.io/jasongore/pen/pYpZqX) shows examples of both.
-
-To target all components with Fluent styling, you can use `Customizer` and `FluentCustomizations`:
-
-```tsx
-import { Customizer } from 'office-ui-fabric-react';
-import { FluentCustomizations } from '@uifabric/fluent-theme';
-
-render() {
-  return (
-    <Customizer {...FluentCustomizations}>
-      ...
-    </Customizer>
-  );
-}
-```
-
-You can also target components and slowly migrate them over to Fluent styling by constructing your own customizations based on `FluentCustomizations`:
-
-```tsx
-import { Customizer } from 'office-ui-fabric-react';
-import { FluentCustomizations, FluentStyles } from '@uifabric/fluent-theme';
-
-// You can add more components as needed here. A full list of components styled by Fluent can be found here:
-// https://github.com/OfficeDev/office-ui-fabric-react/blob/master/packages/fluent-theme/src/fluent/FluentStyles.ts
-const TargetedStyles = (({ Breadcrumb, Label, Toggle }) => ({ Breadcrumb, Label, Toggle }))(FluentCustomizations.scopedSettings);
-
-const TargetedCustomizations = {
-  // Fluent Theme is pulled in here. This may affect coloring on all components within Customizer, even those not targeted by scopedSettings.
-  settings: FluentCustomizations.settings,
-  scopedSettings: TargetedStyles
-};
-
-render() {
-  return (
-    <Customizer {...TargetedCustomizations}>
-      ...
-    </Customizer>
-  );
-};
-```
-
-## Migration
-
-Fabric 7 is shipping the package `@uifabric/migration` which will ease the transition from Fabric 6 to Fabric 7.
-
-Consider running the below in your source code directory. Beware that when run with the `-w` option it will modify files in-place, so ensure that files are committed to source control beforehand.
-
-    npx '@uifabric/migration@7.0.0-alpha030' 7.0.0
-
-## Dependencies
-
-Additionally, two specific dependency upgrades are important, as they
-will potentially have an impact on your projects going forward:
-
-### React 16.8.x set as minimum version
-
-https://github.com/OfficeDev/office-ui-fabric-react/issues/8041
-
-This version of React unlocks the next generation of lifecycle events in
-React (hooks), and lets us remove redundant state management code,
-ultimately resulting in smaller bundle sizes. 16.8.x is still compatible
-with deprecated lifecycle methods available in older versions of react
-(such as componentWillMount, componentWillRecieveProps,
-componentWillUpdate), but provides the opportunity to use the next
-generation methods as well.
-
-### TypeScript 3.x
-
-https://github.com/OfficeDev/office-ui-fabric-react/issues/8040
-
-As we continue to iterate Fabric and add features (such as Slots and
-Tokens -
-https://github.com/OfficeDev/office-ui-fabric-react/wiki/Slots-&-Tokens
-), we intend to provide the best available story around type checking.
-TypeScript 3.5 builds on the success 3.x releases and adds more
-intelligent checks that let us reduce the use of "any" in types and
-instead use accurate types.
