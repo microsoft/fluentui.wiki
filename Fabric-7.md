@@ -1,6 +1,6 @@
-Fabric 7 introduces Microsoft's new Fluent design language by default. There are a variety of adjustments, described below. We've also taken a dependency on *React 16.8.1*, which will allow for future bundle size improvements as we can move much of our redundant state management over to hooks.
+Fabric 7 introduces Microsoft's new Fluent design language by default. There are a variety of adjustments, described below. We've also taken a dependency on **React 16.8.1**, which will allow for future bundle size improvements as we can move much of our redundant state management over to hooks.
 
-We've also taken a minbar dependency on *TypeScript 3.3*, which includes improved type safety features we need to avoid breaking partners. While 3.3 works, we recommend using at least 3.5 or above.
+We've also taken a minbar dependency on **TypeScript 3.3**, which includes improved type safety features we need to avoid breaking partners. While 3.3 works, we recommend using at least 3.5 or above.
 
 ## Migration
 
