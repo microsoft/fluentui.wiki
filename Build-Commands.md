@@ -1,94 +1,161 @@
-There are lots of npm run scripts inside the package.json as well as tasks inside `/scripts` folder. These can overwhelming. This page hopefully will demystify and help you understand these better.
+This page outlines the major commands used for development in the Fabric repo.
 
-# Repo wide commands
-In general, we abstract away the tooling behind npm run scripts. This way, we can avoid forcing develops to have global tools to be installed other than what was already available from node.js.
+- Quick references
+  - [Repo-wide commands](#quick-reference-repo-wide-commands)
+  - [Package-specific commands](#quick-reference-package-specific-commands)
+- [Repo-wide commands](#repo-wide-commands)
+  - [Install and build](#install-and-build)
+  - [Before check-in](#before-check-in)
+  - [Advanced: modifying dependencies, adding packages/components](#advanced-modifying-dependencies-adding-packagescomponents)
+- [Package-specific commands](#package-specific-commands)
 
-## `npm install`: run after `git clone` and `git pull`
+### Quick reference: repo-wide commands
 
-First off, the most common command is `npm install`. It is what should be run immediately after each `git pull` or `git merge` to get your repo back into a consistent state that allows for development. Since most of our development work is on OUFR, this command will build projects UP TO OUFR for you.
+These commands should be run from the root of the Fabric Git repo.
 
-## `npm start`: the innerloop for `office-ui-fabric-react`
+| Command | Explanation |
+|------------|------------|
+|[`npm install`](#npm-install)|Install dependencies and build most code|
+|[`npm start`](#npm-start-repo)|Start demo site and inner development loop for `office-ui-fabric-react`|
+|[`npm run build`](#npm-run-build-and-npm-run-buildfast)|Run a full production build|
+|[`npm run buildfast`](#npm-run-build-and-npm-run-buildfast)|Rebuild only projects that have changed|
+|[`npm run codepen`](#npm-run-codepen)|Use a local build in codepen|
+|[`npm run change`](#npm-run-change)|Create change files|
+|[`npm run update-snapshots`](#npm-run-update-snapshots-repo)|Update Jest snapshots for `office-ui-fabric-react`|
+|[`npm run update-api`](#npm-run-update-api-repo)|Update API review file for `office-ui-fabric-react`|
+|[`npm run rush-update`](#npm-run-rush-update)|Use when adding/modifying dependencies|
+|[`npm run create-component`](#npm-run-create-component)|Create a new experimental component|
+|[`npm run create-package`](#npm-run-create-package)|Create a new package|
 
-Much of our development happens inside the OUFR package, we make it very easy to begin developing there. Simply run `npm start`. Note this starts a `webpack-dev-server` only on OUFR. This command relies on some portions of the projects to be built. If this command fails to find some files, likely you'll need to just run `npm install` and retry again.
+### Quick reference: package-specific commands
 
-## `npm run build`: rebuilds everything in production mode
+These commands can be used in an individual package during development. You must `cd` to the package's folder before running the commands.
 
-When you want an output of what the final production mode build looks like, run `npm run build`.
+| Command | Explanation |
+|------------|------------|
+|[`npm start`](#npm-start-package)|Start inner development loop for current package|
+|[`npm run build`](#npm-run-build-package)|Build and run tests for current package|
+|[`npm run clean`](#npm-run-clean)|Clean up build output for current package|
+|[`npm run update-snapshots`](#npm-run-update-snapshots-package)|Update Jest snapshots for current package|
+|[`npm run update-api`](#npm-run-update-api-package)|Update API review file for current package|
+|[`npm run start-test`](#npm-run-start-test)|Start inner development loop for Jest tests|
+|[`npm run just <taskname>`](#npm-run-just)|Run an individual task|
 
-## `npm run buildfast`: incremental build
+# Repo-wide commands
 
-When you've built before and want to just simply build all that had changed, run `npm run buildfast`.
+In general, we abstract away the tooling behind `npm run` scripts. This way, we can avoid forcing developers to have global tools to be installed, other than what was already available from node.js.
 
-## `npm run change`: create change files
+## Install and build
 
-After you've checked into a local branch some changes. You'll need to check in a changefile which a file that instructs `Rush` to understand how to increment the semantic version (semver) upon publish. This is equivalent to `rush change`.
+### `npm install`
 
-## `npm run update-snapshots`: update `jest` snapshots
+`npm install` installs dependencies and builds most code. It should be run immediately after each `git pull` or `git merge` to get your repo back into a consistent state that allows for development. 
 
-We use `jest` snapshot heavily in our repository. In fact all the examples are snapshotted. So, even the most granular change within our component code will probably require an update to the snapshots. These updates are expected to be checked in along with the component code.
+Since most of our development work is on `office-ui-fabric-react` (OUFR), this command will build **up to OUFR**: packages it depends on, OUFR itself, and `fabric-website-resources` which powers `npm start`.
 
-## `npm run update-api`: update `api-extractor` snapshots
+### `npm start` (repo)
 
-In order for Fabric to have a consistent API that is semver friendly, our developers need a way to make sure any public API changes are vetted in our PR review process. When a public API is changed, you will need to run `npm run update-api` to update that snapshot. These updates need to be reviewed and checked in along with the API code changes themselves. 
+To see a demo app with the OUFR components and  Much of our development happens inside the OUFR package, we make it very easy to begin developing there. Simply run `npm start`. Note this starts  `webpack-dev-server` only on OUFR. This command relies on certain other projects having been built. If it fails to find some files, stop the command, run `npm install`, and try `npm start` again.
 
-## `npm run rush-update`: updates the lock files for when dependencies are modified
+Note that `npm` recognizes `start` as a command, so `npm start` means the same as `npm run start`.
 
-Sometimes during development, npm package dependencies are modified in some `package.json` file. Be sure to run `npm run rush-update` to install these new dependencies and update the dependency version lock files. These updated lock files *should* be checked in along with the `package.json` file.
+### `npm run build` and `npm run buildfast`
 
-`npm run generate` is an alias to this command
+`npm run build` does a full rebuild in production mode (abstracting `rush rebuild`).
 
-## `npm run create-component`: Template to create new components
+`npm run buildfast` builds only projects that changed (abstracting `rush build`).
 
-Run this command to create a new component with the help of a template.
+#### Common options
+
+These options work with either `build` or `buildfast`, and can be combined together. Note that since these are `npm run` scripts, you must include a `--` after the script name but before any options: e.g. `npm run buildfast -- --min --to some-project`.
+
+- `--to <project-name>`: Build only up to the given project, e.g. `npm run buildfast -- --to experiments`
+
+- `--from <project-name>`: Build starting from the given project, e.g. `npm run buildfast -- --from office-ui-fabric-react`
+
+- `--min`: Build but don't run tests, e.g. `npm run buildfast -- --min`
+
+- `--production`: Do a production-mode build, e.g. `npm run buildfast -- --production`
+
+### `npm run codepen`
+
+In our bug templates, we encourage bug reporters to submit codepen examples. It is sometimes helpful to directly run those examples against in-development code. Run `npm run codepen` to generate several `<script>` tags to be pasted in the HTML section of the codepen. This command fires up a `webpack-dev-server` along with an `ngrok` instance to provide a proxy tunnel into the local server from the codepen site. (Note that the URL will only work as long as the `npm run codepen` command is running.)
+
+## Before check-in
+
+### `npm run change`
+
+After you've checked changes into a local branch, you'll need to create change file(s) using `npm run change` and then commit them. A change file tells Rush how to increment each package's semantic version (semver) upon publish. The message in the change file will be included in the package release notes, so make it brief but informative.
+
+### `npm run update-snapshots` (repo)
+
+We use Jest snapshots heavily in our repository. In fact, all the examples are snapshotted. So, even the most granular change within our component code will probably require an update to the snapshots. These updates are expected to be checked in along with the component code.
+
+This command can either be run at the repo root to update snapshots in OUFR, or in an individual project to update that project's snapshots.
+
+### `npm run update-api` (repo)
+
+To ensure Fabric has a consistent API that is semver-friendly, we need a way to make sure any public API changes are vetted in our PR review process. When a public API is changed, you will need to run `npm run update-api` to update the API review file (generated by `api-extractor`). These updates need to be reviewed and checked in along with the API code changes themselves. 
+
+This command can either be run at the repo root to update the OUFR API file, or in an individual project to update that project's API file.
+
+## Advanced: modifying dependencies, adding packages/components
+
+### `npm run rush-update`
+
+If you modify npm package dependencies in a `package.json` file, use `npm run rush-update` to install these new dependencies and update the dependency version lock file (`shrinkwrap.yaml`). The updated shrinkwrap *must* be checked in along with the `package.json` file.
+
+`npm run generate` is an alias to this command.
+
+### `npm run create-component`
+
+Use this command to create a new experimental component from a template.
 
 See the [New Component](New-Components) page for details on how this works.
 
-## `npm run create-package`: Template to create a new package
+### `npm run create-package`
 
-There is no need to copy existing package when a new package to be created inside the Fabric repo. Run `npm run create-package` to create a package. This is conceptually similar to the `create-component` command above.
+Use this command to create a new package inside the Fabric repo using a template: `npm run create-package your-package-name`. This is conceptually similar to the `create-component` command above, and it's a much more reliable approach than copying files manually.
 
-## `npm run codepen`: Verify pre-committed changes with fast innerloop against codepen
+# Package-specific commands
 
-In our bug templates, we encourage bug reporters to submit codpen examples. It is sometimes very nice to be able to directly use those examples against in-development code. Run this command `npm run codepen` to generate several `<script>` tags to be pasted in the HTML portion. This command fires up a `webpack-dev-server` along with an `ngrok` instance to provide a proxy tunnel into that server from the codepen site.
+These commands can be used in an individual package during development. You must `cd` to the relevant package's folder before running the commands.
 
-# Package specific commands
-There are some commands that are only for individual packages during development.
+### `npm run build` (package)
 
-## `npm run build`
+Build and run tests for the current package. In most packages, it accepts the `--min` and `--production` flags used by the repo-wide build commands. Note that since this is a `npm run` script, you must include a `--` in the argument list before any flags: `npm run build -- --min`.
 
-This is just like the build command for the repo, but targeted within a single package. It can take in some flags like `npm run build -- --production`. Note that since this is a npm run script, any flags passed in should be separated with a `--`.
-
-## `npm run clean`
+### `npm run clean`
 
 Cleans the package build artifacts. Combined with the `npm run build` command, this has the effect of a rebuild.
 
-## `npm run update-snapshots`
+### `npm run update-snapshots` (package)
 
-You can update `jest` snapshots one package at a time. Though it is recommended to just do this at the repo level.
+Update `jest` snapshots for a particular package. (Not available in all packages.)
 
-## `npm run update-api`
+### `npm run update-api` (package)
 
-You can also update the API snapshots one package at a time. Again, it is recommended that you would run this at the repo root level.
+Update the API review file for a particular package. (Not available in all packages.)
 
-## `npm start`
+### `npm start` (package)
 
-Innerloop development of any of the packages other than OUFR would require you to run `npm start` at the right package. Note that `npm` recognizes `start` as a command and means exactly the same thing as `npm run start`.
+Start an inner development loop for a particular package. (Not available in all packages.)
 
-## `npm run start-test`
+### `npm run start-test`
 
-This enables an innerloop development of `jest` tests. It fires up `jest` in watch mode, and by default will only run tests that it detected has changed according to what files had been modified.
+This command (not available in all packages) starts an "inner loop" for `jest` tests. It fires up `jest` in watch mode, and by default will only run tests that it detects are relevant to modified files.
 
-When you are focusing on a single unit test file, you can use the `jest` test file pattern feature to scope the run to make it faster:
+To focus on a single file, you can include a filename pattern in the command to make it faster:
 
-`npm run start-test footest` 
+`npm run start-test TextField` 
 
-## `npm run just`
+### `npm run just`
 
-Fabric uses the [`just`](https://github.com/kenotron/just-task) build system. All build, test, lint tasks are defined as `just` tasks. These tasks are sequenced in parallel and series in a deterministic way according to the definition inside `/scripts/just-task.js`. To run some of these tasks individually, you can call it this way:
+Fabric uses the [`just`](https://github.com/kenotron/just-task) build system. All build, test, and lint tasks are defined as `just` tasks. These tasks are sequenced in parallel and series in a deterministic way according to the definition inside the project's `just-task.js`. 
 
-`npm run just ts:commonjs` 
-
-or 
-
-`npm run just jest-watch`
+To run only an individual task, you can use `npm run just`. Some (non-comprehensive) examples:
+- `npm run just ts`
+- `npm run just ts:commonjs`
+- `npm run just lint`
+- `npm run just jest`
  
