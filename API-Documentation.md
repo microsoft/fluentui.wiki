@@ -12,7 +12,7 @@ Right now, api-docs reads api.json files from the following packages:
 
 The package relies on the following inline tag to determine the right place for an API: `{@docCategory PageName}`. By including this tag in your [TSDoc comment](https://api-extractor.com/pages/tsdoc/doc_comment_syntax/), where `PageName` is the API reference page where you want your API to live, you'll see your API documented on the Fabric website. 
 
-For example, if you wanted the `ISliderProps` to show up on the 'Slider' page, it would look like the following:
+For example, if you wanted `ISliderProps` to show up on the 'Slider' page, it would look like the following:
 
 ```tsx
 /**
