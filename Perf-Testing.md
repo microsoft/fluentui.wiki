@@ -132,7 +132,7 @@ Component Perf Analysis:
             <td><a href="http://fabricweb.z5.web.core.windows.net/pr-deploy-site/refs/pull/9516/merge/perf-test/SplitButtonNew_master.html">14086</a></td>
             <td><a href="http://fabricweb.z5.web.core.windows.net/pr-deploy-site/refs/pull/9516/merge/perf-test/SplitButtonNew_pr.html">9225</a></td>
            </tr>
-            </table>* Sample counts can vary by up to 30% and shouldn't be used solely for determining regression.  Flamegraph links are provided to give a hint on deltas introduced by PRs and potential bottlenecks.<div id="perfComment9423"/>
+            </table><div id="perfComment9423"/>
 
 We can see a lower number of counts implying improvement for each listed component in the PR. This feature currently does not assess regression due to variance that can occur, particularly in server CI environments (per the table's footnote.)
 
