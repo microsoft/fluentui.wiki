@@ -1,4 +1,5 @@
 ### What's new
+* [Perf Testing](Perf-Testing)
 * [Fabric 7.0 release notes](Fabric-7)
 * [Slots & Tokens](Slots-&-Tokens)
 * [Layer & Portals](Layer-&-Portals)
