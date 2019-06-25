@@ -1,5 +1,3 @@
-# Perf Testing
-
 Performance Testing is a feature that runs on all PRs opened against Fabric. This page provides an overview of this feature.
 
 ## Sample Performance Test Results Table
