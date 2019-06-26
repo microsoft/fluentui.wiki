@@ -95,7 +95,7 @@ Component Perf Analysis:
 
 Each sample number entry links to a flamegraph, which looks like the following:
 
-![imageB](https://user-images.githubusercontent.com/26070760/60136445-07304c00-9759-11e9-882a-33d73575dc15.png)
+<a target="_blank" href="https://user-images.githubusercontent.com/26070760/60136445-07304c00-9759-11e9-882a-33d73575dc15.png"><img src="https://user-images.githubusercontent.com/26070760/60136445-07304c00-9759-11e9-882a-33d73575dc15.png" width="1385"/></a>
 
 ## Perf Test Results Intepretation
 
@@ -138,12 +138,11 @@ We can see a lower number of counts implying improvement for each listed compone
 
 If we look at [`Master Samples` for `SplitButtonNew`](http://fabricweb.z5.web.core.windows.net/pr-deploy-site/refs/pull/9516/merge/perf-test/SplitButtonNew_master.html), we find the following:
 
-![image1A](https://user-images.githubusercontent.com/26070760/60136592-727a1e00-9759-11e9-907c-5f0a26e5f489.png)
+<a target="_blank" href="https://user-images.githubusercontent.com/26070760/60136592-727a1e00-9759-11e9-907c-5f0a26e5f489.png"><img src="https://user-images.githubusercontent.com/26070760/60136592-727a1e00-9759-11e9-907c-5f0a26e5f489.png" width="1466"/></a>
 
 `StackView` is consuming nearly 25% of render time. The PR actually removes usage of `Stack` from the Button components, so we expect to see the resulting perf numbers go down. If we review the [`PR Samples` for `SplitButtonNew`](http://fabricweb.z5.web.core.windows.net/pr-deploy-site/refs/pull/9516/merge/perf-test/SplitButtonNew_pr.html):
 
-![image2A](https://user-images.githubusercontent.com/26070760/60136684-b40ac900-9759-11e9-9c77-703207d05fec.png)
-
+<a target="_blank" href="https://user-images.githubusercontent.com/26070760/60136684-b40ac900-9759-11e9-9c77-703207d05fec.png"><img src="https://user-images.githubusercontent.com/26070760/60136684-b40ac900-9759-11e9-9c77-703207d05fec.png" width="1385"/></a>
 
 ## Running Tests Locally
 
