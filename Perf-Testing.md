@@ -155,7 +155,7 @@ From the `apps/perf-test` directory:
 
 ### Arguments
 
-The perf test script also supports the following arguments:
+The perf test script also supports the following optional arguments:
 
 | Argument | Description |
 |----------|-------------|
