@@ -151,7 +151,7 @@ From the `apps/perf-test` directory:
 * `npm run just run-perf-test`: Only runs perf-test scenarios. Assumes perf-test has been built previously.
 
 > ⚠️  
-> If you are adding or modifying scenarios you must use `npm run just perf-test` to pick up scenario changes.
+> If you are adding or modifying scenarios you must use `npm run just perf-test` to rebuild and pick up scenario changes.
 
 # Questions
 
