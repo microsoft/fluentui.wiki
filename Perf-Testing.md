@@ -153,6 +153,19 @@ From the `apps/perf-test` directory:
 > ⚠️  
 > If you are adding or modifying scenarios you must use `npm run just perf-test` to rebuild and pick up scenario changes.
 
+### Arguments
+
+The perf test script also supports the following arguments:
+
+| Argument | Description |
+|----------|-------------|
+| `--scenarios` | Comma separated list of scenario names to test. |
+| `--iterations` | Number of iterations to run for each scenario. |
+
+Here is an example of their use:
+
+`npm run just perf-test -- --scenarios SplitButton,SplitButtonNew --iterations 1000`
+
 # Questions
 
 ### What are flamegraphs?
