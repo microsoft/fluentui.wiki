@@ -1,4 +1,4 @@
-Performance Testing is a feature that runs on all PRs opened against Fabric. This page provides an overview of this feature.
+Performance testing with flamegraphs is a feature that runs on all PRs opened against Fabric and was introduced with [PR #9550](https://github.com/OfficeDev/office-ui-fabric-react/pull/9550). This page provides an overview of this feature.
 
 ## Sample Performance Test Results Table
 
@@ -158,7 +158,7 @@ Flamegraphs are representations of call hierarchies that show time consumed by n
 
 ### What should I do if it looks like my PR has a perf regression?
 
-If you don't expect any perf changes, it's possible that the regression is due to sample variance. Even if overall sample counts change, the call hierarchy and percentages they consume in the flamegraph should be consistent. Viewing the generate flamegraphs for consistency can help reveal any significant changes in behavior.
+If you don't expect any perf changes, it's possible that the regression is due to sample variance. Even if overall sample counts change, the call hierarchy and percentages they consume in the flamegraph should be consistent. Viewing the generated flamegraphs for consistency can help reveal any significant changes in behavior.
 
 Variance will also tend to be higher in a server environment. You may get more consistent results locally and can run perf test as described above to confirm results.
 
@@ -168,7 +168,7 @@ Variance is fundamentally caused by the sample-based approach that V8 uses (the 
 
 ### Why are results listed in samples instead of time units?
 
-Since Puppeteer has been configured to disable optimizations to reduce variance, translating samples to time units really has no absolute meaning. Instead they are provided as a unitless measurement in order to get a feel for perf deltas on PRs.
+Since Puppeteer has been configured to disable optimizations to reduce variance, translating samples to time units really has no absolute meaning. Instead they are provided as a unitless measurement in order to get a qualitative feel for perf deltas on PRs.
 
 ### Why so many iterations per scenario? How do flamegraphs show more levels than Chrome profiler?
 
@@ -181,7 +181,7 @@ You can add a scenario to [perf-test](https://github.com/OfficeDev/office-ui-fab
 # Future improvements
 
 * Improve flamegraph readability.
-* Modularize performance test for use in projects outside of Fabric.
 * Expand scenario testing to measure dynamic performance, such as scrolling and resizing the browser window.
 * Find methods or alternatives for mitigating or filtering out variance for automated regression analysis.
+* Modularize performance test for use in projects outside of Fabric.
 
