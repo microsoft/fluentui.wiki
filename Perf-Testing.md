@@ -146,7 +146,7 @@ If we look at [`Master Samples` for `SplitButtonNew`](http://fabricweb.z5.web.co
 
 ## Running Tests Locally
 
-The perf test app does not get built by default with `npm install`. Make sure you run `rush build --to perf-test` or `rush build` before running any perf tests.
+The perf test app and some of its dependencies do not get built by default with `npm install`. Make sure you run `rush build --to perf-test` or `rush build` before running any perf tests.
 
 From the `apps/perf-test` directory:
 * `npm run just perf-test`: Builds perf-test package and runs perf-test scenarios.
