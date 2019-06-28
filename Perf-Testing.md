@@ -194,7 +194,9 @@ Perf testing generates flamegraphs using a rollup strategy, rolling together the
 
 ### How do I add a scenario test?
 
-You can add a scenario to [perf-test](https://github.com/OfficeDev/office-ui-fabric-react/tree/master/apps/perf-test/src/scenarios) similar to the others listed and it will automatically be picked up. Please note, however, that each scenario will add 5-60 seconds to build time (assuming the current 5,000 iteration default holds.) In the future, scenarios may be more selectively filtered for CI integration in order to keep build time manageable.
+You can add a scenario to [perf-test](https://github.com/OfficeDev/office-ui-fabric-react/tree/master/apps/perf-test/src/scenarios) similar to the others listed and it will automatically be picked up. Optionally, you can also add your scenario to [scenarioNames.ts](https://github.com/OfficeDev/office-ui-fabric-react/blob/master/apps/perf-test/src/scenarioNames.js) to give it a more readable name. 
+
+Please note that each scenario will add 5-60 seconds to build time (assuming the current 5,000 iteration default holds.) In the future, scenarios may be more selectively filtered for CI integration in order to keep build time manageable.
 
 > ⚠️  
 > When you add or modify a scenario, `apps/perf-test` must be rebuilt with `npm run build` or `npm run just perf-test` in order to absorb the new scenario for testing locally.
