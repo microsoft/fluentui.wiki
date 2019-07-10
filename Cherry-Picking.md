@@ -5,7 +5,7 @@ https://git-scm.com/docs/git-cherry-pick
 
 Say there is a bug fix made in Fabric 7.0 that you need in Fabric 6.0. Here are the steps you can take to cherry pick that commit into Fabric 6.0.
 
-1. Open up the PR with those changes in Fabric 7.0 and copy the commit hash.
+1. Open up the PR with those changes and copy the commit hash.
 2. In your forked repo, check out a branch off of the 6.0 branch. 
   git fetch upstream 6.0
   git checkout upstream/6.0
