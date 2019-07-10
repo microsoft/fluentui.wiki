@@ -9,7 +9,7 @@ Please write a change description such that it is easy for the release manager t
 
 ## Change annotation
 
-Our builds are qualified using the [Semver](https://semver.org/) notation. Please do spend some time reading the Semver defintions.
+Our builds are qualified using the [Semver](https://semver.org/) notation. Please do spend some time reading the Semver definitions.
 
 ### Patch
 
