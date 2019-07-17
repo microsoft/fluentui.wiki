@@ -12,9 +12,10 @@ We do not plan on cherrypicking all Fabric 7 fixes into 6.0. We will certainly c
 
 Fabric 7 is shipping the package `@uifabric/migration` which will ease the transition from Fabric 6 to Fabric 7.
 
-Before upgrading to Fabric 7 consider running the below in your source code directory. Beware that when run with the `-w` option it will modify files in-place, so ensure that files are committed to source control beforehand.
+Before upgrading to Fabric 7 run the command below in your source code directory to identify changes that need to be made before upgrading. Run the command with the `-w` option to have the script automatically update your code with these suggestions. Beware that the `-w` option will modify files in-place, so ensure that files are committed to source control beforehand.
 
 ```bash
+# note to use 7.0.0, not the current release number 
 npx @uifabric/migration 7.0.0
 ```
 
