@@ -70,7 +70,7 @@ To see a demo app with the OUFR components and much of our development happens i
 
 ### `yarn buildto`
 
-`yarn buildto [project]` is a command short cut for being all packages up to a certain package. That means the specified package and its dependencies would be built. The project name can be just a substring. For example:
+`yarn buildto [project]` is a command for building dependent packages up to a certain package. That means the specified package and its dependencies would be built. The project name can be just a substring. For example:
 
 `yarn buildto office` would build `office-ui-fabric-react` package and its dependencies. If more than one project is matched, all the matched packages and their dependencies would be built in reverse topological order.
 
