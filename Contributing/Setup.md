@@ -50,9 +50,10 @@ If you wish to contribute changes back to the **office-ui-fabric-react** reposit
 Next, build the code.
 
 ```
-> cd office-ui-fabric-react
-> npm install
-> npm start
+cd office-ui-fabric-react
+yarn
+yarn builddemo
+yarn start
 ```
 
 ## Setting up the upstream repository
