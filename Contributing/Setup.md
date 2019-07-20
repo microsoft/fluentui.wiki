@@ -6,6 +6,8 @@ This document describes how to set up your development environment and contribut
 
 - Make sure you have a **GitHub** account. If not, [create one](https://github.com/join).
 - Install [**Node.js LTS 10**](https://nodejs.org/en/).
+- Install [**Yarn**](https://yarnpkg.com).
+  - the easiest way is to run `npm install -g yarn`
 - Install **[Git](https://git-scm.com/)**.
 - For code editing we like **[Visual Studio Code](https://code.visualstudio.com/)**
   - If you use VS Code, we recommend the **[Prettier plugin](https://marketplace.visualstudio.com/items?itemName=esbenp.prettier-vscode)**.
