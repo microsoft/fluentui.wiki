@@ -1,4 +1,4 @@
-Office UI Fabric React now uses Rush 5.
+Office UI Fabric React 5.x and 6.x branches use Rush 5.
 
 ## rush update
 
