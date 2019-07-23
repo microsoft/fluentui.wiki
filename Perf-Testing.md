@@ -146,17 +146,17 @@ If we look at [`Master Samples` for `SplitButtonNew`](http://fabricweb.z5.web.co
 
 ## Running Tests Locally
 
-The perf test app and some of its dependencies do not get built by default with `npm install`. Make sure you run `rush build --to perf-test` or `rush build` before running any perf tests.
-
-> ⚠️  
-> If you make further Fabric changes locally, you must rebuild to perf-test by doing `rush build --to perf-test` to pick up those changes.
+The perf test app and some of its dependencies may not get built with default build commands. Make sure you do a [build to perf-test](https://github.com/OfficeDev/office-ui-fabric-react/wiki/Build-Commands) before running any perf tests.
 
 From the `apps/perf-test` directory:
-* `npm run just perf-test`: Builds perf-test package and runs perf-test scenarios.
-* `npm run just run-perf-test`: Only runs perf-test scenarios. Assumes perf-test has been built previously.
+* `yarn just perf-test`: Builds perf-test package and runs perf-test scenarios.
+* `yarn just run-perf-test`: Only runs perf-test scenarios. Assumes perf-test has been built previously.
 
 > ⚠️  
-> If you are adding or modifying scenarios you must use `npm run just perf-test` to rebuild and pick up scenario changes.
+> If you modify Fabric source, you must do another build to perf-test to pick up those changes.
+
+> ⚠️  
+> If you are adding or modifying scenarios you must use `yarn just perf-test` to build and pick up scenario changes.
 
 ### Arguments
 
@@ -169,7 +169,7 @@ The perf test script also supports the following optional arguments:
 
 Here is an example of their use:
 
-`npm run just perf-test -- --scenarios SplitButton,SplitButtonNew --iterations 1000`
+`yarn just perf-test -- --scenarios SplitButton,SplitButtonNew --iterations 1000`
 
 # Questions
 
@@ -202,7 +202,7 @@ You can add a scenario to [perf-test](https://github.com/OfficeDev/office-ui-fab
 Please note that each scenario will add 5-60 seconds to build time (assuming the current 5,000 iteration default holds.) In the future, scenarios may be more selectively filtered for CI integration in order to keep build time manageable.
 
 > ⚠️  
-> When you add or modify a scenario, `apps/perf-test` must be rebuilt with `npm run build` or `npm run just perf-test` in order to absorb the new scenario for testing locally.
+> When you add or modify a scenario, you must rebuild perf-test or run `yarn run perf-test` in order to absorb the new scenario for testing locally.
 
 # Future improvements
 
