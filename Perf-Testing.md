@@ -148,7 +148,7 @@ If we look at [`Master Samples` for `SplitButtonNew`](http://fabricweb.z5.web.co
 
 The perf test app and some of its dependencies may not get built with default build commands. Make sure you do a [build to perf-test](https://github.com/OfficeDev/office-ui-fabric-react/wiki/Build-Commands) before running any perf tests.
 
-From the `apps/perf-test` directory:
+After building to perf-test and its dependencies you can run perf-test from the `apps/perf-test` directory:
 * `yarn just perf-test`: Builds perf-test package and runs perf-test scenarios.
 * `yarn just run-perf-test`: Only runs perf-test scenarios. Assumes perf-test has been built previously.
 
