@@ -24,6 +24,7 @@ These commands should be run from the root of the Fabric Git repo.
 |[`yarn change`](#yarn-change)|Create change files|
 |[`yarn update-snapshots`](#yarn-update-snapshots-repo)|Update Jest snapshots for `office-ui-fabric-react`|
 |[`yarn update-api`](#yarn-update-api-repo)|Update API review file for `office-ui-fabric-react`|
+|[`yarn update-a11y`](#yarn-update-a11y-repo)|Update accessibility snapshots for `office-ui-fabric-react`|
 |[`yarn`](#yarn-update)|Use when adding/modifying dependencies|
 |[`yarn create-component`](#yarn-create-component)|Create a new experimental component|
 |[`yarn create-package`](#yarn-create-package)|Create a new package|
