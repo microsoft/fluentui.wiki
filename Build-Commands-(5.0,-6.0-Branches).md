@@ -22,6 +22,7 @@ These commands should be run from the root of the Fabric Git repo.
 |[`npm run codepen`](#npm-run-codepen)|Use a local build in codepen|
 |[`npm run change`](#npm-run-change)|Create change files|
 |[`npm run update-snapshots`](#npm-run-update-snapshots-repo)|Update Jest snapshots for `office-ui-fabric-react`|
+|[`npm run update-a11y`](#npm-run-update-a11y)|Update accessibility test snapshots|
 |[`npm run update-api`](#npm-run-update-api-repo)|Update API review file for `office-ui-fabric-react`|
 |[`npm run rush-update`](#npm-run-rush-update)|Use when adding/modifying dependencies|
 |[`npm run create-component`](#npm-run-create-component)|Create a new experimental component|
@@ -92,6 +93,10 @@ After you've checked changes into a local branch, you'll need to create change f
 We use Jest snapshots heavily in our repository. In fact, all the examples are snapshotted. So, even the most granular change within our component code will probably require an update to the snapshots. These updates are expected to be checked in along with the component code.
 
 This command can either be run at the repo root to update snapshots in OUFR, or in an individual project to update that project's snapshots.
+
+### `npm run update-a11y`
+
+This command updates the Jest snapshots for the accessibility checker tests (`apps/a11y-tests`).
 
 ### `npm run update-api` (repo)
 
