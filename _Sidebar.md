@@ -5,6 +5,7 @@
 * [Layer & Portals](Layer-&-Portals)
 * [Rush 5 change notes](Rush-5-Change-Notes)
 * [Fabric 6.0 release notes](Fabric-6-Release-Notes)
+* [Cherry-picking from 7.0 to 6.0](Cherry-Picking-fixes-from-Fabric-7.0-to-6.0)
 
 ### Usage
 * [Setup (configuring your environment)](Setup)
