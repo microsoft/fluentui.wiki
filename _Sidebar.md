@@ -51,7 +51,7 @@
 ### References
 * [FAQ](FAQ)
 * [Browser Support](Browser-Support)
-* [mergeStyles reference](mergeStyles)
+* [mergeStyles reference](https://github.com/OfficeDev/office-ui-fabric-react/blob/master/packages/merge-styles/README.md)
 * [Migration from 4.x to 5.x](Fabric5)
 
 ### Useful Tools
