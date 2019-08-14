@@ -60,12 +60,53 @@ The migration package currently supports migrations to the following versions:
 
 ## 7.0.0
 
-- ColorPicker - onChanged props removed *(Notify only)*
-- ComboBox - onChanged removed *(Notify only)*
-- ComboBox - remove use of deprecated props
-- DetailsRowCheck - isSelected has been removed. Use DetailsRowCheck.selected instead.
-- React - createRef should come from React.createRef, not from office-ui-fabric-react
-- React - rename componentWillReceiveProps with UNSAFE_componentWillReceiveProps
-- SearchBox - onChange args changed  *(Notify only)*
-- Slider - ValuePosition removed  *(Notify only)*
-- Util - autobind decorator removed  *(Notify only)*
+### ColorPicker - onChanged props removed *(Notify only)*
+`TODO`
+
+### ComboBox - onChanged removed *(Notify only)*
+`TODO`
+
+### ComboBox - remove use of deprecated props
+`TODO`
+
+### DetailsRowCheck - isSelected has been removed. Use DetailsRowCheck.selected instead.
+`TODO`
+
+### React - createRef should come from React.createRef, not from office-ui-fabric-react
+`TODO`
+
+### React - rename componentWillReceiveProps with UNSAFE_componentWillReceiveProps
+`TODO`
+
+###  SearchBox - onChange args changed  *(Notify only)*
+`TODO`
+
+### Slider - ValuePosition removed  *(Notify only)*
+`TODO`
+
+### Util - autobind decorator removed  *(Notify only)*
+
+Fabric 6 and earlier versions shipped a decorator called `autobind`. Autobind takes a function definition and binds it to `this` on class instantiation, such that all calls to the method would have a predicable `this` value regardless of their invocation.
+
+In practice, a const lambda function provides the same guarantees of binding `this` without the need for annotation support, which is not on by default.
+
+In practice, these are the practical changes needed:
+
+```ts
+class Foo {
+  private _val = 0;
+
+  // using autobind - no longer supported directly by fabric
+  @autobind
+  bar(): void {
+    console.log(this._val); // this is always bound correctly
+  }
+
+  // recommended
+  const bar = (): void => {
+    console.log(this._val); // this is always bound correctly
+  }
+}
+```
+
+If stopping use of `@autobind` represents a large migration burden, consider implementing it in your own codebase or finding an implementation in a pre-existing package, as several exist.
