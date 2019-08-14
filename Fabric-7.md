@@ -19,7 +19,7 @@ Before upgrading to Fabric 7 run the command below in your source code directory
 npx @uifabric/migration 7.0.0
 ```
 
-For a complete list of migration changes that are applied when running this tool, see our [@uifabric-migration](@uifabric-migration) wiki page.
+*For a complete list of breaking changes, see [@uifabric-migration](@uifabric-migration).*
 
 ## Changes related to the Fluent theme
 
