@@ -8,7 +8,7 @@ We will continue to support both Fabric 5 and 6. These versions will live within
 
 We do not plan on cherrypicking all Fabric 7 fixes into 6.0. We will certainly cherrypick any severe bugs or impactful low-risk performance improvements. The same release pipeline running for 6.0 today (releasing each day if changes have been made) will still continue.
 
-## Migration
+## Upgrade Path (Migrations and Breaking Changes)
 
 Fabric 7 is shipping the package `@uifabric/migration` which will ease the transition from Fabric 6 to Fabric 7.
 
