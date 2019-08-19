@@ -1,5 +1,8 @@
 ## [No ARIA is better than bad ARIA.](https://www.w3.org/TR/wai-aria-practices-1.1/#no_aria_better_bad_aria)
 
+## Supported Configurations
+* Microsoft Edge & Narrator
+
 ## Assumptions
 
 Don't assume:
@@ -8,20 +11,25 @@ Don't assume:
 * That the issue is with Fabric as opposed to MS Edge/Narrator/consuming app/third-party software.
 
 ## General Troubleshooting Guidelines 
-1. Note applicable references:
-    * [ARIA Role Definitions](https://www.w3.org/TR/wai-aria-1.1/#role_definitions) for determining component attribute behavior by component's `role` attribute.
-    * [ARIA Attributes](https://www.w3.org/TR/wai-aria-1.1/#state_prop_def) for determining required attributes and correct attribute behavior.
-    * [ARIA Design Patterns](https://www.w3.org/TR/wai-aria-practices-1.1/#aria_ex) for specifying component behavior, such as navigation behavior.
+1. Check for duplicate issues! Many accessibility issues are reported multiple times. If they are caused by external factors such as screen reader issues they may take some time to resolve.
+
 1. Find a reference example implementing the same [ARIA `role`](https://www.w3.org/TR/wai-aria-1.1/#role_definitions) and see if the reference exhibits the same behavior. 
     * Examples are usually found with a simple search of terms of "aria *role* example", such as ["aria grid example"](https://www.w3.org/TR/wai-aria-practices/examples/grid/dataGrids.html).
     * Determine what `role` the component is using. This is most often accomplished by looking for `role` attribute value either in the source code or by inspecting the element's `role` attribute in a browser.
     * The easiest way to find a reference is to search for `aria role x` or `aria attribute y` where `x` is the component role and `y` is the attribute name. For example searching `aria grid role` brings up some reference implementations for various grid implementations.
 
-2. Cross-test across browsers and between JAWS / NVDA / Narrator to narrow down issue between Fabric, Narrator and Microsoft Edge. 
-    * If the issue does not occur in all browsers for a given screen reader, the issue may be browser-related.
-    * If the issue does not occur for all screen readers, the issue may be screen reader-related.
+1. Test the ARIA reference example with Microsoft Edge and Narrator.
+    * If the issue does happen with Microsoft Edge and Narrator with ARIA reference examples, this is a strong indicator of a Microsoft Edge or Narrator issue and should be resolved as external.
+    * If the issue does not happen with Microsoft Edge and Narrator:
+        * If the issue is reported against JAWS, NVDA, or another browser, the issue is with the screen reader or browser and should most likely be resolved as external.
+        * If the issue is reported against Microsoft Edge & Narrator, then continue trubleshooting below.
 
-3. Use auditing tools to validate implementation.
+1. Verify ARIA is implemented by Fabric correctly. Note applicable references:
+    * [ARIA Role Definitions](https://www.w3.org/TR/wai-aria-1.1/#role_definitions) for determining component attribute behavior by component's `role` attribute.
+    * [ARIA Attributes](https://www.w3.org/TR/wai-aria-1.1/#state_prop_def) for determining required attributes and correct attribute behavior.
+    * [ARIA Design Patterns](https://www.w3.org/TR/wai-aria-practices-1.1/#aria_ex) for specifying component behavior, such as navigation behavior.
+
+1. Use auditing tools to validate implementation.
     * Lighthouse (Chrome Dev Tools)
         * Accessible via `Chrome Dev Tools` -> `Audits` tab -> `Peform an audit...` -> `Accessibility` check option -> `Run audit`.
         * Reports can be saved locally and viewed using [Lighthouse Viewer](https://googlechrome.github.io/lighthouse/viewer2x/). 
