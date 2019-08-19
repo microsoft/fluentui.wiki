@@ -10,7 +10,7 @@ Don't assume:
 * That any ARIA is better than no ARIA.
 * That the issue is with Fabric as opposed to MS Edge/Narrator/consuming app/third-party software.
 
-## General Troubleshooting Guidelines 
+## Troubleshooting
 1. Check for duplicate issues! Many accessibility issues are reported multiple times. If they are caused by external factors such as screen reader issues they may take some time to resolve.
 
 1. Find a reference example implementing the same [ARIA `role`](https://www.w3.org/TR/wai-aria-1.1/#role_definitions) and see if the reference exhibits the same behavior. 
