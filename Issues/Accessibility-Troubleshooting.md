@@ -1,6 +1,9 @@
 ## Supported Configurations
 * Microsoft Edge & Narrator
 
+## Other Configurations
+Issues that do not reproduce in Edge & Narrator should be filed with the respective screen reading software, not the Fabric repo.
+
 ## Troubleshooting
 1. Check for duplicate issues! Many accessibility issues are reported multiple times. If they are caused by external factors such as screen reader issues they may take some time to resolve.
 
