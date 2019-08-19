@@ -1,14 +1,5 @@
-## [No ARIA is better than bad ARIA.](https://www.w3.org/TR/wai-aria-practices-1.1/#no_aria_better_bad_aria)
-
 ## Supported Configurations
 * Microsoft Edge & Narrator
-
-## Assumptions
-
-Don't assume:
-* That any missing ARIA attribute is required. 
-* That any ARIA is better than no ARIA.
-* That the issue is with Fabric as opposed to MS Edge/Narrator/consuming app/third-party software.
 
 ## Troubleshooting
 1. Check for duplicate issues! Many accessibility issues are reported multiple times. If they are caused by external factors such as screen reader issues they may take some time to resolve.
@@ -36,9 +27,16 @@ Don't assume:
 
 ## Fixing Issues
 
+### [No ARIA is better than bad ARIA.](https://www.w3.org/TR/wai-aria-practices-1.1/#no_aria_better_bad_aria)
+
+Don't assume:
+* That any missing ARIA attribute is required. 
+* That any ARIA is better than no ARIA.
+* That the issue is with Fabric as opposed to MS Edge/Narrator/consuming app/third-party software.
+
 Before modifying ARIA roles, attributes or component navigation behavior, make sure you check the [ARIA Role Definitions](https://www.w3.org/TR/wai-aria-1.1/#role_definitions), [ARIA Attributes](https://www.w3.org/TR/wai-aria-1.1/#state_prop_def), and [ARIA Design Patterns](https://www.w3.org/TR/wai-aria-practices-1.1/#aria_ex) to verify correct behavior.
 
-### Example of Reported Issue
+## Example of Reported Issue
 
 Let's say we have an issue that says `Toggle` is not dictating its description AND `aria-label` must be added to `Toggle` for voice dictation.
 
