@@ -9,6 +9,7 @@ npm init uifabric
 It'll prompt you for a project name. If you choose to create a project called `my-app`, you can start working on the project like this:
 
 ```
+cd my-app
 npm start
 ```
 
