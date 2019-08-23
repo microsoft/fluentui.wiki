@@ -1,5 +1,9 @@
+**This page contains notes about the process of moving the Fluent styles from the fluent-theme package into the components themselves. It is not likely to be relevant for consumers of Fabric.**
+
+----------
+
 ## Step 1
-Add Customizer wrapper to each jest test for matching snapshots and pass to it the FluentCustomizations object imported by file path from the fluent-theme package. See example here: 
+Add Customizer wrapper to each jest test for matching snapshots and pass to it the FluentCustomizations object imported by file path from the fluent-theme package. 
 
 ## Step 2
 Run the npm run update-snapshots. This will update the snapshots to look exactly like if the fluent styles were applied already. 
