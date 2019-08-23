@@ -8,8 +8,8 @@ Component Perf Analysis:
   <table>
   <tr>
     <th>Scenario</th>
-    <th>Master Samples *</th>
-    <th>PR Samples *</th>
+    <th>Master Ticks *</th>
+    <th>PR Ticks *</th>
   </tr><tr>
             <td>BaseButton</td>
             <td><a href="http://fabricweb.z5.web.core.windows.net/pr-deploy-site/refs/pull/9516/merge/perf-test/BaseButton_master.html">883</a></td>
@@ -105,8 +105,8 @@ Component Perf Analysis:
   <table>
   <tr>
     <th>Scenario</th>
-    <th>Master Samples *</th>
-    <th>PR Samples *</th>
+    <th>Master Ticks *</th>
+    <th>PR Ticks *</th>
   </tr><tr>
             <td>BaseButtonNew</td>
             <td><a href="http://fabricweb.z5.web.core.windows.net/pr-deploy-site/refs/pull/9516/merge/perf-test/BaseButtonNew_master.html">3734</a></td>
@@ -136,11 +136,11 @@ Component Perf Analysis:
 
 We can see a lower number of counts implying improvement for each listed component in the PR. This feature currently does not assess regression due to variance that can occur, particularly in server CI environments (per the table's footnote.)
 
-If we look at [`Master Samples` for `SplitButtonNew`](http://fabricweb.z5.web.core.windows.net/pr-deploy-site/refs/pull/9516/merge/perf-test/SplitButtonNew_master.html), we find the following:
+If we look at [`Master Ticks` for `SplitButtonNew`](http://fabricweb.z5.web.core.windows.net/pr-deploy-site/refs/pull/9516/merge/perf-test/SplitButtonNew_master.html), we find the following:
 
 <a target="_blank" href="https://user-images.githubusercontent.com/26070760/60136592-727a1e00-9759-11e9-907c-5f0a26e5f489.png"><img src="https://user-images.githubusercontent.com/26070760/60136592-727a1e00-9759-11e9-907c-5f0a26e5f489.png" width="1466"/></a>
 
-`StackView` is consuming nearly 25% of render time. The PR actually removes usage of `Stack` from the Button components, so we expect to see the resulting perf numbers go down. If we review the [`PR Samples` for `SplitButtonNew`](http://fabricweb.z5.web.core.windows.net/pr-deploy-site/refs/pull/9516/merge/perf-test/SplitButtonNew_pr.html):
+`StackView` is consuming nearly 25% of render time. The PR actually removes usage of `Stack` from the Button components, so we expect to see the resulting perf numbers go down. If we review the [`PR Ticks` for `SplitButtonNew`](http://fabricweb.z5.web.core.windows.net/pr-deploy-site/refs/pull/9516/merge/perf-test/SplitButtonNew_pr.html):
 
 <a target="_blank" href="https://user-images.githubusercontent.com/26070760/60136684-b40ac900-9759-11e9-9c77-703207d05fec.png"><img src="https://user-images.githubusercontent.com/26070760/60136684-b40ac900-9759-11e9-9c77-703207d05fec.png" width="1385"/></a>
 
@@ -185,15 +185,15 @@ Variance will also tend to be higher in a server environment. You may get more c
 
 ### What is variance and what causes it?
 
-Variance is fundamentally caused by the sample-based approach that V8 uses (the JavaScript engine that Chrome and Puppeteer use) for generating profiles. Since samples are at a fixed interval in time, they are subject to aliasing, CPU load and other factors that can generate variable results given the same code under test. Some of this variance has been mitigated by disabling optimizations in V8.
+Variance is fundamentally caused by the sample-based approach that V8 uses (the JavaScript engine that Chrome and Puppeteer use) for generating profiles. Since ticks are at a fixed interval in time, they are subject to aliasing, CPU load and other factors that can generate variable results given the same code under test. Some of this variance has been mitigated by disabling optimizations in V8.
 
-### Why are results listed in samples instead of time units?
+### Why are results listed in ticks instead of time units?
 
-Since Puppeteer has been configured to disable optimizations to reduce variance, translating samples to time units really has no absolute meaning. Instead they are provided as a unitless measurement in order to get a qualitative feel for perf deltas on PRs.
+Since Puppeteer has been configured to disable optimizations to reduce variance, translating ticks to time units really has no absolute meaning. Instead they are provided as a unitless measurement in order to get a qualitative feel for perf deltas on PRs.
 
 ### Why so many iterations per scenario? How do flamegraphs show more levels than Chrome profiler?
 
-Perf testing generates flamegraphs using a rollup strategy, rolling together the call hierarchy of all iterations of a given scenario. This gives visibility into low level calls that wouldn't be visible when using profiler in Chrome. Function calls that typically run in less than a sample period end up getting hit across many iterations. With 5,000 iterations, lower level function calls will get less than 50 samples, which means only 1 in 100 function calls are getting sampled. These samples would have been missed with one iteration and would not have shown up in the flamegraph.
+Perf testing generates flamegraphs using a rollup strategy, rolling together the call hierarchy of all iterations of a given scenario. This gives visibility into low level calls that wouldn't be visible when using profiler in Chrome. Function calls that typically run in less than a sample period end up getting hit across many iterations. With 5,000 iterations, lower level function calls will get less than 50 ticks, which means only 1 in 100 function calls are getting sampled. These ticks would have been missed with one iteration and would not have shown up in the flamegraph.
 
 ### How do I add a scenario test?
 
