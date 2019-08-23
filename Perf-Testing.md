@@ -189,7 +189,7 @@ Variance is fundamentally caused by the sample-based approach that V8 uses (the 
 
 ### Why are results listed in ticks instead of time units?
 
-Since Puppeteer has been configured to disable optimizations to reduce variance, translating ticks to time units really has no absolute meaning. Instead they are provided as a unitless measurement in order to get a qualitative feel for perf deltas on PRs.
+Perf Test renders many iterations of a scenario to get more depth in the graphs. Additionally, Puppeteer has been configured to disable optimizations to reduce variance, impacting overall execution time. As a result, showing results in time units would lead to confusion. Instead, results are display in ticks in order to get a qualitative feel for perf deltas on PRs.
 
 ### Why so many iterations per scenario? How do flamegraphs show more levels than Chrome profiler?
 
