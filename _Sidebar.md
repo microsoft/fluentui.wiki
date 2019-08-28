@@ -22,7 +22,7 @@
 * [CLA](CLA)
 * [Overview](Contributing)
 * [Setup](Setup)
-* [Fixing Bugs](Bug-Fixes)
+* [Development Workflow)(Development-Workflow)
 * [Change Files](Change-Files)
 * [API Extractor](API-Extractor)
 * [Build Commands](Build-Commands)
