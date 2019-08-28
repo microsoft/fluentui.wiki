@@ -1,6 +1,6 @@
 This page outlines the major commands used for development in the Fabric repo's **5.0 and 6.0 branches.**
 
-(For the **master** branch, [see this page](../Build-Commands).)
+(For the **master** branch, [see this page](Build-Commands).)
 
 - Quick references
   - [Repo-wide commands](#quick-reference-repo-wide-commands)
