@@ -1,4 +1,6 @@
-This page outlines the major commands used for development in the Fabric repo.
+This page outlines the major commands used for development in the Fabric repo **master branch**.
+
+(For the **5.0** and **6.0** branches, [see this page](../Build-Commands-(5.0,-6.0-Branches)).)
 
 - Quick references
   - [Repo-wide commands](#quick-reference-repo-wide-commands)
@@ -6,7 +8,8 @@ This page outlines the major commands used for development in the Fabric repo.
 - [Repo-wide commands](#repo-wide-commands)
   - [Install and build](#install-and-build)
   - [Before check-in](#before-check-in)
-  - [Advanced: modifying dependencies, adding packages/components](#advanced-modifying-dependencies-adding-packagescomponents)
+  - [Troubleshooting](#troubleshooting)
+  - [Advanced: adding packages/components](#advanced-adding-packagescomponents)
 - [Package-specific commands](#package-specific-commands)
 
 ### Quick reference: repo-wide commands
@@ -25,7 +28,7 @@ These commands should be run from the root of the Fabric Git repo.
 |[`yarn update-snapshots`](#yarn-update-snapshots-repo)|Update Jest snapshots for `office-ui-fabric-react`|
 |[`yarn update-api`](#yarn-update-api-repo)|Update API review file for `office-ui-fabric-react`|
 |[`yarn update-a11y`](#yarn-update-a11y-repo)|Update accessibility snapshots for `office-ui-fabric-react`|
-|[`yarn`](#yarn-update)|Use when adding/modifying dependencies|
+|[`yarn scrub`](#yarn-scrub)|Revert the repo to a clean state *(commit or stash your changes first)*|
 |[`yarn create-component`](#yarn-create-component)|Create a new experimental component|
 |[`yarn create-package`](#yarn-create-package)|Create a new package|
 
@@ -52,6 +55,8 @@ In general, we abstract away the tooling behind `yarn` scripts. This way, we can
 ### `yarn` (install)
 
 `yarn` installs dependencies. It should be run immediately after each `git pull` or `git merge` to get your repo back into a consistent state that allows for development. 
+
+If you've added/updated any dependencies, running `yarn` will automatically install those and add them to `yarn.lock`. Updates to this file *must* be checked in with your other changes.
 
 ### `yarn builddemo`
 
@@ -105,13 +110,17 @@ To ensure Fabric has a consistent API that is semver-friendly, we need a way to 
 
 This command can either be run at the repo root to update the OUFR API file, or in an individual project to update that project's API file.
 
-## Advanced: modifying dependencies, adding packages/components
+## Troubleshooting
 
-### `yarn` (update dependencies)
+### `yarn scrub`
 
-If you modify package dependencies in a `package.json` file, use `yarn rush-update` to install these new dependencies and update the dependency version lock file (`shrinkwrap.yaml`). The updated shrinkwrap *must* be checked in along with the `package.json` file.
+**WARNING: Commit or stash any changes you want to keep before running this command!**
 
-`yarn generate` is an alias to this command.
+This command **permanently removes** all `node_modules`, build output, and other untracked files or uncommitted changes. It can sometimes help resolve strange build or install errors.
+
+**Always** run this command when switching between major release branches (`master`, `6.0`, `5.0`) due to install structure differences and the significant number of changed files. (It shouldn't be needed if you're just switching between an official branch like `master` and one of your own branches.)
+
+## Advanced: adding packages/components
 
 ### `yarn create-component`
 
@@ -126,6 +135,8 @@ Use this command to create a new package inside the Fabric repo using a template
 # Package-specific commands
 
 These commands can be used in an individual package during development. You must `cd` to the relevant package's folder before running the commands.
+
+**Do not run plain `yarn` (install) in an individual package.** This should only be run at the repo root.
 
 ### `yarn build` (package)
 
@@ -164,4 +175,5 @@ To run only an individual task, you can use `yarn just`. Some (non-comprehensive
 - `yarn just ts:commonjs`
 - `yarn just lint`
 - `yarn just jest`
- 
+
+Open the project's `just.config.js` and/or the repo-wide `scripts/just.config.js` to see the available task names.
