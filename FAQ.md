@@ -31,44 +31,6 @@ Things to remember while opening an issue
 * Please fill out as many details as you can.
 * We **highly encourage** you to submit PRs for issues.
 
-
-
-```
-  ----------------------------------------------------------------------------------------------
-
-  ### Bug Report
-
-  - __Package version(s)__: (fill this out)
-  - __Browser and OS versions__: (fill this out if relevant)
-
-  #### Priorities and help requested (not applicable if asking question):
-
-  Are you willing to submit a PR to fix? (Yes, No)
-
-  Requested priority: (Blocking, High, Normal, Low)
-
-  Products/sites affected: (if applicable)
-
-  #### Describe the issue:
-
-  <!-- fill this out -->
-
-  #### Actual behavior:
-
-  <!-- fill this out -->
-
-  #### Expected behavior:
-
-  <!-- fill this out -->
-
-  ### If applicable, please provide a codepen repro:
-
-  <!-- See http://codepen.io/dzearing/pens/public/?grid_type=list for a variety of examples -->
-
-  ----------------------------------------------------------------------------------------------
-```
-
-
 ## *Q. Can I contribute to Office UI Fabric React?*
 
 Office UI Fabric React is an open-source distributed project. Lots of developers from inside and outside Microsoft contribute to this project. We highly encourage contributions. There is a core team that works hard to stay on top of the issues and pull requests.
@@ -108,7 +70,7 @@ Please refer to the following documents.
 
 ## *Q. When and how does the issue Triage work?*
 
-The Fabric React core team works hard to stay on top of the open issues. We triage issues at least once a week. Due to an increased volume in the number of issues, we have been triaging more often. Once the issue count is under control, we may go back to the once a week rythm.
+The Fabric React core team works hard to stay on top of the open issues. We have a team member assigned to "shield" each week to triage new issues as they come in.
 
 ### Following issues will qualify as high priority
 
