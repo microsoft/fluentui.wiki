@@ -20,7 +20,7 @@
 ### Contributing
 * [CLA](CLA)
 * [Overview](Contributing)
-* [Setup](Setup)
+* [Setup](Setup) (and development basics)
 * [Development Workflow](Development-Workflow)
 * [Legacy Branches (5.0, 6.0)](Legacy-Branches)
 * [Change Files](Change-Files)
