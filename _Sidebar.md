@@ -3,7 +3,7 @@
 * [Fabric 7.0 release notes](Fabric-7)
 * [Slots & Tokens](Slots-&-Tokens)
 * [Layer & Portals](Layer-&-Portals)
-* [Fabric 6.0 release notes](Fabric-6-Release-Notes)
+* [Legacy Branches (5.0, 6.0)](Legacy-Branches)
 * [Cherry-picking from 7.0 to 6.0](Cherry-Picking-fixes-from-Fabric-7.0-to-6.0)
 
 ### Usage
