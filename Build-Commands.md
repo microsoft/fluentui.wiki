@@ -60,7 +60,7 @@ If you've added/updated any dependencies, running `yarn` will automatically inst
 
 ### `yarn builddemo`
 
-Since most of our development work is on `office-ui-fabric-react` (OUFR), this command will build **up to OUFR**: packages it depends on, OUFR itself, and `fabric-website-resources` which powers `yarn start`. (note: This is the same as running `yarn buildto fabric-website-resources -- --min`).
+Since most of our development work is on `office-ui-fabric-react` (OUFR), this command will build **up to OUFR**: packages it depends on, OUFR itself, and `fabric-website-resources` which powers `yarn start`. (Note: This is the same as running `yarn buildto fabric-website-resources --min`).
 
 ### `yarn start` (repo)
 
@@ -70,9 +70,9 @@ To see a demo app with the OUFR components and much of our development happens i
 
 ### `yarn build` and `yarn buildfast`
 
-`yarn build` does a full rebuild in production mode (abstracting `rush rebuild`).
+`yarn build` does a full rebuild in production mode.
 
-`yarn buildfast` builds only projects that changed (abstracting `rush build`).
+`yarn buildfast` builds only projects that changed.
 
 ### `yarn buildto`
 
@@ -96,7 +96,7 @@ In our bug templates, we encourage bug reporters to submit codepen examples. It 
 
 ### `yarn change`
 
-After you've checked changes into a local branch, you'll need to create change file(s) using `yarn change` and then commit them. A change file tells Rush how to increment each package's semantic version (semver) upon publish. The message in the change file will be included in the package release notes, so make it brief but informative.
+After you've checked changes into a local branch, you'll need to create change file(s) using `yarn change` and then commit them. A change file tells [beachball](https://github.com/microsoft/beachball) how to increment each package's semantic version (semver) upon publish. The message in the change file will be included in the package release notes, so make it brief but informative.
 
 ### `yarn update-snapshots` (repo)
 
