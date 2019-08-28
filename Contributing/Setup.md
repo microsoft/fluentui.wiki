@@ -6,9 +6,7 @@ This document describes how to set up your development environment and contribut
 - [Contributing changes](#contributing-changes)
   - [Creating your own fork](#creating-your-own-fork)
   - [Git configuration](#git-configuration)
-  - [Setting the upstream repository](#setting-the-upstream-repository)
-  - [Building](#building)
-  - [Making code changes and creating a pull request](#making-code-changes-and-creating-a-pull-request)
+  - [Making changes](#making-changes)
   - [Updating from master](#updating-from-master)
 
 # Basic setup
@@ -60,6 +58,8 @@ git clone https://github.com/johndoe/office-ui-fabric-react.git
 
 ## Git configuration
 
+### General settings
+
 We recommend setting up the following Git configuration. In the command line, run:
 
 - `git config --global user.name "Your Name"` - set your name to appear in commits
@@ -67,7 +67,7 @@ We recommend setting up the following Git configuration. In the command line, ru
 - Optional: `git config --global push.default current` - when running `git push`, only include the current branch by default
 - Optional: `git config --global core.editor "code --wait"` - to set VS Code as your Git commit editor (assumes you have VS Code in your `PATH`)
 
-## Setting up the upstream repository
+### Setting up the upstream repository
 
 Before starting to contribute changes, please set your upstream repository to the primary **office-ui-fabric-react** repository.
 
@@ -99,7 +99,13 @@ git remote -v
 
 At this point you are ready to start branching and contributing back changes.
 
-## Building
+## Making changes
+
+### Creating a branch
+
+Create a branch from your fork for your code changes. If you prefer not to use Git on the command line, we recommend using [**SourceTree**](https://www.sourcetreeapp.com/) for working in your repo. (VS Code also has good Git integration, including viewing and staging changed files.)
+
+### Building
 
 Next, build the code.
 
@@ -110,11 +116,11 @@ yarn builddemo
 yarn start
 ```
 
+After you've successfully built for the first time, start making your changes. 
+
 [See this page for details about the development workflow.](Development-Workflow)
 
-## Making code changes and creating a pull request
-
-Create a branch from your fork and start making the code changes. If you prefer not to use Git on the command line, we recommend using [**SourceTree**](https://www.sourcetreeapp.com/) for working in your repo. (VS Code also has good Git integration, including viewing and staging changed files.)
+### Making a pull request
 
 Once you are happy with the changes and want to merge them into the main **office-ui-fabric-react** project, [create a pull request](https://github.com/OfficeDev/office-ui-fabric-react/pulls) from your branch to the `master` branch in `OfficeDev/office-ui-fabric-react`.
 
