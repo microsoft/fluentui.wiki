@@ -1,6 +1,6 @@
 Fabric's recommended styling approach uses CSS-in-JS and revolves around the `styles` prop, which is provided by most Fabric components and allows strongly-typed customizations to individual areas of a component. This article explains how to customize existing styled components, write your own styled components, and convert an existing component which uses SCSS into a styled component.
 
-If you'd like to customize colors and more for the whole app in one place, take a look at the [Theming](../Theming) article instead.
+If you'd like to customize colors and more for the whole app in one place, take a look at the [Theming](Theming) article instead.
 
 - [Using a Styleable Component](#using-a-styleable-component)
   * [`styles` prop](#-styles--prop)
