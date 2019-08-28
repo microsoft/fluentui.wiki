@@ -122,6 +122,8 @@ After you've successfully built for the first time, start making your changes.
 
 ### Making a pull request
 
+Before creating a pull request, be sure to run `yarn change` (in `master`) or `npm run change` (in `5.0`/`6.0`) and provide a high-level description of your change, which will be used in the release notes. Please read the [Change-Files](Change-Files) document for more details.
+
 Once you are happy with the changes and want to merge them into the main **office-ui-fabric-react** project, [create a pull request](https://github.com/OfficeDev/office-ui-fabric-react/pulls) from your branch to the `master` branch in `OfficeDev/office-ui-fabric-react`.
 
 Members on the **office-ui-fabric-react** core team will help merge your changes.
