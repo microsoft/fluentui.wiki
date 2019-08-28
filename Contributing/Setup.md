@@ -101,6 +101,8 @@ At this point you are ready to start branching and contributing back changes.
 
 ## Making changes
 
+For a more detailed walkthrough of this process, see the [Development Workflow](Development-Workflow) page.
+
 ### Creating a branch
 
 Create a branch from your fork for your code changes. If you prefer not to use Git on the command line, we recommend using [**SourceTree**](https://www.sourcetreeapp.com/) for working in your repo. (VS Code also has good Git integration, including viewing and staging changed files.)
