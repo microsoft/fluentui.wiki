@@ -38,7 +38,7 @@ _**Commit or stash any changes you want to keep**_, then run `yarn scrub` (in `m
 
 ### Branch setup
 
-To set up your own copy of the legacy release branch, one option is as follows (using `6.0` as an example):
+There are various ways to set up your own copy of the legacy release branch. One option is as follows (using `6.0` as an example):
 
 ```
 git fetch upstream
@@ -47,7 +47,7 @@ git checkout -b 6.0
 git push -u origin
 ```
 
-Use the same commands as usual to update the branch or create additional branches off of it, just replace `master` with `6.0`.
+With this approach, you can use the same commands as usual to update the branch or create additional branches off of it; just replace `master` with `6.0`.
 
 ## Development
 
