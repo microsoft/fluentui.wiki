@@ -1,5 +1,3 @@
-# Git branch setup
-
 This document describes how to set up your development environment and contribute changes to the **office-ui-fabric-react** project. This document assumes basic working knowledge with Git and related tools. We are providing instructions specific to this project.
 
 ## Setup
