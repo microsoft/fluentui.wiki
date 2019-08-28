@@ -1,5 +1,16 @@
 This document describes how to set up your development environment and contribute changes to the **office-ui-fabric-react** project. This document assumes basic working knowledge with Git and related tools. We are providing instructions specific to this project.
 
+- [Basic setup](#basic-setup)
+  - [Development environment](#development-environment)
+  - [Building (without contributing)](#building-without-contributing)
+- [Contributing changes](#contributing-changes)
+  - [Creating your own fork](#creating-your-own-fork)
+  - [Git configuration](#git-configuration)
+  - [Setting the upstream repository](#setting-the-upstream-repository)
+  - [Building](#building)
+  - [Making code changes and creating a pull request](#making-code-changes-and-creating-a-pull-request)
+  - [Updating from master](#updating-from-master)
+
 # Basic setup
 
 ## Development environment
@@ -109,7 +120,9 @@ Once you are happy with the changes and want to merge them into the main **offic
 
 Members on the **office-ui-fabric-react** core team will help merge your changes.
 
-## Merging upstream master into your fork master
+## Updating from master
+
+### Merging upstream master into your fork master
 
 From time to time, your fork will get out of sync with the upstream remote. Use the following commands to get the master branch of your fork up up to date.
 
@@ -121,7 +134,7 @@ git push
 
 ### Merging upstream master into your current branch
 
-Use these commands instead if you would like to update your *current* branch in your fork from the upstream master branch.
+Use these commands instead if you would like to update your *current* branch in your fork from the upstream remote.
 
 ```
 git pull upstream master
