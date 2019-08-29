@@ -67,9 +67,9 @@ We recommend setting up the following Git configuration. In the command line, ru
 - Optional: `git config --global push.default current` - when running `git push`, only include the current branch by default
 - Optional: `git config --global core.editor "code --wait"` - to set VS Code as your Git commit editor (assumes you have VS Code in your `PATH`)
 
-### Setting up the upstream repository
+### Setting the upstream remote
 
-Before starting to contribute changes, please set your upstream repository to the primary **office-ui-fabric-react** repository.
+Before starting to contribute changes, please set your upstream remote to the primary **office-ui-fabric-react** repository.
 
 When you initially run `git remote -v`, you should see only your fork (the "origin") in the output list.
 
