@@ -60,6 +60,7 @@ Below is a comparison table between Fabric 6 and 7:
  - SearchBox: pass event to onChange ([`a41bd00`](https://github.com/OfficeDev/office-ui-fabric-react/commit/a41bd0018eb07f1713a2a533ef16f8219cba00ed)) [migration provided](https://github.com/OfficeDev/office-ui-fabric-react/blob/fabric-7/packages/migration/src/mods/7.0.0/searchBoxPropsArgs.ts)
  - ShimmerDetailsList: remove deprecated props and style props. ([`baa1060`](https://github.com/OfficeDev/office-ui-fabric-react/commit/baa1060c5d3579d3bb51fcd77a00126ce51629e8))
 - TextField: Strict controlled/uncontrolled behavior ([`04983f3`](https://github.com/OfficeDev/office-ui-fabric-react/commit/04983f31fedbf04c33f7cfd2395e58b5a9a7d03a))
+- Moved Router utility to `@uifabric/example-app-base`. Please consider a different routing solution for production applications.
 
 ### Minor changes
  - Changes to support slots API refactoring. ([`14b1d77`](https://github.com/OfficeDev/office-ui-fabric-react/commit/14b1d77fc97fffb1c333a3601d62c3e30c4cf3b0))
