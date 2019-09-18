@@ -23,10 +23,7 @@ Issues that do not reproduce in Edge & Narrator should be filed with the respect
     * [ARIA Attributes](https://www.w3.org/TR/wai-aria-1.1/#state_prop_def) for determining required attributes and correct attribute behavior.
     * [ARIA Design Patterns](https://www.w3.org/TR/wai-aria-practices-1.1/#aria_ex) for specifying component behavior, such as navigation behavior.
 
-1. Use auditing tools to validate implementation.
-    * Lighthouse (Chrome Dev Tools)
-        * Accessible via `Chrome Dev Tools` -> `Audits` tab -> `Peform an audit...` -> `Accessibility` check option -> `Run audit`.
-        * Reports can be saved locally and viewed using [Lighthouse Viewer](https://googlechrome.github.io/lighthouse/viewer2x/). 
+1. Use auditing tools such as [Accessibility Insights](https://accessibilityinsights.io/) to validate implementation.
 
 ## Fixing Issues
 
