@@ -9,7 +9,7 @@ Issues that do not reproduce in Edge & Narrator should be filed with the respect
 
 1. Verify that any reported accessibility tool errors are valid. For example, one oft-reported issue concerns contrast against disabled text, and disabled text does not have a contrast requirement. Consider checking accessibility tool repos for existing issues:
     1. [Accessibility Insights](https://github.com/microsoft/accessibility-insights-web/issues)
-    1. [Axe Core](https://github.com/dequelabs/axe-core/issues)
+    1. [Axe Core](https://github.com/dequelabs/axe-core/issues) (used by Accessibility Insights)
 
 1. Find a reference example implementing the same [ARIA `role`](https://www.w3.org/TR/wai-aria-1.1/#role_definitions) and see if the reference exhibits the same behavior. 
     * Examples are usually found with a simple search of terms of "aria *role* example", such as ["aria grid example"](https://www.w3.org/TR/wai-aria-practices/examples/grid/dataGrids.html).
