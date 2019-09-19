@@ -7,7 +7,7 @@ Issues that do not reproduce in Edge & Narrator should be filed with the respect
 ## Troubleshooting
 1. Check for duplicate issues! Many accessibility issues are reported multiple times. If they are caused by external factors such as screen reader issues they may take some time to resolve.
 
-1. Verify that any reported accessibility tool errors are valid. Consider checking accessibility tool repos for existing issues:
+1. Verify that any reported accessibility tool errors are valid. For example, one oft-reported issue concerns contrast against disabled text, and disabled text does not have a contrast requirement. Consider checking accessibility tool repos for existing issues:
     1. [Accessibility Insights](https://github.com/microsoft/accessibility-insights-web/issues)
     1. [Axe Core](https://github.com/dequelabs/axe-core/issues)
 
