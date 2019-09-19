@@ -7,6 +7,10 @@ Issues that do not reproduce in Edge & Narrator should be filed with the respect
 ## Troubleshooting
 1. Check for duplicate issues! Many accessibility issues are reported multiple times. If they are caused by external factors such as screen reader issues they may take some time to resolve.
 
+1. Verify that any reported accessibility tool errors are valid. Consider checking accessibility tool repos for existing issues:
+  1. [Accessibility Insights](https://github.com/microsoft/accessibility-insights-web/issues)
+  1. [Axe Core](https://github.com/dequelabs/axe-core/issues)
+
 1. Find a reference example implementing the same [ARIA `role`](https://www.w3.org/TR/wai-aria-1.1/#role_definitions) and see if the reference exhibits the same behavior. 
     * Examples are usually found with a simple search of terms of "aria *role* example", such as ["aria grid example"](https://www.w3.org/TR/wai-aria-practices/examples/grid/dataGrids.html).
     * Determine what `role` the component is using. This is most often accomplished by looking for `role` attribute value either in the source code or by inspecting the element's `role` attribute in a browser.
