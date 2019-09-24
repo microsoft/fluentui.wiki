@@ -1,67 +1,230 @@
+Please use the following steps to contribute bug fixes or other changes.
 
- ## Contributing bug fixes
+* [Set up your development environment](Setup)
 
- Please use the following steps to contribute bug fixes
+* Code and test the change.
 
-* Setup your branch using instructions in [Git branch Setup](Setup)
+* Create a pull request.
 
-* Code and test the bug fix.
+* Make sure the build and all the tests are passing.
 
-* Test the fix and make sure all the tests are passing.
+## Set up your development environment
 
+[Follow the steps on the Setup page.](Setup) This includes instructions for installing development tools, setting up your own fork, and setting up your local clone.
 
+If you're developing against `6.0`, see the [Legacy Branches](Legacy-Branches) page for instructions on setting up a local copy of the `6.0` branch.
 
-## Detailed Instructions for submitting your first change
-If this is your first time, below are some more detailed steps for getting your branch set up and submitting a PR. You can either do this with the command prompt or with a combination of the command prompt and SourceTree.
+### Optional: Extra VS Code setup
 
-### Setting up your branch for changes 
+These are some VS Code extensions and settings that can be helpful for Fabric development.
+
+Some of the setup steps including updating VS Code settings. To open the settings page, press `ctrl+shift+P` (`cmd+shift+P`) and type **user settings**.
+
+* Prettier
+  * [Install extension](https://marketplace.visualstudio.com/items?itemName=esbenp.prettier-vscode)
+  * It's recommended to enable the "Prettier: Require Config" setting to prevent Prettier from enforcing obnoxious defaults (such as line length 80) everywhere.
+* TSLint
+  * Install dependencies: on the command line, run `npm install -g typescript tslint`
+  * [Install extension](https://marketplace.visualstudio.com/items?itemName=ms-vscode.vscode-typescript-tslint-plugin)
+    * If this version doesn't work reliably, try the [old version](https://marketplace.visualstudio.com/items?itemName=eg2.tslint)
+
+## Update your master branch
+
+Skip this if you just cloned the repo. Otherwise, run the following to ensure that your branch is up to date. (Replace `master` with `6.0` if applicable.)
+
+**Note: these steps assume you have your `origin` and `upstream` remotes configured as described on the [setup page](Setup#setting-the-upstream-remote).**
+
+```
+git checkout master
+git pull upstream master
+git push
+```
+
+## Detailed instructions for making a change
+
+If this is your first change, below are some more detailed steps for getting your branch set up and submitting a PR. You can either do this with the command prompt or with a combination of the command prompt and Sourcetree or VS Code.
+
+Some of steps below include instructions specific to VS Code. It's fine to use another editor/IDE if you prefer, but we're providing instructions for VS Code because its automatic TypeScript integration and other features make it very convenient for Fabric development.
+
+### Open the repo 
+
+To start, open the root folder of the repo in VS Code. You can do this by either `cd`ing to the folder and running `code .`, or opening VS Code and going to File > Open Folder. (You can also use another IDE or editor if you prefer.)
+
+To open files in VS Code, use the navigation sidebar or press `ctrl+P` (Mac: `cmd+P`) and type part of the filename.
+
+VS Code also has a built-in terminal. Press ``ctrl+` `` (Windows or Mac) to open it. (Using the built-in terminal isn't required, just convenient.)
+
+### Create a branch
  
-For each bug or task you complete, it is recommended that you start with a fresh branch. If you have any lingering changes in your current branch that you want to save, go ahead and commit them. If you are just beginning, then you are good to go. On github, navigate to your repository which should be forked from OfficeDev/office-ui-fabric-react. If you haven't already created a fork, follow the steps in **[Git branch Setup](https://github.com/OfficeDev/office-ui-fabric-react/wiki/Setup)**. Above the list of files is a dropdown that should say master. Use the dropdown to create a new branch and name is according to what you will be working on. (I.e. DropdownHighlight, CleanUpExamples, etc). Now you have created a new branch. 
+It's recommended to start with a fresh branch for each bug or task. If you have any lingering changes in your current branch that you want to save, go ahead and commit them. If you are just beginning, then you are good to go.
 
-**SourceTree:**
-If you are using SourceTree you will want your branch to show up in SourceTree so you can commit changes to your branch. It takes time for it to show up automatically, so you can make it show by running `git remote update origin –prune` in your command prompt from the root. Once you see your new branch in SourceTree under Remotes on the left navigation pane, double click on your branch to check it out locally. A dialog will come up and the default settings should be fine, click Ok.  
+If you're familiar with Git/GitHub and have a preferred way to create branches, go ahead and use that. Otherwise, choose one of the options below.
 
-**Git Command Line**
-If you are using the command line, you will want to make sure you have your branch locally. It takes time for it to show up automatically, so you can make it show by running `git remote update origin –prune` in your command prompt from the root. Run `git branch -a` to see if your new branch shows up. Now you will want to check out your branch locally. You can do this with `git checkout -b branch-name`. Confirm you are now working out of the branch with `git branch`.
+#### Option 1: Command line
 
- 
-### Make the fix
-Now that your branch is set up and ready for commits, go ahead and fix the bug you are working on or make some small change that you want to check in. 
+1. Open a command prompt and `cd` to the root of your local copy of the repository
+2. Follow the instructions under ["Update your master branch"](#update-your-master-branch)
+3. Choose a name for your branch and run `git checkout -b your-branch-name` (in the name, don't use spaces, and limit special characters to `-` `_` `/`)
+
+#### Option 2: Sourcetree
+
+1. Open your local copy of the repository in Sourcetree
+2. In the sidebar under **Branches**, double-click the **master** branch to check it out.
+3. Click the **Branch** button in the top bar
+4. Choose to create a new branch, and give it a name. (Don't use spaces, and limit special characters to `-` `_` `/`.) Click the button to create the branch.
+
+### Optional: Clean up the repo
+
+If you haven't made any Fabric changes in awhile or you're switching between major release branches (`master`/`6.0`/`5.0`), it's recommended to use the `scrub` script to clean up the repo. (This shouldn't be needed if you've been making Fabric changes regularly and haven't switched major release branches.)
+
+`scrub` permanently removes all node_modules, build output, and other untracked files or uncommitted changes, which reduces the possibility of strange install/build issues.
+
+_**Commit or stash any changes you want to keep**_, then run `yarn scrub` (in `master`) or `npm run scrub` (in `6.0`).
+
+### Install and build
+
+**Every time you update from master, you should install dependencies and do a basic build** (to pick up any changes others made).
+
+If working in a branch based on `master`:
+1. Run `yarn` to install dependencies
+2. The next step depends on where your change will be:
+    * office-ui-fabric-react (or a package it depends on): `yarn builddemo`
+    * Some other package such as experiments or charting: `yarn buildto your-package-name --min`
+
+If working on a branch based on `6.0`:
+1. Run `npm install` to install dependencies and build up to office-ui-fabric-react
+2. The next step depends on where your change will be:
+    * office-ui-fabric-react (or a package it depends on): all done!
+    * Some other package such as experiments or charting: `npm run buildfast -- --to your-package-name`
+
+### Make the change
+
+Now it's time to start making your change. In most cases, the easiest way to build and verify your change is with the local demo app.
+1. `cd` to the folder for your project
+2. Run `yarn start` (in `master`) or `npm start` (in `6.0`) to start the local demo app, backed by `webpack-dev-server`
+3. When you make changes and save the file, it will re-compile
+
+(For changes to the office-ui-fabric-react package, you can also run the `start` command from the repo root.)
  
 ### Verify your changes
-Verify your changes by running the unit tests. In your command prompt, navigate to %srcroot%/office-ui-fabric/packages/office-ui-fabric and then run `npm run build jest`. This will run the unit tests. If you are changing the UI, it is expected that this may fail because the snapshots of the controls need to be updated. This will also catch bugs if you are not expecting the UI to change and the snapshot tests fail. 
- 
-If your unit test run fails and you need to update the UI, run `npm run update-snapshots`. If the compiler detects changes in the snapshots, it will automatically update them.  
- 
-Now you are ready to build. Go up to the root folder (%srcroot%/office-ui-fabric) and run `npm run buildfast`. This will only build the changed packages. If you didn't add buildfast, it would build everything which generally takes about 4 minutes. 
+
+#### Run package unit tests
+
+To verify your changes, start by running unit tests in the package where your change is. Start by `cd`ing to the package's folder, then choose one of the following:
+- To rebuild the package and run tests once: `yarn build` (in 6: `npm run build`)
+- To run tests once, without a full package build: `yarn just jest` (in 6: `npm run just jest`)
+  - Note: this should still pick up the latest changes to TS files
+- To start the tests and re-run when a file changes: `yarn start-test` (in 6: `npm run start-test`)
+
+Some of the tests take "snapshots" of the rendered controls. If you get a snapshot failure, and the change is expected, run `yarn update-snapshots` (in 6: `npm run update-snapshots`) and commit the changed files.
+
+If you get an error about the API file being out of date, run `yarn update-api` from that package's folder.
+
+#### Debugging unit tests
+
+If you're having a lot of trouble with a test, or are writing a new test and would like to run a continuous loop as you develop (with just that test), the easiest way to do this is using VS Code.
+
+1. Open the root folder of the repo in VS Code
+2. Click the **Debug** button in the sidebar
+3. In the dropdown at the top of the debug panel, choose **Debug current open test**
+4. Open your test file
+5. Press the **green play button** in the panel (or press **F5**)
+
+The test will re-run as you make and save changes. You can also set breakpoints and debug into the test or component code.
+
+#### Run all tests
+
+Once the tests in the package you've modified are passing, it's time to run a full build.
+
+Go to the root folder of the repo and run `yarn build` (in 6: `npm run buildfast`), and address any failures that come up.
+
+Note that to update snapshots or API files for packages other than office-ui-fabric-react, you must `cd` to that package's folder before running the command.
  
 ### Commit your changes
 
-**SourceTree:**
-In SourceTree, click on commit in the top left. This won't actually do anything to your files, it will just change to show the commit UI. In the bottom container, stage all of the files you want to submit by selecting them and clicking "Stage". Add a short message in the textbox at the bottom on what is included in your change. This will not show as your entire submission text, just for this commit. 
- 
-**Git Command Line**
-To stage files using the command line, you need to run `git add MyFileOne.tsx` for each file. You can also look up how to add all files with changes under a directory. Next you will want to commit changes with `git commit –m "This change updates the padding in the dropdown"`
+Once you've made your change, or a subset of the change, you need to **commit** it to Git. A commit is a list of changes and a message describing them, plus other metadata. (Other terminology: In Git, files must be **staged** before committing, which just means telling Git which changes you'd like to commit now or leave for later.)
 
-You can commit multiple times until you are ready to make a pull request. You should keep the message short since it will not be used in the bug notes and is just for keeping track of the multiple commits in one pull request. 
+You can commit multiple times until you are ready to make a pull request. You should keep the message short since it will not be used in the release notes and is just for keeping track of the multiple commits in one pull request. 
+
+To commit files, choose one of the options below. (As usual, if you already have a different way you like to commit changes, that's fine too.)
+
+#### Option 1: VS Code
+
+1. Open the root folder of the repo in VS Code
+2. Click the **Source Control** button in the sidebar. This will show a list of changed files.
+3. Click the **+** next to files you'd like to stage (or the **+** at the top to stage all files)
+4. In the text box at the top, type your commit message and then press `ctrl+enter` (Windows) or `cmd+enter` (Mac)
+
+#### Option 2: Git command line
+
+1. `cd` to the root folder of the repo
+2. Run `git status` to see the list of changed files
+3. If you'd like to commit all the files, run `git add -A`. Otherwise, run `git add path/to/file-or-folder` to stage files individually.
+4. Run `git commit -m "your message here"` 
+
+#### Option 3: Sourcetree
+
+In Sourcetree, click on commit in the top left. This won't actually do anything to your files, it will just change to show the commit UI. In the bottom container, stage all of the files you want to submit by selecting them and clicking "Stage". Add a short message in the textbox at the bottom on what is included in your change. This will not show as your entire submission text, just for this commit. 
+
+### Create change files
+
+Fabric uses "change files" to figure out what type of release to make based on your changes (none, patch, minor, major) and generate a list of changes included in each release.
+
+From the root of the repo, run `yarn change` (in 6: `npm run change`). This will prompt you to write a change description for each package. 
+
+The change description will be used in the release notes, so it should include the name of the component (or utility etc) that you modified and a high-level summary of what you did.
+
+See the [Change Files](Change-Files) page for more information about change files, including how to choose the appropriate change type.
  
+### Push changes
+
+Before making a pull request, you must push your branch to your fork on GitHub. Choose one of the methods below (or some other method you prefer).
+
+**Note: these steps assume you have your `origin` and `upstream` remotes configured as described on the [setup page](Setup#setting-the-upstream-remote).**
+
+#### Option 1: VS Code
+
+Towards the bottom left corner of the window, look for an icon showing a cloud with an up arrow. Click that, and choose **origin**. (Alternatively, press `ctrl+P` or `cmd+P` and type **Git: Push**.)
+
+If you need to push more changes later, you can use the same button, but it will have a sync icon (circles/arrows). Click that to push your new changes, as well as pulling down any changes made on the remote copy of the branch. (Alternatively, press `ctrl+P` or `cmd+P` and type **Git: Sync**.)
+
+#### Option 2: Git command line
+
+Run `git push -u origin` to push your branch to your fork (`origin`).
+
+To push additional changes later, you can just run `git push`.
+
+#### Option 3: Sourcetree
+
+In Sourcetree click Push.
+
 ### Creating a Pull Request
-When you have made all of your commits and are ready to make a pull request, you will need to create a change file. In the command prompt, run `npm run change`. It will ask some questions about your change, follow the directions in **[Change Files](https://github.com/OfficeDev/office-ui-fabric-react/wiki/Change-Files)**
- 
-Commit the change file by repeating the "Commit your changes" step above. 
 
-**SourceTree:**
-In SourceTree click Push.
+Go to the [main Fabric repo on GitHub](https://github.com/OfficeDev/office-ui-fabric-react). You should see a yellow bar at the top with your branch name and a button that says **Compare & Pull Request**. Click that button. 
+ 
+Fill out the fields with full description of your change, areas to test, and make sure you fill out the checklist when you have completed each item (add an `x` in between the `[]` at the top and make sure there are no spaces). If you are modifying the UI, this is also a good location to add screenshots of the before and after. 
+ 
+Click **Create Pull Request**, then watch it go through the process of running build checks and wait for reviews.
 
-**Git Command Line**
-Run `git push`. 
+#### Addressing check/build failures
 
-This will push any staged files your have in your branch.
- 
-Now go back to your fork on github. You should see a yellow bar at the top with your change and a button that says "Compare & Pull Request". Click that button. 
- 
-Fill out the fields with full description of your change, areas to test, and make sure you fill out the checklist when you have completed each item (add an x in between the [] at the top and make sure there are no spaces). If you are modifying the UI, this is also a good location to add screenshots of the before and after. 
- 
-Click "Create Pull Request" and watch it go through the process of running checks for check in. Someone will review your change before the change is allowed to be merged in. They may ask questions for more information or ask you to change things. Be sure to respond to their comments and push additional changes to the branch if they ask you to modify things before they sign off. If no one has looked at it in a few days, you can ping whomever is on shield and ask them to take a look. 
- 
-Now you are done! Celebrate! 
+The most common check failure is the PR build (**office-ui-fabric-react - PR and CI** or similar). To see why the build (or another step) failed:
+
+1. Scroll down to the bottom of the PR page and click **Details** next to the check name.
+2. On the next page, click the text **1 errors / 0 warnings** (or similar) or **View more details on Azure Pipelines**.
+3. Click the name of the build step that failed to see the log
+4. Scroll to the bottom of the log (usually) to see the error
+
+The most common errors are:
+- Missing change files: run `yarn change` and push again
+- Missing snapshot updates: if the updates seem reasonable, run `yarn update-snapshots`, commit, and push
+  - If the snapshots are in a package besides office-ui-fabric-react, the update steps are:
+    1. From the repo root, run `yarn buildto package-name`
+    2. `cd` to the package's folder
+    3. Run `yarn update-snapshots`
+- Missing API file updates: if the updates seem reasonable, run `yarn update-api`, commit, and push
+  - Same steps as above apply for packages besides office-ui-fabric-react
+
+#### Pull request reviews
+
+Someone will review your change before the change is allowed to be merged in. They may ask questions for more information or ask you to change things. Be sure to respond to their comments and push additional changes to the branch if they ask you to modify things before they sign off. If no one has looked at it in a few days, you can ping whomever is on shield and ask them to take a look. 
