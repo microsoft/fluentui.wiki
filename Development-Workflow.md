@@ -1,10 +1,20 @@
 Please use the following steps to contribute bug fixes or other changes.
 
-* [Set up your development environment](Setup)
+* [Set up your development environment](#set-up-your-development-environment)
 
 * Code and test the change.
+  * [Update your master branch](#update-your-master-branch)
+  * [Open the repo](#open-the-repo)
+  * [Create a branch](#create-a-branch)
+  * [Clean up the repo](#optional-clean-up-the-repo)
+  * [Install and build](#install-and-build)
+  * [Make the change](#make-the-change)
+  * [Verify your changes](#verify-your-changes) (running and debugging unit tests)
+  * [Commit your changes](#commit-your-changes)
+  * [Create change files](#create-change-files)
+  * [Push changes](#push-changes)
 
-* Create a pull request.
+* [Create a pull request.](#creating-a-pull-request)
 
 * Make sure the build and all the tests are passing.
 
@@ -99,12 +109,16 @@ If working on a branch based on `6.0`:
 
 ### Make the change
 
-Now it's time to start making your change. In most cases, the easiest way to build and verify your change is with the local demo app.
-1. `cd` to the folder for your project
+Now it's time to start making your change. In most cases, if your change is in a single package, the easiest way to build and verify your change is with the local demo app.
+1. `cd` to the folder for your package (optional for changes in the office-ui-fabric-react package)
 2. Run `yarn start` (in `master`) or `npm start` (in `6.0`) to start the local demo app, backed by `webpack-dev-server`
 3. When you make changes and save the file, it will re-compile
 
-(For changes to the office-ui-fabric-react package, you can also run the `start` command from the repo root.)
+Alternatively, if you prefer not to re-compile on change, you can run `yarn build` from the package folder.
+
+If you're making changes across multiple packages, you can either:
+- `yarn start` in the "leaf" package (the one consuming the other packages) and `yarn build` in the other packages, OR
+- From the root, `yarn buildto leaf-package-name --min`
  
 ### Verify your changes
 
@@ -198,7 +212,7 @@ To push additional changes later, you can just run `git push`.
 
 In Sourcetree click Push.
 
-### Creating a Pull Request
+## Creating a Pull Request
 
 Go to the [main Fabric repo on GitHub](https://github.com/OfficeDev/office-ui-fabric-react). You should see a yellow bar at the top with your branch name and a button that says **Compare & Pull Request**. Click that button. 
  
@@ -206,7 +220,7 @@ Fill out the fields with full description of your change, areas to test, and mak
  
 Click **Create Pull Request**, then watch it go through the process of running build checks and wait for reviews.
 
-#### Addressing check/build failures
+### Addressing check/build failures
 
 The most common check failure is the PR build (**office-ui-fabric-react - PR and CI** or similar). To see why the build (or another step) failed:
 
@@ -225,6 +239,6 @@ The most common errors are:
 - Missing API file updates: if the updates seem reasonable, run `yarn update-api`, commit, and push
   - Same steps as above apply for packages besides office-ui-fabric-react
 
-#### Pull request reviews
+### Pull request reviews
 
 Someone will review your change before the change is allowed to be merged in. They may ask questions for more information or ask you to change things. Be sure to respond to their comments and push additional changes to the branch if they ask you to modify things before they sign off. If no one has looked at it in a few days, you can ping whomever is on shield and ask them to take a look. 
