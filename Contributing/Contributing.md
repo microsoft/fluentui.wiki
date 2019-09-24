@@ -4,7 +4,7 @@ Please use the following steps to contribute a new component or a bug fix to the
 
 * If you want to build a new component, [read this first](New-Components).
 
-* [Set up your fork and development environment](Setup) and make your change.
+* [Set up your fork and development environment](Setup) and make your change. [See this page for detailed instructions.](Development-Workflow)
 
 * Before creating a pull request, run `yarn change` and provide a high-level description of your change (see [this page](Change-Files) for more details).
 
