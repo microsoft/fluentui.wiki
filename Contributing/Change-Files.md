@@ -25,6 +25,10 @@ Following changes should require a **minor** build number change
 
 - A new component should qualify as a **minor** change because it is fully backward compatible. In case, you made breaking changes to other generic APIs that are used by developers and can break them.
 
+### None
+
+If your change doesn't affect any files that will be published, choose **none**. A common example is test-only changes or some build script changes.
+
 ### Major
 
 Any changes that are not backward compatible should be qualified as **major** changes.
@@ -32,3 +36,5 @@ Any changes that are not backward compatible should be qualified as **major** ch
 - Any breaking API changes. i.e. API deletions, mandatory new APIs, API renames.
 
 - Addition or removal of functionality in a non backward compatible way.
+
+Major changes are **generally not allowed** except when preparing for a major release.
