@@ -1,7 +1,7 @@
 
 ## Need for Change files
 
-When we publish new releases, we need to know what major, minor or patch changes have gone into the build. For that reason, every developer should add a change file with their checkin using the `npm run change` command.
+When we publish new releases, we need to know what major, minor or patch changes have gone into the build. For that reason, every developer should add a change file with their checkin using the `yarn change` (Fabric 6: `npm run change`) command.
 
 ## Writing a change description
 
