@@ -1,3 +1,9 @@
+**Note: This page is about *contributing changes* to legacy versions of the UI Fabric library, not using them in your app. If you're consuming Fabric, please use the latest version if possible!** 
+
+(If you must use an old version, the process for consuming it is similar; just substitute the old version number when installing, e.g. `npm install --save office-ui-fabric@6`. Also, be sure to reference the correct version of the control documentation: [here for version 6](https://developer.microsoft.com/en-us/fabric#/controls/web?fabricVer=6) or [here for version 5](https://developer.microsoft.com/en-us/fabric#/components?fabricVer=5).)
+
+-------
+
 Fabric has separate branches with the code from previous major releases, such as `5.0` and `6.0`. This page outlines the setup and development process for working in those branches.
 
 - [Setting up for legacy branch development](#setting-up-for-legacy-branch-development)
