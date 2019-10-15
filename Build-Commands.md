@@ -16,6 +16,8 @@ This page outlines the major commands used for development in the Fabric repo **
 
 These commands should be run from the root of the Fabric Git repo.
 
+You can see all the available commands by looking at the `scripts` section of the [root `package.json`](https://github.com/OfficeDev/office-ui-fabric-react/blob/master/package.json).
+
 | Command | Explanation |
 |------------|------------|
 |[`yarn`](#yarn-install)|Install dependencies and build most code|
@@ -36,6 +38,10 @@ These commands should be run from the root of the Fabric Git repo.
 
 These commands can be used in an individual package during development. You must `cd` to the package's folder before running the commands.
 
+Most packages support the commands outlined below. You can see all the available commands for a package by looking at the `scripts` section of its `package.json`.
+
+(**Do not run plain `yarn` (install) in an individual package.** This should only be run at the repo root.)
+
 | Command | Explanation |
 |------------|------------|
 |[`yarn start`](#yarn-start-package)|Start inner development loop for current package|
@@ -49,6 +55,8 @@ These commands can be used in an individual package during development. You must
 # Repo-wide commands
 
 In general, we abstract away the tooling behind `yarn` scripts. This way, we can avoid forcing developers to have global tools to be installed, other than what was already available from node.js.
+
+You can see all the available commands by looking at the `scripts` section of the [root `package.json`](https://github.com/OfficeDev/office-ui-fabric-react/blob/master/package.json).
 
 ## Install and build
 
@@ -135,6 +143,8 @@ Use this command to create a new package inside the Fabric repo using a template
 # Package-specific commands
 
 These commands can be used in an individual package during development. You must `cd` to the relevant package's folder before running the commands.
+
+You can see all the available commands for a package by looking at the `scripts` section of its `package.json`: for example, to see the commands for the `experiments` package, look at [`packages/experiments/package.json`](https://github.com/OfficeDev/office-ui-fabric-react/blob/master/packages/experiments/package.json).
 
 **Do not run plain `yarn` (install) in an individual package.** This should only be run at the repo root.
 
