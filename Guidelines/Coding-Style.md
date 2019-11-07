@@ -15,6 +15,8 @@ In addition, we use TSLint rules to enforce certain other formatting guidelines.
 
 ## Other guidelines
 
+**See the [TypeScript guidelines page](TypeScript-Guidelines) for more about recommended patterns.**
+
 Some of these guidelines are enforced by TSLint rules, while others are just considered good practice.
 
 ### JSDoc
