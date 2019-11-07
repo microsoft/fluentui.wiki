@@ -37,24 +37,15 @@ public componentDidMount() {
 }
 ```
 
-### In Fabric, extend `BaseComponent` to abstract resolving the componentRef
+### Abstract resolving the componentRef
 
-If your component extends `BaseComponent`, the `componentRef` will be auto-resolved for you and you just need to focus on exposing it in the prop typings.
+Current recommended approach to automatically set up the componentRef is using `initializeComponentRef`.
 
-If you were to write a component which extended vanilla `React.Component`, you would need to resolve it manually. For example, on mount:
+```ts
+import { initializeComponentRef } from 'office-ui-fabric-react/lib/Utilities';
 
-```tsx
-public componentDidMount() {
-  const { componentRef } = this.props;
-  componentRef && componentRef(this);
-}
+// inside the constructor
+initializeComponentRef(this);
 ```
 
-...and clear it on unmount:
-
-```tsx
-public componentWillUnmount() {
-  const { componentRef } = this.props;
-  componentRef && componentRef(undefined);
-}
-```
+**We no longer recommend using BaseComponent due to its negative performance and bundle size implications.**
