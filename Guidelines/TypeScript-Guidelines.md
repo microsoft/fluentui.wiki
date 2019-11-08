@@ -1,6 +1,4 @@
-# Coding Guidelines
-
-## General design principles
+## General principles
 
 ### Single responsibility
 
@@ -8,19 +6,41 @@ Module and classes should only have a single purpose. It is a code smell when we
 
 Having a single purpose makes the code more easily testable. Often complex classes which do many things will retain internal state that makes things difficult to mock or to cover every permutation.
 
-### Favor composition over inheritance
+### Be wary of your browser matrix (Fabric must support IE 11)
 
-Even as the ES6 Javascript standard is giving us the "class" keyword, we should stay away from inheritance as a model for extending functionality. Inheritance forces a single linear path within which to extend functionality. Functionality from different aspects or domains are added in arbitrary nodes along this path. Eventually, the functionality of the subclasses is muddied with multiple responsibilities. Rather, given a composition model, each composed type can focus on its own purpose without compromising on flexibility. Further, it is easier to test each of these composed units rather than subclasses that are mixed in purpose.
+IE11 does not support most ES6+ features natively. The unsupported features fall into two categories: **APIs** which require polyfills and **must not** be used in published Fabric code, and **syntax** which TypeScript can transpile out.
 
-## TypeScript Guidelines
+(Exception: code which runs in a Node environment, primarily tests and build scripts, can use ES6+ features.)
+
+#### APIs
+
+Published Fabric code **must not** use ES6+ APIs which IE11 doesn't support, including (but not limited to) `[].find`, `WeakMap`, `IntersectionObserver`, `Promise`, `Object.assign`, and some features in `Map`. We do not provide polyfills and can't assume our consumers will do so. 
+
+Some of these can fail type checking if you set your `lib` in `tsconfig.json` to `["es5", "dom"]` only.
+
+[caniuse.com](https://caniuse.com) and [these comprehensive compatibility tables](http://kangax.github.io/compat-table/es6/) are good resources for determining browser support.
+
+#### Syntax
+
+IE11 also doesn't support certain ES6+ syntax, such as classes and async functions. However, these are **safe to use** in published Fabric code because TypeScript transpiles them down into ES5-compatible constructs.
+
+## React guidelines
+
+See [React guidelines page](react-guidelines).
+
+## Formatting and naming
+
+See [code style page](code-style).
+
+## JavaScript/TypeScript guidelines
 
 ### Use `undefined` instead of `null`
 
-JavaScript has 2 bottom values: `null` and `undefined`. While they do have different semantic meanings, in most cases we recommend using undefined to represent the absence of a value. The exception to this rule is when a third party api, like the return value of React's `render` method expects null.
+JavaScript has 2 bottom values: `null` and `undefined`. While they do have different semantic meanings, in most cases we recommend using undefined to represent the absence of a value. The exception to this rule is when a third party API, like the return value of React's `render` method, expects null.
 
 ### Use `let` or `const` instead of `var`
 
-Historically, the only way to create a variable in JavaScript was using the `var` keyword. The `var` keyword is function scoped, which means the following code is valid JavaScript.
+Historically, the only way to create a variable in JavaScript was using the `var` keyword. The `var` keyword is function-scoped, which means the following code is valid JavaScript.
 
 ```ts
 function foo() {
@@ -31,7 +51,7 @@ function foo() {
 }
 ```
 
-ES6 introduced `let` and `const`, which are block-scoped instead of function-scoped. The code below instead produces an error
+ES6 introduced `let` and `const`, which are block-scoped instead of function-scoped, so the code below produces an error:
 
 ```ts
 function foo() {
@@ -42,13 +62,15 @@ function foo() {
 }
 ```
 
+(TypeScript adds support for `let` and `const` when targeting ES5 through a combination of compile-time checking, and defining unique names for each declaration when needed.)
+
 ### Prefer functions over classes
 
-ES6 and TypeScript both introduce the `class` keyword which allows for developers to use more familiar OO paradigms. However, JavaScript supports functions as first class citizens, so you often don't need to use classes. Instead, you can often just create a module that exports a bunch of functions. We feel this encourages developers to favor composition over inheritance. State can still be stored as a variable inside a module if necessary. The `class` is also unavailable on ES5, so TypeScript will actually generate a fair bit of boiler plate code to provide support for classes on older browsers when compared to a module of functions.
+ES6 and TypeScript both introduce the `class` keyword which allows for developers to use more familiar OO paradigms. However, JavaScript supports functions as first class citizens, so you often don't need to use classes. Instead, you can often just create a file (effectively, a module) that exports a bunch of functions. We feel this encourages developers to favor composition over inheritance. State can still be stored as a file-scoped variable if necessary. `class` is also unavailable in ES5, so TypeScript will actually generate a fair bit of boilerplate code to provide support for classes in older browsers.
 
-The exception to this rule is React components, which we typically define using classes, however [functional stateless components](https://facebook.github.io/react/tutorial/tutorial.html#functional-components) defined as functions are supported and should be used whenever the component doesn't need state or access to the lifecycle methods.
+The main difference between classes and files/modules is that classes can be instantiated. As a general guideline, if you are planning to have multiple instances of something with state associated with each instance (and/or planning to leverage inheritance), classes should be favored. However, if you are grouping logically-connected sets of stateless functions together or just need a singleton, a module is more appropiate.
 
-The main difference between classes and modules is that classes can be instantiated while modules cannot. As a general guideline if you are planning to have multiple instances of something with state associated with each instance and or planning to leverage inheritance, class should be favored. On the other hand, if you are grouping logically-connected sets of stateless functions together or just need a singleton, a module is more appropiate.
+The exception to this rule is React components, which can be defined as either classes or functions. See the [React guidelines page](react-guidelines) for more info about choosing between them.
 
 ### Use JavaScript plain objects instead of classes
 
@@ -65,24 +87,28 @@ let myPerson: Person = { name: 'David', age: 70 };
 
 ### Use arrow functions instead of `bind`
 
-The `this` keyword in JavaScript has commonly been the source of many developer frustrations, particularly when trying to call functions within a class from a callback. To make sure that you are bound to the right `this`, developers have typically written code like this:
+The `this` keyword in JavaScript has commonly been the source of [many developer frustrations](https://github.com/Microsoft/TypeScript/wiki/'this'-in-TypeScript), particularly when trying to call functions within a class from a callback. To make sure that you are bound to the right `this`, developers have typically written code like this:
 
-```ts
-var onClick = this.callback.bind(this);
-foo.addEventListener('click', onClick);
+```tsx
+var onClick = this._handleClick.bind(this);
+<button onClick={onClick}>
 ```
 
 Starting with ES6, this can instead be achieved using arrow functions like this:
 
-```ts
-foo.addEventListener('click', () => this.callback());
+```tsx
+() => this._handleClick()
 ```
 
-For classes, you can also declare [instance functions](https://github.com/Microsoft/TypeScript/wiki/'this'-in-TypeScript) in TypeScript
+For classes, you can also use arrow functions in place of instance methods to ensure correct binding of `this`.
 
-```ts
-class MyClass {
-  private handleClick = e => {
+```tsx
+class MyComponent extends React.Component {
+  public render() {
+    return <button onClick={this._handleClick}>click me</button>;
+  }
+
+  private _handleClick = e => {
     // code
   };
 }
@@ -97,31 +123,36 @@ Strive to provide type safety to your code by avoiding the use of the `any` keyw
 TypeScript has two mechanisms for declaring an array, which are shown below. We prefer the `[]` notation over the `Array` keyword since this aligns with the open source JavaScript community.
 
 ```ts
-let list: number[] = [1, 2, 3]; // prefer this notation
+// good
+let list: number[] = [1, 2, 3];
+// not so good
 let list: Array<number> = [1, 2, 3];
 ```
 
-### Use `for` or `for of` loops for highly treaded perforamcne sensitive code
+### Use `for` or `for of` loops, especially in performance-sensitive code
 
-While `forEach` loops can be more readable than traditional `for` loops, they add function / closure allocation and add stack entries, which especially in legacy browsers can add overhead. Using `for of` will transpile into a transitional `for` loop which is proven to be slightly faster. Performance issues are death by a thousand papercuts, so be aware to adopt best practices and in bulk it makes a difference.
+Loops using `forEach` add function / closure allocation and add stack entries, which especially in legacy browsers can add overhead. Using `for of` will transpile into a transitional `for` loop which is proven to be slightly faster. Performance issues are death by a thousand papercuts, so be aware to adopt best practices and in bulk it makes a difference.
 
 [Performance comparison of for vs forEach](https://hackernoon.com/javascript-performance-test-for-vs-for-each-vs-map-reduce-filter-find-32c1113f19d7)
 
-### For simple iteration use [`map`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map), [`reduce`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/reduce), [`filter`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/filter), and [`forEach`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/forEach) instead of loops for simple cases
+### Use [`map`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/map), [`filter`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/filter), and [`reduce`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/reduce) instead of loops when appropriate
 
-JavaScript has some great built in functions for common operations that happen in a loop, use them whenever possible.
+JavaScript has some great built in functions for common operations that happen in a loop.
 
-### Be wary of your browser matrix
+Use `map` when the loop is transforming each item in an array and pushing it into a new array.
 
-IE11 does not support a number of features: `[].find`, `WeakMap`, some features in `Map`, `IntersectionObserver`, `Promise` and `Object.assign` are some of them. Be aware that these require polyfills if you use them, so avoid them or ensure your downstream use cases can polyfill them.
-
-Most of these can fail type checking if you set your `lib` in `tsconfig.json` to `['dom']` only.
+Use `filter` when building a new array which contains a subset of an old array. You can also use it prior to a `map` call to only apply the mapping to a subset of the array items.
 
 ### Use `===` and `!==` over `==` and `!=`
 
 Use the type safe versions of the equality checks whenever possible. Remember, `8 == '8'` is true, but `8 === '8'` is false.
 
-### Use shortcuts for booleans, but explicit comparisons for strings and numbers
+#### Don't use `===` with `NaN`
+
+`NaN` will never `===` anything (including `NaN`). Use `isNaN(value)` instead.
+
+### Use shortcuts for booleans, but be careful with strings and numbers
+
 
 ```ts
 // bad
@@ -133,205 +164,81 @@ if (isValid === true) {
 if (isValid) {
   // ...
 }
+```
 
-// bad
-if (name) {
+JavaScript treats all values as [truthy or falsey](https://www.sitepoint.com/javascript-truthy-falsy/). Everything is truthy, except the following six values which are falsey: `false`, `0`, `''` (empty string), `null`, `undefined`, `NaN`.
+
+*With some caveats*, this allows a simpler conditional check syntax: `if (foo) { ... }`). This is okay to use if `foo` is an object and you'd like to check whether it's defined. However, **be careful with strings and numbers** if `0` or `''` is a valid value!
+
+Checking if a string is defined:
+```ts
+// bad if '' is a valid value for text
+if (text) {
   // ...
 }
 
 // good
-if (name !== '') {
-  // ...
-}
-
-// bad
-if (collection.length) {
-  // ...
-}
-
-// good
-if (collection.length > 0) {
+if (typeof text === 'string') {
   // ...
 }
 ```
 
-## Coding Style
-
-If you are working with a project that isn't using [Prettier](https://github.com/prettier/prettier), please take the time to enable it in your project so that these rules can be auto corrected.
-
-### Use 2 spaces instead of tabs for indentation
-
-This aligns with the common practice in the open source JavaScript community.
-
-### Always surround conditionals and loops with curly braces
-
-#### Bad
-
+Checking if a number is defined:
 ```ts
-if (foo.length > 0) count += 1;
-```
-
-#### Good
-
-```ts
-if (foo.length > 0) {
-  count += 1;
-}
-```
-
-### Open curly braces always go on the same line as the code that requires the brace
-
-#### Bad
-
-```ts
-if (foo.length > 0)
-{
-  count += 1;
-}
-```
-
-#### Good
-
-```ts
-if (foo.length > 0) {
-  count += 1;
-}
-```
-
-### Use [JSDoc](http://usejsdoc.org/about-getting-started.html) style comments for function, interfaces, enums, and classes
-
-Be sure to include comments that describes the functionality of the function, interface, enum, or class.
-
-## Quotes
-
-### Use single quotes for strings
-
-With the exception of JSX attributes, use single quotes for strings.
-
-### Always use double quotes for JSX Attributes
-
-#### Good
-
-(Note that JSX attributes use double quotes to mimic HTML standards.)
-
-```jsx
-<Foo bar="bar" />
-```
-
-#### Bad
-
-```jsx
-<Foo bar='bar' />
-```
-
-## Casing
-
-### Use camelCase when naming objects, functions, and instances.
-
-#### Good
-
-```ts
-const thisIsMyObject = {};
-function thisIsMyFunction() {}
-```
-
-### Use PascalCase when naming classes, enums, or exported consts.
-
-#### Bad
-
-```ts
-function user(options) {
-  this.name = options.name;
+// bad if 0 is a valid value
+if (value) {
+  // ...
 }
 
-export const bad = new user({
-  name: 'nope'
-});
-```
-
-#### Good
-
-```ts
-class User {
-  constructor(options) {
-    this.name = options.name;
-  }
-}
-
-export const Good = new User({
-  name: 'yup'
-});
-```
-
-### Use camelCase for exported functions. Your filename should be identical to your function's name
-
-```ts
-export function makeStyleGuide() {
+// good (note that NaN is a number)
+if (typeof value === 'number' && !isNaN(value)) {
   // ...
 }
 ```
 
-## Naming
+### Use spread `...` instead of `Object.assign` to combine objects
 
-### Use prefixed underscores to identify private consts, methods, and functions
+`Object.assign` isn't supported in IE 11, but you can achieve similar results using the spread operator `...`, which TypeScript transpiles into something that works in all browsers.
 
+```tsx
+const foo = { a: 1 };
+const bar = { b: 2 };
+
+// Bad
+const baz = Object.assign({}, foo, bar);
+
+// Good
+const baz = { ...foo, ...bar };
+```
+
+The one case not covered by spread is if you wanted to copy all of an object's properties into another *existing* object (not a new one). In that case, you'd have to use a for loop.
 ```ts
-const _privateConst = 1;
+// Bad
+Object.assign(foo, bar);
 
-class Foo {
-  private _member = 1;
-}
-
-function _privateFunction() {
-  // ...
+// Good
+for (let key of Object.keys(bar)) {
+  foo[key] = bar[key];
 }
 ```
 
-### In modules with a single export, prefer exporting both a named and default export
+### Avoid default exports
 
-#### Good
+We typically don't use default exports in Fabric. If you do want to export something as default, you should also export it as a named entity.
 
-```ts
-export function foo() {}
+```js
+// Good
+export function foo() { ... }
+
+// Acceptable
 export default foo;
 ```
 
-#### Bad
-
-```ts
-export function foo() {}
+```js
+// Bad
+export default function foo() {}
 ```
 
-### Prefix interfaces and types with I
-
-TypeScript interfaces produce no code in the transpiled JavaScript output. This is an important distinction to understand and visualize, as we can alleviate bundle size increase concerns when they are used. Because of this, we prefix both interfaces and types with I.
-
-#### Bad
-
-```ts
-interface Person {
-  name: string;
-  age: number;
-}
-
-type Thing = Person;
-```
-
-#### Good
-
-```ts
-interface IPerson {
-  name: string;
-  age: number;
-}
-
-type IThing = IPerson;
-```
-
-### Avoid including the words Core, Utility, Common, or Helper in the names of interfaces, classes, functions, or modules
-
-These words are generic and don't convey any meaning, use more descriptive words.
-
-# Acknowledgements
+## Acknowledgements
 
 Many of these rules were inspired by the guidelines of Outlook Web, [Typescript](https://github.com/Microsoft/TypeScript/wiki/Coding-guidelines), [Pillar Studio](https://github.com/pillarstudio/standards/blob/master/reactjs-guidelines.md) and [AirBnb](https://github.com/airbnb/javascript)
