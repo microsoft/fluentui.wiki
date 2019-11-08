@@ -1,3 +1,5 @@
+(Note: not all these guidelines are specific to TypeScript, but keeping the page name to avoid breaking links.)
+
 ## General principles
 
 ### Single responsibility
@@ -153,7 +155,6 @@ Use the type safe versions of the equality checks whenever possible. Remember, `
 
 ### Use shortcuts for booleans, but be careful with strings and numbers
 
-
 ```ts
 // bad
 if (isValid === true) {
@@ -195,6 +196,10 @@ if (typeof value === 'number' && !isNaN(value)) {
   // ...
 }
 ```
+
+### Don't use `Boolean()`
+
+Use `!!value` instead of `Boolean(value)`, or `!value` instead of `!Boolean(value)`.
 
 ### Use spread `...` instead of `Object.assign` to combine objects
 
