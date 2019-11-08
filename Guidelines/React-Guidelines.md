@@ -1,5 +1,14 @@
+## Favor composition over inheritance
 
-## Ref Usage
+Even as the ES6 Javascript standard is giving us the "class" keyword, we should stay away from inheritance as a model for extending functionality. Inheritance forces a single linear path within which to extend functionality. Functionality from different aspects or domains are added in arbitrary nodes along this path. Eventually, the functionality of the subclasses is muddied with multiple responsibilities. Rather, given a composition model, each composed type can focus on its own purpose without compromising on flexibility. Further, it is easier to test each of these composed units rather than subclasses that are mixed in purpose.
+
+Inheritance also doesn't work with the new hooks-based function components.
+
+## Prefer function components in new code
+
+React 16.8 added support for [hooks in function components](https://reactjs.org/docs/hooks-intro.html). Hooks allow using state and most other React features without writing a class. They allow for much greater reusability and composability of behavior. Therefore, we recommend using function components in new code (but using classes is still allowed as well).
+
+## Ref usage
 
 React exposes a special `ref` prop for components. If you use `ref` on an intrinsic elements such as divs or spans, React will give you a reference to the element, allowing you access to the public API for the elements.
 
