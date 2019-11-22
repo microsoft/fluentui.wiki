@@ -58,7 +58,7 @@ Fundamental components are the official React representation of our [Adobe XD To
 
 ### Start coding your component
 
-See [Creating a Component](https://github.com/OfficeDev/office-ui-fabric-react/wiki/Slots-&-Tokens#creating-a-component) for instructions on how to use the create component script.
+Follow [Component Anatomy](https://github.com/OfficeDev/office-ui-fabric-react/wiki/Component-Anatomy) for creating the component.
 
 ### Unit tests and screener tests
 
