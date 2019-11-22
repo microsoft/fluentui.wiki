@@ -10,7 +10,6 @@ Once these are defined, you can export the component which ties it all together:
 
 Additionally, each component should have these:
 
-* `ComponentName.checklist.ts` - A checklist status export which allows the documentation to render notes on what validation has been done on the component.
 * `ComponentName.test.tsx` - Unit tests for the component.
 
 ## ComponentName.types.ts
