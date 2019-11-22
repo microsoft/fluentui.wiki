@@ -14,6 +14,9 @@ Documentation will be consolidated once the API is finalized for Fabric 7. Meanw
 
 # Creating a Component
 
+> ⚠️  
+> This script creates an experimental component architecture. This output should be considered experimental. An improved version of this approach with improved perf and usability is planned for the next major release of Fabric.
+
 There is a create component script that can be used to create a component with slots and tokens. It can be run as follows:
 
 `npm run create-component -- --name Grid`
