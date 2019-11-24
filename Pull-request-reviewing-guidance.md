@@ -1,5 +1,3 @@
-# Pull request guidance
-
 This document represents a living list of things we look for in PRs to maintain a uniform, high standard across our code.
 
 Give yourself enough time to review. The general wisdom is that it will take 1-2 hours per 200 lines of code.
