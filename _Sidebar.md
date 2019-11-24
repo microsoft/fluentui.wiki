@@ -33,7 +33,7 @@
 * [TypeScript Guidelines](TypeScript-Guidelines)
     
 ### Creating New Components
-* [Creating the Component](New-Components)
+* [Creating a Component](New-Components)
 * [Component Anatomy](Component-Anatomy)
 * [Styling](Component-Styling)
 * [Testing](Testing)
