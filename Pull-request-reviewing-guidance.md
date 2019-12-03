@@ -32,6 +32,8 @@ Give yourself enough time to review. The general wisdom is that it will take 1-2
 
 * Event handling methods inside of classes which don't use lambda syntax to preserve the `this` reference. If lamdas are not used, then the code *might* work, until later someone references `this` and finds an unexpected result.
 
+* Avoid using boolean params in method definitions. Boolean params usually mean a conditional `if` statement will be used which means the caller probably knows too much about the implementation of the method it's calling. It also makes it hard to change the method later. Make 2 methods that do different things instead.
+
 ## Browser concerns
 
 * Calling any browser force-layout api synchronously. Typically this would be calling `element.focus` in synchronous (mount) scenarios. Use an async patterns, like `requestAnimationFrame` to enqueue layout-forcing calls to be done after layout has been resolved. See https://gist.github.com/paulirish/5d52fb081b3570c81e3a
