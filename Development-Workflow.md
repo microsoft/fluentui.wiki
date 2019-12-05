@@ -151,8 +151,6 @@ The test will re-run as you make and save changes. You can also set breakpoints 
 Once the tests in the package you've modified are passing, it's time to run a full build.
 
 Go to the root folder of the repo and run `yarn build` (in 6: `npm run buildfast`), and address any failures that come up.
-
-Note that to update snapshots or API files for packages other than office-ui-fabric-react, you must `cd` to that package's folder before running the command.
  
 ### Commit your changes
 
@@ -231,13 +229,12 @@ The most common check failure is the PR build (**office-ui-fabric-react - PR and
 
 The most common errors are:
 - Missing change files: run `yarn change` and push again
-- Missing snapshot updates: if the updates seem reasonable, run `yarn update-snapshots`, commit, and push
-  - If the snapshots are in a package besides office-ui-fabric-react, the update steps are:
+- Missing snapshot updates: if the updates seem reasonable, run `yarn update-snapshots`, commit, and push. Run this command from the root to update all snapshots, or within a package to update only that package's snapshots.
+- Missing API file updates: if the updates seem reasonable, run `yarn update-api`, commit, and push
+  - If the updates are in a package besides office-ui-fabric-react, the update steps are:
     1. From the repo root, run `yarn buildto package-name`
     2. `cd` to the package's folder
-    3. Run `yarn update-snapshots`
-- Missing API file updates: if the updates seem reasonable, run `yarn update-api`, commit, and push
-  - Same steps as above apply for packages besides office-ui-fabric-react
+    3. Run `yarn update-api`
 
 ### Pull request reviews
 
