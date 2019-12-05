@@ -27,7 +27,7 @@ You can see all the available commands by looking at the `scripts` section of th
 |[`yarn buildfast`](#yarn-build-and-yarn-buildfast)|Rebuild only projects that have changed|
 |[`yarn codepen`](#yarn-codepen)|Use a local build in codepen|
 |[`yarn change`](#yarn-change)|Create change files|
-|[`yarn update-snapshots`](#yarn-update-snapshots-repo)|Update Jest snapshots for `office-ui-fabric-react`|
+|[`yarn update-snapshots`](#yarn-update-snapshots-repo)|Update Jest snapshots for all packages|
 |[`yarn update-api`](#yarn-update-api-repo)|Update API review file for `office-ui-fabric-react`|
 |[`yarn update-a11y`](#yarn-update-a11y-repo)|Update accessibility snapshots for `office-ui-fabric-react`|
 |[`yarn scrub`](#yarn-scrub)|Revert the repo to a clean state *(commit or stash your changes first)*|
@@ -110,7 +110,7 @@ After you've checked changes into a local branch, you'll need to create change f
 
 We use Jest snapshots heavily in our repository. In fact, all the examples are snapshotted. So, even the most granular change within our component code will probably require an update to the snapshots. These updates are expected to be checked in along with the component code.
 
-This command can either be run at the repo root to update snapshots in OUFR, or in an individual project to update that project's snapshots.
+This command can either be run at the repo root to update all projects' snapshots, or in an individual project to update that project's snapshots.
 
 ### `yarn update-api` (repo)
 
