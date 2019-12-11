@@ -14,9 +14,7 @@ yarn add office-ui-fabric-react
 ```tsx
 import * as React from 'react';
 import Document, { Head, Main, NextScript } from 'next/document';
-import { Stylesheet, InjectionMode, resetIds, initializeIcons } from 'office-ui-fabric-react';
-
-initializeIcons();
+import { Stylesheet, InjectionMode, resetIds } from 'office-ui-fabric-react';
 
 export default class MyDocument extends Document {
   static getInitialProps({ renderPage }) {
@@ -60,12 +58,12 @@ import {
   Customizer,
   Dropdown,
   Fabric,
+  initializeIcons,
   PrimaryButton,
   Slider,
   TextField,
   Toggle,
 } from "office-ui-fabric-react";
-import { initializeIcons } from "office-ui-fabric-react";
 
 initializeIcons();
 
