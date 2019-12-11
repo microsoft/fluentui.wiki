@@ -5,7 +5,7 @@
 For basic instructions on getting Next.js set up, see https://nextjs.org/
 
 1. Get a basic next.js setup running, rendering a page from the `pages` folder, as guided by the tutorial.
-2. Add Fabric dependencies:
+2. Add the Fabric dependency:
 ```bash
 yarn add office-ui-fabric-react
 ```
