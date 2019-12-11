@@ -71,9 +71,6 @@ initializeIcons();
 const theme = createTheme({
   palette: {
     themePrimary: "red"
-  },
-  semanticColors: {
-    bodyBackground: 'black'
   }
 });
 
