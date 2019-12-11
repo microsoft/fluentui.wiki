@@ -12,6 +12,46 @@ yarn add office-ui-fabric-react
 
 3. Create a `_document.js` file under your `pages` folder with the following content:
 ```tsx
+import * as React from 'react';
+import Document, { Head, Main, NextScript } from 'next/document';
+import { Stylesheet, InjectionMode, resetIds, initializeIcons } from 'office-ui-fabric-react';
+
+initializeIcons();
+
+export default class MyDocument extends Document {
+  static getInitialProps({ renderPage }) {
+    const stylesheet = Stylesheet.getInstance();
+    stylesheet.setConfig({
+        injectionMode: InjectionMode.none,
+        namespace: 'server'      
+    });
+    stylesheet.reset();
+    resetIds();
+
+    const page = renderPage((App) => (props) => <App {...props} />);
+    
+    return { ...page, styleTags: stylesheet.getRules(true) };
+  }
+
+  render() {
+    return (
+      <html>
+        <Head>       
+          <style type="text/css" dangerouslySetInnerHTML={{__html: this.props.styleTags}} />          
+        </Head>
+        <body>
+          <Main />
+          <NextScript />
+        </body>
+      </html>
+    );
+  }
+}
+```
+
+4. You should now be able to server render Fabric components in any of your pages:
+
+```js
 import * as React from "react";
 import {
   Checkbox,
@@ -53,26 +93,6 @@ const Index = () => (
       </div>
     </Fabric>
   </Customizer>
-);
-
-export default Index;
-```
-4. You should now be able to server render Fabric components in any of your pages:
-
-```js
-import * as React from 'react';
-import { PrimaryButton, Toggle, Checkbox, Slider, ColorPicker, TextField, Dropdown } from 'office-ui-fabric-react';
-
-const Index = () => (
-    <div>
-        <PrimaryButton>Hello, world</PrimaryButton>
-        <Toggle defaultChecked label="Hello"/>
-        <TextField defaultValue="hello"/>
-        <Dropdown disabled />
-        <Checkbox defaultChecked label="Hello" />
-        <Slider defaultValue={50} max={100}/>
-        <ColorPicker/>
-    </div>
 );
 
 export default Index;
