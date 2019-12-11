@@ -8,6 +8,8 @@ For basic instructions on getting Next.js set up, see https://nextjs.org/
 2. Add Fabric dependencies:
 ```bash
 yarn add office-ui-fabric-react
+```
+
 3. Create a `_document.js` file under your `pages` folder with the following content:
 ```tsx
 import * as React from "react";
