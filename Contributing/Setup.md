@@ -30,7 +30,7 @@ Open a command line and run these:
 
 * Run `npm -v` to check your npm version. If your version is below 5.x.x, run `npm install -g npm@5.x.x` (literal "x" characters here) to update it.
 
-* Run `yarn` to verify you have Yarn installed.
+* Run `yarn -v` to check your yarn version. If it is below 1.15.0, run `npm install -g yarn@1.x.x` (literal "x" characters here) to updated it.
 
 * Go to a folder and run `code .` to open the folder in VS Code. If you don't have VS Code in your path, you can open VS Code and press `F1` or `ctrl+shift+P` (`cmd+shift+P`), type `path`, and select the `Install 'code' command in PATH` option.
 
