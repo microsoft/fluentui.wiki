@@ -52,8 +52,11 @@ Most packages support the commands outlined below. You can see all the available
 | Command | Explanation |
 |------------|------------|
 |[`yarn start`](#yarn-start-package)|Start inner development loop for current package|
-|[`yarn build`](#yarn-build-package)|Build and run tests for current package|
+|`yarn build`|Build the current package|
+|`yarn bundle`|Bundle current package (if supported)|
 |[`yarn clean`](#yarn-clean)|Clean up build output for current package|
+|`yarn lint`|Run lint for current package (if supported)|
+|`yarn test`|Run tests for current package (if supported)|
 |[`yarn update-snapshots`](#yarn-update-snapshots-package)|Update Jest snapshots for current package|
 |[`yarn update-api`](#yarn-update-api-package)|Update API review file for current package|
 |[`yarn start-test`](#yarn-start-test)|Start inner development loop for Jest tests|
