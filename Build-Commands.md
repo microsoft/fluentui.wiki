@@ -24,11 +24,16 @@ You can see all the available commands by looking at the `scripts` section of th
 |------------|------------|
 |[`yarn`](#yarn-install)|Install dependencies and build most code|
 |[`yarn start`](#yarn-start-repo)|Start demo site and inner development loop for `office-ui-fabric-react`|
-|[`yarn build`](#yarn-build-and-yarn-buildfast)|Run a full production build|
+|[`yarn build`](#yarn-build-and-yarn-buildfast)|Run a build on all packages|
+|`yarn build:prod`|Runs a production build on all packages|
+|`yarn buildci`|Runs build, lint, test and bundle <br/>**This command approximates CI build steps and is useful for validating your changes locally** |
+|`yarn buildci:prod`|Runs production versions of build, lint, test and bundle |
 |[`yarn buildto`](#yarn-build-and-yarn-buildto)|Run a build up to a certain package|
-|[`yarn buildfast`](#yarn-build-and-yarn-buildfast)|Rebuild only projects that have changed|
+|`yarn clean`|Cleans package build output.|
 |[`yarn codepen`](#yarn-codepen)|Use a local build in codepen|
 |[`yarn change`](#yarn-change)|Create change files|
+|`yarn lint`|Runs lint on all packages|
+|`yarn test`|Runs unit tests on all packages|
 |[`yarn update-snapshots`](#yarn-update-snapshots-repo)|Update Jest snapshots for all packages|
 |[`yarn update-api`](#yarn-update-api-repo)|Update API review file for `office-ui-fabric-react`|
 |[`yarn update-a11y`](#yarn-update-a11y-repo)|Update accessibility snapshots for `office-ui-fabric-react`|
