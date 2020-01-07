@@ -24,9 +24,9 @@ You can see all the available commands by looking at the `scripts` section of th
 |------------|------------|
 |[`yarn`](#yarn-install)|Install dependencies and build most code|
 |[`yarn start`](#yarn-start-repo)|Start demo site and inner development loop for `office-ui-fabric-react`|
-|[`yarn build`](#yarn-build-and-yarn-buildfast)|Run a build on all packages|
+|[`yarn build`](#yarn-build)|Run a build on all packages|
 |`yarn build:prod`|Runs a production build on all packages|
-|`yarn buildci`|Runs build, lint, test and bundle <br/>**This command approximates CI build steps and is useful for validating your changes locally** |
+|[`yarn buildci`](#yarn-buildci)|Runs build, lint, test and bundle <br/>**This command approximates CI build steps and is useful for validating your changes locally** |
 |`yarn buildci:prod`|Runs production versions of build, lint, test and bundle |
 |[`yarn buildto`](#yarn-build-and-yarn-buildto)|Run a build up to a certain package|
 |`yarn clean`|Cleans package build output.|
@@ -75,7 +75,7 @@ If you've added/updated any dependencies, running `yarn` will automatically inst
 
 ### `yarn builddemo`
 
-Since most of our development work is on `office-ui-fabric-react` (OUFR), this command will build **up to OUFR**: packages it depends on, OUFR itself, and `fabric-website-resources` which powers `yarn start`. (Note: This is the same as running `yarn buildto fabric-website-resources --min`).
+Since most of our development work is on `office-ui-fabric-react` (OUFR), this command will build **up to OUFR**: packages it depends on, OUFR itself, and `fabric-website-resources` which powers `yarn start`.
 
 ### `yarn start` (repo)
 
@@ -83,25 +83,15 @@ After running `yarn builddemo`, you are ready to start innerloop development!
 
 To see a demo app with the OUFR components and much of our development happens inside the OUFR package. We make it very easy to begin developing there. Simply run `yarn start`. Note this starts  `webpack-dev-server` only on OUFR. This command relies on certain other projects having been built. If it fails to find some files, stop the command, run `yarn builddemo`, and try `yarn start` again.
 
-### `yarn build` and `yarn buildfast`
+### `yarn build`
 
-`yarn build` does a full rebuild in production mode.
-
-`yarn buildfast` builds only projects that changed.
+`yarn build` builds all packages.
 
 ### `yarn buildto`
 
 `yarn buildto [project]` is a command for building dependent packages up to a certain package. That means the specified package and its dependencies would be built. The project name can be just a substring. For example:
 
 `yarn buildto office` would build `office-ui-fabric-react` package and its dependencies. If more than one project is matched, all the matched packages and their dependencies would be built in reverse topological order.
-
-#### Common options
-
-These options work with either `build`, `buildfast`, or `buildto`, and can be combined together. Note that since these are `yarn` scripts, you must include a `--` after the script name but before any options: e.g. `yarn buildfast -- --min`.
-
-- `--min`: Build but don't run tests, e.g. `yarn buildfast -- --min`
-
-- `--production`: Do a production-mode build, e.g. `yarn buildfast -- --production`
 
 ### `yarn codepen`
 
@@ -112,6 +102,10 @@ In our bug templates, we encourage bug reporters to submit codepen examples. It 
 ### `yarn change`
 
 After you've checked changes into a local branch, you'll need to create change file(s) using `yarn change` and then commit them. A change file tells [beachball](https://github.com/microsoft/beachball) how to increment each package's semantic version (semver) upon publish. The message in the change file will be included in the package release notes, so make it brief but informative.
+
+### `yarn buildci`
+
+`yarn buildci` approximates the steps that CI performs on PRs: build, test, bundle and lint. This makes it a useful command for validating that your local changes will pass CI before you create or update a PR.
 
 ### `yarn update-snapshots` (repo)
 
@@ -157,7 +151,7 @@ You can see all the available commands for a package by looking at the `scripts`
 
 ### `yarn build` (package)
 
-Build and run tests for the current package. In most packages, it accepts the `--min` and `--production` flags used by the repo-wide build commands. Note that since this is a `yarn` script, you must include a `--` in the argument list before any flags: `yarn build -- --min`.
+Build and run tests for the current package. 
 
 ### `yarn clean`
 
