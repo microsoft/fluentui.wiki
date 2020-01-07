@@ -1,7 +1,5 @@
 This page outlines the major commands used for development in the Fabric repo **master branch**.
 
-(For versions before **7.79**, [see this page](Build-Commands-(before-7.79)).)
-
 (For the **5.0** and **6.0** branches, [see this page](Build-Commands-(5.0,-6.0-Branches)).)
 
 - Quick references
