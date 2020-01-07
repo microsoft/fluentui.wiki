@@ -1,4 +1,4 @@
-[A recent PR](https://github.com/OfficeDev/office-ui-fabric-react/pull/11574) introduce some important changes to Fabric's build commands which are detailed below. [The Build Command documentation](Build-Commands) has been updated to reflect these changes.
+[A recent PR](https://github.com/OfficeDev/office-ui-fabric-react/pull/11574) introduced some important changes to Fabric's build commands which are detailed below. [The Build Command documentation](Build-Commands) has been updated to reflect these changes.
 
 | Monorepo Build Command | Prereqs | Important Notes                                                                                      | Description                                                                                                                        |
 | ---------------------- | ------- | ---------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
