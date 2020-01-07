@@ -1,4 +1,5 @@
 ### What's new
+* [Build Commands](Build-Commands)
 * [Perf Testing](Perf-Testing)
 * [Fabric 7.0 release notes](Fabric-7)
 * [Layer & Portals](Layer-&-Portals)
@@ -24,7 +25,7 @@
 * [Legacy Branches (5.0, 6.0)](Legacy-Branches)
 * [Change Files](Change-Files)
 * [API Extractor](API-Extractor)
-* [Build Commands](Build-Commands)
+* [Build Commands (before 7.79)](Build-Commands-(before-7.79))
 * [Build Commands (5.0, 6.0 Branches)](Build-Commands-(5.0,-6.0-Branches))
 
 ### Coding Guidelines
