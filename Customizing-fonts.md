@@ -69,4 +69,4 @@ window.FabricConfig = { fontBaseUrl: 'https://your-url-here' };
 import { Button } from 'office-ui-fabric-react';
 ```
 
-#3881 tracks adding a way to change the CDN without a global.
+[#3881](https://github.com/OfficeDev/office-ui-fabric-react/issues/3881) tracks adding a way to change the CDN without a global.
