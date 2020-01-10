@@ -11,6 +11,7 @@
 * [Getting Started With UI Fabric](Getting-Started-with-UI-Fabric)
 * [The Fabric component](The-Fabric-Component)
 * [Using icons](Using-icons)
+* [Customizing fonts](Customizing-fonts)
 * [Server-side rendering and browserless testing](Server-side-rendering-and-browserless-testing)
 
 ### Reporting Issues
