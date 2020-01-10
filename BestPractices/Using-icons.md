@@ -32,12 +32,12 @@ If you are using your own icon font, such as [Font Awesome](https://fontawesome.
 
 ```tsx
 import { registerIcons } from '@uifabric/styling';
-import Icon from '@fortawesome/react-fontawesome';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faFilter } from '@fortawesome/free-solid-svg-icons';
 
 registerIcons({
   icons: {
-    'Home': <Icon icon={['fal', 'home']} />,
-    'HomeSolid': <Icon icon={['fas', 'home']} />,
+    Filter: <FontAwesomeIcon icon={faFilter} />
   }
 });
 ```
@@ -47,7 +47,7 @@ You can then use those icons anywhere you'd normally use icons, such as the `Ico
 ```tsx
 import { Button } from 'office-ui-fabric-react/lib/Button';
 
-const IconTest = () => <Button iconProps={{ iconName: 'HomeSolid' }} />
+const IconTest = () => <Button iconProps={{ iconName: 'Home' }} />
 ```
 
 You can also use this with custom font families:
