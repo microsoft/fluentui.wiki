@@ -1,6 +1,6 @@
-Fabric provides various options for customizing text fonts. [For customizing icon fonts, see this page instead.](Using-icons)
+Fabric provides various options for customizing text fonts. For customizing icon fonts, [see this page instead](Using-icons).
 
-https://codesandbox.io/s/customizing-fabric-icons-and-fonts-bveg8
+[This codesandbox](https://codesandbox.io/s/customizing-fabric-icons-and-fonts-bveg8) has working examples of various font and icon customization methods.
 
 ## Changing the default text font
 
