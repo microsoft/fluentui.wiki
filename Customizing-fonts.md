@@ -52,7 +52,9 @@ Customizations.applySettings({ theme });
 
 ## Changing the CDN
 
-To load the default text fonts (such as Segoe) from a different CDN, set the global variable `FabricConfig.fontBaseUrl`. The URL should **not** have a trailing slash.
+By default, text fonts (such as Segoe) are loaded from `https://static2.sharepointonline.com/files/fabric/assets`. 
+
+To load the default text fonts from a different CDN, set the global variable `FabricConfig.fontBaseUrl`. The URL should **not** have a trailing slash.
 
 If your app is bootstrapped from an HTML file, it's easiest to put the global there:
 ```html
