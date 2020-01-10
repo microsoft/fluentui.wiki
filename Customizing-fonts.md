@@ -52,7 +52,7 @@ Customizations.applySettings({ theme });
 
 ## Changing the CDN
 
-To load the default text fonts (such as Segoe) from a different CDN, set the global variable `FabricConfig.fontBaseUrl`. This is assumed to follow the same file structure as the default CDN. The URL should **not** have a trailing slash.
+To load the default text fonts (such as Segoe) from a different CDN, set the global variable `FabricConfig.fontBaseUrl`. The URL should **not** have a trailing slash.
 
 If your app is bootstrapped from an HTML file, it's easiest to put the global there:
 ```html
@@ -69,4 +69,8 @@ window.FabricConfig = { fontBaseUrl: 'https://your-url-here' };
 import { Button } from 'office-ui-fabric-react';
 ```
 
-[#3881](https://github.com/OfficeDev/office-ui-fabric-react/issues/3881) tracks adding a way to change the CDN without a global.
+### Caveats
+
+- Again: this global must be set **BEFORE** any Fabric code is imported or executed.
+- The alternative CDN is assumed to follow the same file structure (relative to `fontBaseUrl`) as the default CDN. 
+- [#3881](https://github.com/OfficeDev/office-ui-fabric-react/issues/3881) tracks adding a way to change the CDN without a global.
