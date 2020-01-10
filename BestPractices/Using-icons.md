@@ -32,7 +32,7 @@ If you are using your own icon font, such as [Font Awesome](https://fontawesome.
 
 ```tsx
 import { registerIcons } from '@uifabric/styling';
-import Icon from '@fontawesome/react-fontawesome';
+import Icon from '@fortawesome/react-fontawesome';
 
 registerIcons({
   icons: {
