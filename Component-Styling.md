@@ -64,7 +64,7 @@ const styles = {
         '&.isExpanded': {
             display: 'block'
         },
-        '&:hover .childElement': {
+        ':hover .childElement': {
             color: 'white' 
         }
       }
@@ -142,7 +142,7 @@ While the order of properties generally doesn't matter (alphabetical is a fair d
     padding: 0,
     textOverflow: 'inherit',
     selectors: {
-      '&:hover': {
+      ':hover': {
         color: 'red',
         margin: 10
       }
@@ -159,7 +159,7 @@ Due to the values passed into the styling objects needing to be strings, and the
 {
   element: {
     selectors: {
-      '&:after': {
+      ':after': {
         display: 'block',
         content: "'Content'"
       }
@@ -360,7 +360,7 @@ Example - This sass block has a few syntax specifics and a state className to ch
   line-height: 1;
   height: $checkBoxHeight;
 
-  &:before {
+  :before {
     content: '';
     background: $bodyBackgroundColor;
   }
@@ -387,7 +387,7 @@ Here is what the resulting conversion should look like:
       height: checkBoxHeight,
 
       selectors: {
-        '&:before': {
+        ':before': {
           content: '""',
           background: props.theme.semanticColors.bodyBackground,
         }
@@ -398,7 +398,7 @@ Here is what the resulting conversion should look like:
       'is-checked',
       {
         selectors: {
-          '&:before': {
+          ':before': {
             background: props.theme.palette.themePrimary,
             selectors: {
               [HighContrastSelector]: { // Styling library contains many useful replacements for old mixins.
