@@ -97,9 +97,6 @@ _**Commit or stash any changes you want to keep**_, then run `yarn scrub` (in `m
 
 If working in a branch based on `master`:
 1. Run `yarn` to install dependencies
-2. The next step depends on where your change will be:
-    * office-ui-fabric-react (or a package it depends on): `yarn builddemo`
-    * Some other package such as experiments or charting: `yarn buildto your-package-name --min`
 
 If working on a branch based on `6.0`:
 1. Run `npm install` to install dependencies and build up to office-ui-fabric-react
@@ -118,7 +115,7 @@ Alternatively, if you prefer not to re-compile on change, you can run `yarn buil
 
 If you're making changes across multiple packages, you can either:
 - `yarn start` in the "leaf" package (the one consuming the other packages) and `yarn build` in the other packages, OR
-- From the root, `yarn buildto leaf-package-name --min`
+- From the root, `yarn buildto leaf-package-name`
  
 ### Verify your changes
 
