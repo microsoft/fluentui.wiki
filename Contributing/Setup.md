@@ -114,7 +114,6 @@ Next, build the code.
 ```
 cd office-ui-fabric-react
 yarn
-yarn builddemo
 yarn start
 ```
 
