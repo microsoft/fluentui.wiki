@@ -50,7 +50,7 @@ Most packages support the commands outlined below. You can see all the available
 | Command | Explanation |
 |------------|------------|
 |[`yarn start`](#yarn-start-package)|Start inner development loop for current package|
-|`yarn build`|Build the current package|
+|[`yarn build`](#yarn-build-package)|Build the current package|
 |`yarn bundle`|Bundle current package (if supported)|
 |[`yarn clean`](#yarn-clean)|Clean up build output for current package|
 |`yarn lint`|Run lint for current package (if supported)|
@@ -146,13 +146,15 @@ Use this command to create a new package inside the Fabric repo using a template
 
 These commands can be used in an individual package during development. You must `cd` to the relevant package's folder before running the commands.
 
+Package-specific commands also support passing flags, such as `yarn build --production`. Note that since this is a yarn script, you must include a `--` in the argument list before any flags: `yarn build -- --production`.
+
 You can see all the available commands for a package by looking at the `scripts` section of its `package.json`: for example, to see the commands for the `experiments` package, look at [`packages/experiments/package.json`](https://github.com/OfficeDev/office-ui-fabric-react/blob/master/packages/experiments/package.json).
 
 **Do not run plain `yarn` (install) in an individual package.** This should only be run at the repo root.
 
 ### `yarn build` (package)
 
-Build and run tests for the current package. 
+Build current package. You can also pass flags such as `--production`. Note that since this is a yarn script, you must include a `--` in the argument list before any flags: `yarn build -- --production`.
 
 ### `yarn clean`
 
