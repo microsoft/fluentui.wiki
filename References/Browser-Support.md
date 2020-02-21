@@ -14,7 +14,7 @@ Fabric React supports many commonly used web browsers such as Internet Explorer,
 | Apple Safari (latest 2 versions)                    |     X     |               |
 
 
-Between now and end of year 2020, we will only fix IE 11 and old Edge bugs if:
+Between now and end of year 2020, we will only fix IE 11 and Edge Legacy bugs if:
 1. They block major functionality
 2. There is a major accessibility bug
  
