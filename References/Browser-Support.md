@@ -4,7 +4,8 @@ Fabric React supports many commonly used web browsers such as Internet Explorer,
 
 | Browser                                             | Supported | Not supported |
 |-----------------------------------------------------|:---------:|:-------------:|
-| Microsoft Edge                                      |     X     |               |
+| Microsoft Edge Chromium                             |     X     |               |
+| Microsoft Edge Legacy                               |     X     |               |
 | Internet Explorer 11                                |     X     |               |
 | Internet Explorer 10                                |           |       X       |
 | Internet Explorer 9                                 |           |       X       |
