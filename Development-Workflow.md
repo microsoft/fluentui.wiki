@@ -107,8 +107,14 @@ If working on a branch based on `6.0`:
 ### Make the change
 
 Now it's time to start making your change. In most cases, if your change is in a single package, the easiest way to build and verify your change is with the local demo app.
+
+If working in a branch based on `master`:
+1. Run `yarn start` to start the local demo app, backed by [Storybook](https://storybook.js.org/)
+2. When you make changes and save the file, it will re-compile
+
+If working on a branch based on `6.0`:
 1. `cd` to the folder for your package (optional for changes in the office-ui-fabric-react package)
-2. Run `yarn start` (in `master`) or `npm start` (in `6.0`) to start the local demo app, backed by `webpack-dev-server`
+2. Run `npm start` to start the local demo app, backed by `webpack-dev-server`
 3. When you make changes and save the file, it will re-compile
 
 Alternatively, if you prefer not to re-compile on change, you can run `yarn build` from the package folder.
