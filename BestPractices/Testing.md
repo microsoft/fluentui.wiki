@@ -69,7 +69,7 @@ describe('CommandBar', () => {
 });
 ```
 
-If you ever break a snapshot, you can update all baselines either manually, or using the `npm run update-snapshots` command within a given package folder. Currently the `office-ui-fabric-react` and `experiments` packages both have snapshot testing enabled.
+If you ever break a snapshot, you can update all baselines either manually, or using the `yarn update-snapshots` command within a given package folder. Currently the `office-ui-fabric-react` and `experiments` packages both have snapshot testing enabled.
 
 ### Functional testing
 
