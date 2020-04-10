@@ -1,0 +1,1 @@
+This document describes common mistakes for bad performance.
