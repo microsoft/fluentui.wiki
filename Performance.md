@@ -37,7 +37,7 @@ const App = () => {
 ```
 #### Bad
 ```
-const App: React.FunctionComponent = () => {
+const App = () => {
    return (
       <Checkbox styles={({ checked }) => ({ root: { background: checked ? 'red' : 'blue' } })} />
    );
