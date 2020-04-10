@@ -43,6 +43,7 @@
 * [Documenting](Using-markdown-for-Fabric-documentation)
 
 ### Best Practices
+* [Accessibility](Performance)
 * [Accessibility](Accessibility)
 * [Advanced Usage](Advanced-Usage)
 * [Component Design](Component-Design)
