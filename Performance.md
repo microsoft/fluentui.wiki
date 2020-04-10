@@ -63,7 +63,7 @@ const App = () => {
 };
 ```
 #### Bad
-*New styles object will be passed everything `getCheckboxStyles` is called :(*
+*New styles object will be passed every time `getCheckboxStyles` is called :(*
 ```
 const getCheckboxStyles = (background) => ({ root: { background } });
 
