@@ -1,5 +1,3 @@
-# Performance
-
 This document describes good/bad practices for performance.
 
 ## Styles prop
