@@ -1,4 +1,4 @@
-This document describes good/bad practices for performance.
+This document describes good/bad practices for performance. If you have any concerns/questions regarding performance, feel free to reach out to us by reporting a GitHub issue.
 
 ## Styles prop
 Fluent V7 components support `styles` prop for you to customize styles. It can impact performance negatively if it's constantly mutating on every render. This is because if `styles` is changed by reference, styles need to be recalculated with a cost.
