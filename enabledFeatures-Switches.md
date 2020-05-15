@@ -1,27 +1,25 @@
 [This page documents an upcoming feature that has not yet been checked in.]
 
-`disabledFeatures` is a list of switches allow us to disable specific portions of code. This gives consumers a method of addressing code regressions through existing infrastructure, without needing to go through the expensive and risky process of patching a live build.
+`enabledFeatures` is a list of switches allow you to enable specific portions of code. This means new features can be checked in dark, so that consumers that don't opt-in aren't affected.
 
-This is to be used to protect new portions of code until we are sure the code is stable. Thus, any usage of a `disabledFeatures` switch should be cleaned up after x [todo: determine policy] months of being shipped.
+After a feature has been checked in behind an enabledFeatures switch for a sufficient amount of time, it can be graduated to be default behavior instead of opt-in.
 
-The interface for this can be found in IFabricConfig [todo: link to file], and is a map of [GUID](https://docs.microsoft.com/en-us/dotnet/api/system.guid)s to a boolean that indicates whether that switch is active or not. Code that is associated with GUIDs that are not in the list of disabledFeatures will run as usual.
+The interface for this can be found in IFabricConfig [todo: link to file], and is a map of [GUID](https://docs.microsoft.com/en-us/dotnet/api/system.guid)s to a boolean that indicates whether that switch is active or not. Code that is associated with GUIDs that are not in the list of enabledFeatures will not run.
 
-[todo: link to isFeatureDisabled utility]
+[todo: link to isFeatureEnabled utility file]
 
-Example of `disabledFeatures`:
+Example of `enabledFeatures`:
 ```@typescript
 {
-  'F9168C5E-CEB2-4faa-B6BF-329BF39FA1E4': true, // the code associated with this switch will be disabled
-  '936DA01F-9ABD-4d9d-80C7-02AF85C822A8': false // the code associated with this switch will be enabled
+  'F9168C5E-CEB2-4faa-B6BF-329BF39FA1E4': true, // the code associated with this switch will be run
+  '936DA01F-9ABD-4d9d-80C7-02AF85C822A8': false // the code associated with this switch will not run
 }
 ```
 
-Example of usage: [todo: verify]
+Example of usage:
 ```@typescript
-import { isFeatureDisabled } from '@uifabric/utilities`;
-if (!isFeatureDisabled('F9168C5E-CEB2-4faa-B6BF-329BF39FA1E4', 'myName', '01/01/20') {
+import { isFeatureEnabled } from '@uifabric/utilities`;
+if (isFeatureEnabled('F9168C5E-CEB2-4faa-B6BF-329BF39FA1E4', 'myName', '01/01/20') {
   // ... new code here
-} else {
-  // original unmodified code here, if applicable
 }
 ```
