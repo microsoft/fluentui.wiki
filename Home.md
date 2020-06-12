@@ -1,4 +1,4 @@
-## [Fluent UI React](http://dev.office.com/fabric)
+## [Fluent UI React](http://aka.ms/fluentui)
 
 **The React-based component framework for building experiences for Microsoft 365.**
 
