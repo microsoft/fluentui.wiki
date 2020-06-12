@@ -1,4 +1,4 @@
-## [Fluent UI React](http://aka.ms/fluentui)
+## [Fluent UI React](https://www.microsoft.com/design/fluent/#/web)
 
 **The React-based component framework for building experiences for Microsoft 365.**
 
