@@ -1,4 +1,5 @@
 ### What's new
+* [FAQ - Fabric and Stardust to Fluent UI](FAQ---Fabric-and-Stardust-to-Fluent-UI)
 * [Build Command Changes](Build-Command-Changes)
 * [Perf Testing](Perf-Testing)
 * [Fabric 7.0 release notes](Fabric-7)
