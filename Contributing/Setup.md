@@ -1,4 +1,4 @@
-This document describes how to set up your development environment and contribute changes to the **office-ui-fabric-react** project. This document assumes basic working knowledge with Git and related tools. We are providing instructions specific to this project.
+This document describes how to set up your development environment and contribute changes to the **fluentui** project. This document assumes basic working knowledge with Git and related tools. We are providing instructions specific to this project.
 
 - [Basic setup](#basic-setup)
   - [Development environment](#development-environment)
@@ -38,22 +38,22 @@ Open a command line and run these:
 
 ## Building (without contributing)
 
-If you do not wish to contribute changes, please follow the instructions on the [README](https://github.com/OfficeDev/office-ui-fabric-react#building-the-repo) page for how to clone and build the main repo. Else, keep reading.
+If you do not wish to contribute changes, please follow the instructions on the [README](https://github.com/microsoft/fluentui#building-the-repo) page for how to clone and build the main repo. Else, keep reading.
 
 # Contributing changes
 
 ## Creating your own fork
 
-To contribute changes back to the **office-ui-fabric-react** repository, start by creating your own fork of the repository. This is essential to keep the number of branches on the main repository to a minimum. There are lots of developers in this project, and creating lots of branches on the main repository does not scale. In your own fork, you can create as many branches as you like.
+To contribute changes back to the **fluentui** repository, start by creating your own fork of the repository. This is essential to keep the number of branches on the main repository to a minimum. There are lots of developers in this project, and creating lots of branches on the main repository does not scale. In your own fork, you can create as many branches as you like.
 
 1. Ensure you are logged in to GitHub. For the sake of this document, let's assume your username is **johndoe**.
-2. Navigate to the **[office-ui-fabric-react](https://github.com/OfficeDev/office-ui-fabric-react)** repository in the same browser session.
+2. Navigate to the **[microsoft/fluentui](https://github.com/microsoft/fluentui)** repository in the same browser session.
 3. Click on the **Fork** button at the top right corner of the page.
-4. Create the fork under your account. Your GitHub profile should now show **office-ui-fabric-react** as one of your repositories.
-5. On your device, change to an appropriate directory and clone your fork of the **office-ui-fabric-react** repository, e.g. `https://github.com/johndoe/office-ui-fabric-react.git`. Notice how your GitHub username is in the repository location.
+4. Create the fork under your account. Your GitHub profile should now show **fluentui** as one of your repositories.
+5. On your device, change to an appropriate directory and clone your fork of the **fluentui** repository, e.g. `https://github.com/johndoe/fluentui.git`. Notice how your GitHub username is in the repository location.
 
 ```
-git clone https://github.com/johndoe/office-ui-fabric-react.git
+git clone https://github.com/johndoe/fluentui.git
 ```
 
 ## Git configuration
@@ -76,14 +76,14 @@ When you initially run `git remote -v`, you should see only your fork (the "orig
 ```
 git remote -v
 
-    origin  https://github.com/johndoe/office-ui-fabric-react.git (fetch)
-    origin  https://github.com/johndoe/office-ui-fabric-react.git (push)
+    origin  https://github.com/johndoe/fluentui.git (fetch)
+    origin  https://github.com/johndoe/fluentui.git (push)
 ```
 
-Add the primary **office-ui-fabric-react** repository as the "upstream" remote:
+Add the primary **fluentui** repository as the "upstream" remote:
 
 ```
-git remote add upstream https://github.com/OfficeDev/office-ui-fabric-react.git
+git remote add upstream https://github.com/microsoft/fluentui.git
 ```
 
 Now running `git remote -v` should show the upstream repository also:
@@ -91,10 +91,10 @@ Now running `git remote -v` should show the upstream repository also:
 ```
 git remote -v
 
-    origin  https://github.com/johndoe/office-ui-fabric-react.git (fetch)
-    origin  https://github.com/johndoe/office-ui-fabric-react.git (push)
-    upstream        https://github.com/OfficeDev/office-ui-fabric-react.git (fetch)
-    upstream        https://github.com/OfficeDev/office-ui-fabric-react.git (push)
+    origin  https://github.com/johndoe/fluentui.git (fetch)
+    origin  https://github.com/johndoe/fluentui.git (push)
+    upstream        https://github.com/microsoft/fluentui.git (fetch)
+    upstream        https://github.com/microsoft/fluentui.git (push)
 ```
 
 At this point you are ready to start branching and contributing back changes.
@@ -112,7 +112,7 @@ Create a branch from your fork for your code changes. If you prefer not to use G
 Next, build the code.
 
 ```
-cd office-ui-fabric-react
+cd fluentui
 yarn
 yarn start
 ```
@@ -125,9 +125,9 @@ After you've successfully built for the first time, start making your changes.
 
 Before creating a pull request, be sure to run `yarn change` (in `master`) or `npm run change` (in `5.0`/`6.0`) and provide a high-level description of your change, which will be used in the release notes. Please read the [Change-Files](Change-Files) document for more details.
 
-Once you are happy with the changes and want to merge them into the main **office-ui-fabric-react** project, [create a pull request](https://github.com/OfficeDev/office-ui-fabric-react/pulls) from your branch to the `master` branch in `OfficeDev/office-ui-fabric-react`.
+Once you are happy with the changes and want to merge them into the main **fluentui** project, [create a pull request](https://github.com/microsoft/fluentui/pulls) from your branch to the `master` branch in `microsoft/fluentui`.
 
-Members on the **office-ui-fabric-react** core team will help merge your changes.
+Members on the **fluentui** core team will help merge your changes.
 
 ## Updating from master
 
