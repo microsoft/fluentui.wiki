@@ -109,11 +109,17 @@ Create a branch from your fork for your code changes. If you prefer not to use G
 
 ### Building
 
-Next, build the code.
+Next, build the code. 
 
+The first time you setup your repo you'll need to build office-ui-fabric-react.
 ```
 cd fluentui
 yarn
+yarn buildto office-ui-fabric-react
+```
+
+For all subsequent runs (unless you clean your repo) you can just run:
+```
 yarn start
 ```
 
