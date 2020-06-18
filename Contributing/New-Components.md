@@ -1,4 +1,4 @@
-# Contributing a new component to Office UI Fabric
+# Contributing a new component to Fluent UI React
 
 ## Components
 Our components are a collection of small, independent, general-purpose UI components intended to be reused throughout an application.
