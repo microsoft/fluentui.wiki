@@ -1,6 +1,6 @@
 ## Contributing to Fluent UI React
 
-Please use the following steps to contribute a new component or a bug fix to the Office UI Fabric project.
+Please use the following steps to contribute a new component or a bug fix to the Fluent UI project.
 
 * If you want to build a new component, [read this first](New-Components).
 
