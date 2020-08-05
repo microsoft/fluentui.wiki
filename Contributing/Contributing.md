@@ -1,4 +1,4 @@
-## Contributing to Office UI Fabric React
+## Contributing to Fluent UI React
 
 Please use the following steps to contribute a new component or a bug fix to the Office UI Fabric project.
 
@@ -12,9 +12,9 @@ Please use the following steps to contribute a new component or a bug fix to the
 
 * Push the changes to your remote branch.
 
-* Create a pull request against the **OfficeDev/office-ui-fabric-react** repository.
+* Create a pull request against the **microsoft/fluentui** repository.
 
-* Seek feedback from the Fabric core team about the bug fix or the new component. We are constantly reviewing and helping merge pull requests.
+* Seek feedback from the Fluent UI core team about the bug fix or the new component. Typically a dev is assigned to a PR, who can help answer questions. The `.github/CODEOWNERS` file can also help you track down specific people who are experts in areas of the repo. 
 
 * Once feedback is received, make sure all tests are passing. Add new tests when applicable.
 
