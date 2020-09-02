@@ -5,24 +5,31 @@
 For basic instructions on getting Next.js set up, see https://nextjs.org/
 
 1. Get a basic next.js setup running, rendering a page from the `pages` folder, as guided by the tutorial.
-2. Add the Fabric dependency:
+2. Add the Fabric dependencies: `office-ui-fabric-react`, `@uifabric/utilities and `@uifabric/merge-styles`.
+
 ```bash
-yarn add office-ui-fabric-react
+yarn add @uifabric/utilities @uifabric/merge-styles office-ui-fabric-react
 ```
 
 3. Create a `_document.js` file under your `pages` folder with the following content:
 ```tsx
 import * as React from 'react';
 import Document, { Head, Main, NextScript } from 'next/document';
-import { Stylesheet, InjectionMode, resetIds } from 'office-ui-fabric-react';
+import { Stylesheet, InjectionMode } from "@uifabric/merge-styles";
+import { resetIds } from "@uifabric/utilities";
 
+// Do this in file scope to initialize the stylesheet before Fabric components are imported.
+const stylesheet = Stylesheet.getInstance();
+
+// Set the config.
+stylesheet.setConfig({
+  injectionMode: InjectionMode.none,
+  namespace: "server",
+});
+
+// Now set up the document, and just reset the stylesheet.
 export default class MyDocument extends Document {
   static getInitialProps({ renderPage }) {
-    const stylesheet = Stylesheet.getInstance();
-    stylesheet.setConfig({
-        injectionMode: InjectionMode.none,
-        namespace: 'server'      
-    });
     stylesheet.reset();
     resetIds();
 
