@@ -15,12 +15,12 @@ For example, `themePrimary` by default is `"#0078d4"`, but it could easily be `"
 
 There are two kinds of theme slots: Fabric palette slots and semantic slots.
 
-Fabric palette slots are documented in [IPalette.ts](https://github.com/OfficeDev/office-ui-fabric-react/blob/master/packages/styling/src/interfaces/IPalette.ts).
+Fabric palette slots are documented in [IPalette.ts](https://github.com/microsoft/fluentui/blob/master/packages/theme/src/types/IPalette.ts).
 These are descriptive slots, it gives you an idea of what the color is, but you decide how to use it.
 Most slots with color names (besides `white` and `black`), such as `yellow` and `yellowLight`, will remain a shade of yellow in all themes, useful in cases where color has meaning (such as for errors and warnings).
 Customizing Fabric palette slots allows broad-stroke changes to the overall color scheme.
 
-Semantic slots are documented in [ISemanticColors.ts](https://github.com/OfficeDev/office-ui-fabric-react/blob/master/packages/styling/src/interfaces/ISemanticColors.ts).
+Semantic slots are documented in [ISemanticColors.ts](https://github.com/microsoft/fluentui/blob/master/packages/theme/src/types/ISemanticColors.ts).
 These, on the other hand, are prescriptive slots, each slot having an intended use.
 This allows more targeted customizations.
 For example, you could change the light gray color of a disabled checkbox without affecting the light gray background used by list item hover/selection state, even though they share the same color, because they use different slots.
@@ -33,7 +33,7 @@ We highly recommend using semantic slots wherever possible.
 > If a designer can make a case that a new semantic slot is needed, **a new slot can be added to Fabric with the following process:**
 >
 > 1. The new slot must be approved by the Fabric theming feature crew
-> 2. Add the slot definition to the [interface](https://github.com/OfficeDev/office-ui-fabric-react/blob/master/packages/styling/src/interfaces/ISemanticColors.ts), with a description on how it can be used
+> 2. Add the slot definition to the [interface](https://github.com/microsoft/fluentui/blob/master/packages/theme/src/types/ISemanticColors.ts), with a description on how it can be used
 >     - Follow the naming convention at the top, and try to fit it in a category
 > 3. Add the slot's default palette color in the default blue theme in [_makeSemanticColorsFromPalette()](https://github.com/OfficeDev/office-ui-fabric-react/blob/master/packages/styling/src/styles/theme.ts)
 > 4. Add the variant-specific logic to the [variants package](https://github.com/OfficeDev/office-ui-fabric-react/blob/master/packages/variants/src/variants.ts)
