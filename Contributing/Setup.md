@@ -14,9 +14,9 @@ This document describes how to set up your development environment and contribut
 ## Development environment
 
 - Make sure you have a **GitHub** account. If not, [create one](https://github.com/join).
-- Install [**Node.js LTS 10**](https://nodejs.org/en/).
-- Install [**Yarn**](https://yarnpkg.com).
-  - the easiest way is to run `npm install -g yarn`
+- Install [**Node.js LTS**](https://nodejs.org/en/) (12 as of writing).
+- Install [**Yarn 1**](https://classic.yarnpkg.com/) (not Yarn 2).
+  - the easiest way is to run `npm install -g yarn@1`
 - Install **[Git](https://git-scm.com/)**.
 - For code editing we like **[Visual Studio Code](https://code.visualstudio.com/)**
   - If you use VS Code, we recommend the **[Prettier plugin](https://marketplace.visualstudio.com/items?itemName=esbenp.prettier-vscode)**.
@@ -26,11 +26,11 @@ This document describes how to set up your development environment and contribut
 
 Open a command line and run these:
 
-* Run `node -v` to check your node version. It should be 10.x.x (where "x" is some number). 8.x, 11.x, or 12.x should also work, but we recommend 10.x since it's the current LTS version.
+* Run `node -v` to check your node version. It should be 12.x.x (where "x" is some number). 10.x should still work for now, and 14.x may work, but we recommend 12.x since it's the current LTS version.
 
-* Run `npm -v` to check your npm version. If your version is below 5.x.x, run `npm install -g npm@5.x.x` (literal "x" characters here) to update it.
+* Run `npm -v` to check your npm version. If your version is below 6, run `npm install -g npm@6.x.x` (literal "x" characters here) to update it.
 
-* Run `yarn -v` to check your yarn version. If it is below 1.15.0, run `npm install -g yarn@1.x.x` (literal "x" characters here) to updated it.
+* Run `yarn -v` to check your yarn version. If it is below 1.15.0, run `npm install -g yarn@1.x.x` (literal "x" characters here) to update it.
 
 * Go to a folder and run `code .` to open the folder in VS Code. If you don't have VS Code in your path, you can open VS Code and press `F1` or `ctrl+shift+P` (`cmd+shift+P`), type `path`, and select the `Install 'code' command in PATH` option.
 
