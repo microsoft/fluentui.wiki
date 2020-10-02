@@ -4,6 +4,13 @@ As part of the [contribution process changes during `@fluentui/react` version 8 
 
 Note that while code is being moved around, we encourage contributors to **wait to submit any PRs which aren't urgently needed** due to the amount of churn that will be happening in the master branch. (Exception: PRs related to `@fluentui/react-northstar` and `@fluentui/web-components` are okay since these packages are mostly isolated from the code moves.)
 
+
+## Table of Contents
+1. [Setting up for v7 branch development](#setting-up-for-v7-branch-development)
+2. [Branch Setup](#branch-setup)
+3. [Cherry Picking](#cherry-picking)
+4. [Summary By Timeframe and Package](#summary-by-timeframe-and-package)
+
 ## Setting up for v7 branch development
 
 ### Option 1: Making a separate clone
