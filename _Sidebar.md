@@ -1,8 +1,8 @@
 ### What's new
 * [FAQ - Fabric and Stardust to Fluent UI](FAQ---Fabric-and-Stardust-to-Fluent-UI)
+* [Contributing to the `7.0` branch](Contributing-to-the-7.0-branch)
 * [Build Command Changes](Build-Command-Changes)
 * [Perf Testing](Perf-Testing)
-* [Fabric 7.0 release notes](Fabric-7)
 * [Layer & Portals](Layer-&-Portals)
 * [Legacy Branches (5.0, 6.0)](Legacy-Branches)
 * [Cherry-picking from 7.0 to 6.0](Cherry-Picking-fixes-from-Fabric-7.0-to-6.0)
@@ -24,6 +24,7 @@
 * [Overview](Contributing)
 * [Setup](Setup) (and development basics)
 * [Development Workflow](Development-Workflow)
+* [Contributing to the `7.0` branch](Contributing-to-the-7.0-branch)
 * [Legacy Branches (5.0, 6.0)](Legacy-Branches)
 * [Change Files](Change-Files)
 * [API Extractor](API-Extractor)
@@ -59,6 +60,7 @@
 * [Browser Support](Browser-Support)
 * [mergeStyles reference](https://github.com/OfficeDev/office-ui-fabric-react/blob/master/packages/merge-styles/README.md)
 * [Migration from 4.x to 5.x](Fabric5)
+* [Fabric 7.0 release notes](Fabric-7)
 
 ### Useful Tools
 * [Ngrok - Share localhost](Ngrok)
