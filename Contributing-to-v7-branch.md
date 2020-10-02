@@ -1,37 +1,44 @@
 # Legacy Branches
 
-## Motivation
-We can't publish a new version until `v7` code in office-ui-fabric-react and v8 breaking changes in `@fluentui/react-nex`t are merged into `@fluentui/react`. But we can't merge them in the same branch as active `7.x` development. Longer-term, we'll also need a branch for `7.x` fixes after v8 release.
+As part of the [contribution process changes during `@fluentui/react` version 8 beta](https://github.com/microsoft/fluentui/issues/15222), some changes will need to be made in or cherry-picked to the `7.0` branch (it will also be used for fixes in version 7 once version 8 releases). This page explains how to make changes in `7.0`.
 
+Note that while code is being moved around, we encourage contributors to **wait to submit any PRs which aren't urgently needed** due to the amount of churn that will be happening in the master branch. (Exception: PRs related to `@fluentui/react-northstar` and `@fluentui/web-components` are okay since these packages are mostly isolated from the code moves.)
 
-## Contributing process for v7
-https://github.com/microsoft/fluentui/issues/15222
-
-While code is being moved around, we encourage contributors to **wait to submit PRs which aren't urgently needed** due to the amount of churn that will be happening in the master branch. (Exception: PRs related to `@fluentui/react-northstar` and `@fluentui/web-components` are okay since these packages are mostly isolated from the code moves.)
+## Setting up for v7 branch development
 
 ### Option 1: Making a separate clone
 To make a separate clone for development based off the `7.0` branch:
 1. `cd` to an appropriate folder(such as the one above your main clone's root folder)
 2. Grab the clone URL for your fork from GitHub
-3. Choose a name for your new clone's folder(e.g. fluentui7)
-4. Clone the repo, supplying the folder name as an additional argument, and `cd` into the folder: `git clone https://github.com/microsoft/fluentui.git fluentui7`
+3. Choose a name for your new clone's folder (e.g. `fluentui7`)
+4. Clone the repo, supplying the folder name as an additional argument, and `cd` into the folder:
+```
+git clone https://github.com/microsoft/fluentui.git fluentui7`
+cd fluentui7
+```
 
 ### Option 2 (advanced): Making a separate worktree
 Git's worktree feature allows multiple working copies of a repo to share the same underlying Git store. Worktrees are powerful but a bit more complicated to set up and maintain, and not all tools handle them properly (VS Code and SourceTree do reasonably well). See [this article on worktrees](https://spin.atomicobject.com/2016/06/26/parallelize-development-git-worktrees/) for more information on setup and pros/cons.
 
 ### Option 3 (not recommended): Using the same clone
-If you prefer to use the same clone for developing against multiple major release branches (and don't want to use worktrees), use the scrub script to clean up when switching between major releases. This script permanently removes all node_modules, build output, and other untracked files or uncommitted changes.
+If you prefer to use the same clone for developing against multiple major release branches (and don't want to use worktrees), use the `scrub` script to clean up when switching between major releases. This script permanently removes all node_modules, build output, and other untracked files or uncommitted changes.
 
-Commit or stash any changes you want to keep, then run `yarn scrub`
+**_Commit or stash any changes you want to keep_**, then run `yarn scrub`
 
 ## Branch setup
-There are various ways to set up your own copy of the legacy release branch. One option is as follows:
+
+There are various ways to set up your own copy of the legacy release branch. One option is as follows (assuming you have an `upstream` remote configured per the [setup instructions](https://github.com/microsoft/fluentui/wiki/Setup#setting-the-upstream-remote)):
 ```
 git fetch upstream
 git checkout upstream/7.0
 git checkout -b 7.0
 git push -u origin
 ```
+
+> This means:
+> 1. Fetch changes from `upstream` github.com/microsoft/fluentui. 
+> 2. Create a local branch based on the main `7.0` branch
+> 3. push changes
 
 With this approach, you can use the same commands as usual to update the branch or create additional branches off of it; just replace `master` with `7.0`
 
