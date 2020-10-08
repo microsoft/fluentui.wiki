@@ -37,7 +37,7 @@ We highly recommend using semantic slots wherever possible.
 >     - Follow the naming convention at the top, and try to fit it in a category
 > 3. Add the slot's default palette color in the default blue theme in [makeSemanticColors()](https://github.com/microsoft/fluentui/blob/master/packages/theme/src/utilities/makeSemanticColors.ts)
 > 4. Add the variant-specific logic to the [variants package](https://github.com/microsoft/fluentui/blob/master/packages/variants/src/variants.ts)
-> 5. For backwards-compatibility with SASS, add the semantic slot and raw default color to the [fallback scss file](https://github.com/microsoft/fluentui/blob/master/packages/office-ui-fabric-react/src/common/_semanticSlots.scss)
+> 5. For backwards-compatibility with SASS, add the semantic slot and raw default color to the [fallback scss file](https://github.com/microsoft/fluentui/blob/master/packages/common-styles/src/_semanticSlots.scss)
 
 ## How do I make a theme?
 
