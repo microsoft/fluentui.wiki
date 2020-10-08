@@ -13,9 +13,9 @@ For example, `themePrimary` by default is `"#0078d4"`, but it could easily be `"
 
 ## What are theme slots?
 
-There are two kinds of theme slots: Fabric palette slots and semantic slots.
+There are two kinds of theme slots: palette slots and semantic slots.
 
-Fabric palette slots are documented in [IPalette.ts](https://github.com/microsoft/fluentui/blob/master/packages/theme/src/types/IPalette.ts).
+Palette slots are documented in [IPalette.ts](https://github.com/microsoft/fluentui/blob/master/packages/theme/src/types/IPalette.ts).
 These are descriptive slots, it gives you an idea of what the color is, but you decide how to use it.
 Most slots with color names (besides `white` and `black`), such as `yellow` and `yellowLight`, will remain a shade of yellow in all themes, useful in cases where color has meaning (such as for errors and warnings).
 Customizing Fabric palette slots allows broad-stroke changes to the overall color scheme.
@@ -35,9 +35,9 @@ We highly recommend using semantic slots wherever possible.
 > 1. The new slot must be approved by the Fabric theming feature crew
 > 2. Add the slot definition to the [interface](https://github.com/microsoft/fluentui/blob/master/packages/theme/src/types/ISemanticColors.ts), with a description on how it can be used
 >     - Follow the naming convention at the top, and try to fit it in a category
-> 3. Add the slot's default palette color in the default blue theme in [_makeSemanticColorsFromPalette()](https://github.com/OfficeDev/office-ui-fabric-react/blob/master/packages/styling/src/styles/theme.ts)
-> 4. Add the variant-specific logic to the [variants package](https://github.com/OfficeDev/office-ui-fabric-react/blob/master/packages/variants/src/variants.ts)
-> 5. For backwards-compatibility with SASS, add the semantic slot and raw default color to the [fallback scss file](https://github.com/OfficeDev/office-ui-fabric-react/blob/master/packages/office-ui-fabric-react/src/common/_semanticSlots.scss)
+> 3. Add the slot's default palette color in the default blue theme in [makeSemanticColors()](https://github.com/microsoft/fluentui/blob/master/packages/theme/src/utilities/makeSemanticColors.ts)
+> 4. Add the variant-specific logic to the [variants package](https://github.com/microsoft/fluentui/blob/master/packages/variants/src/variants.ts)
+> 5. For backwards-compatibility with SASS, add the semantic slot and raw default color to the [fallback scss file](https://github.com/microsoft/fluentui/blob/master/packages/office-ui-fabric-react/src/common/_semanticSlots.scss)
 
 ## How do I make a theme?
 
