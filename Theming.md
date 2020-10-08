@@ -35,7 +35,7 @@ We highly recommend using semantic slots wherever possible.
 > 1. The new slot must be approved by the Fabric theming feature crew
 > 2. Add the slot definition to the [interface](https://github.com/microsoft/fluentui/blob/master/packages/theme/src/types/ISemanticColors.ts), with a description on how it can be used
 >     - Follow the naming convention at the top, and try to fit it in a category
-> 3. Add the slot's default palette color in the default blue theme in [makeSemanticColors()](https://github.com/microsoft/fluentui/blob/master/packages/theme/src/utilities/makeSemanticColors.ts)
+> 3. Add the slot's default palette color in the default blue theme in [`makeSemanticColors()`](https://github.com/microsoft/fluentui/blob/master/packages/theme/src/utilities/makeSemanticColors.ts)
 > 4. Add the variant-specific logic to the [variants package](https://github.com/microsoft/fluentui/blob/master/packages/variants/src/variants.ts)
 > 5. For backwards-compatibility with SASS, add the semantic slot and raw default color to the [fallback scss file](https://github.com/microsoft/fluentui/blob/master/packages/common-styles/src/_semanticSlots.scss)
 
@@ -49,7 +49,7 @@ Anything using one of those Fabric palette slots will become reddish.
 
 Semantic slots usually "inherit" from a Fabric palette slot.
 For example, the `bodyText` semantic slot, if uncustomized, will always pick up the color from the Fabric palette slot `neutralPrimary`.
-You can see these default assignments in [theme.ts](https://github.com/OfficeDev/office-ui-fabric-react/blob/master/packages/styling/src/styles/theme.ts) in `_makeSemanticColorsFromPalette()`.
+You can see these default assignments in [`makeSemanticColors()`](https://github.com/microsoft/fluentui/blob/master/packages/theme/src/utilities/makeSemanticColors.ts).
 
 
 ## What happens when you theme?
