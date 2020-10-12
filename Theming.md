@@ -59,37 +59,6 @@ At a high level, there is a theme definition, which defines the desired color sc
 Inside the registered CSS are theme tokens that the theming module keeps track of. These theme tokens are basically variables, whose values the theming module changes based on the provided theme definition.
 
 
-## What does the theming?
+## How to apply the theme?
 
-We have two theming modules that can apply a theme.
-The first operates on raw CSS, the second manages styles defined in code that are not put onto the page until needed.
-
-### `load-themed-styles` package
-
-The old way, which most of our components still use, uses the [load-themed-styles package](https://github.com/Microsoft/web-build-tools/tree/292582a72afbcff6409c89bfb258ca6fa65f27b3/libraries/load-themed-styles).
-This is a backwards-compatible method of theming that operates on raw CSS, such as CSS written by hand or compiled from SASS or LESS.
-The raw CSS uses theming tokens, which are strings, as variables, in place of actual colors.
-The module will find these tokens and replace them with the value of the corresponding slot as the theme changes.
-All styles must also be registered through this module instead of being put directly on the page.
-See the documentation for more details on implementation.
-
-### `styling` package
-The new and recommended way is the [styling package](Component-Styling) in this repo.
-Styles are defined in a JSON format and managed in code, avoiding issues like specificity and providing a typesafe surface for customization.
-The theme itself gets passed to the component. As the theme changes, the state of the component changes as well, and it will modify its own CSS to match.
-
-This is the recommended path forward for new components, but it does have quite a learning curve.
-(todo: link to new documentation about conversion process)
-
-The `loadTheme()` call in the `@uifabric/styling` package will automatically invoke `loadTheme()` from `load-themed-styles` as well.
-
-Thus, new environments should implement theming with the `@uifabric/styling` package regardless of whether they intend to do styles-in-code or styles with a CSS preprocessor.
-
-Additionally, the `@uifabric/styling` package contains logic for defining default and fallback values for certain theme slots.
-
-
-## Who applies the theme?
-
-The host app is responsible for getting the theme and then applying it to the page by calling `loadTheme()`.
-This can be called multiple times to dynamically change the theme.
-
+Once you have defined the theme for your app, you need to apply the theme to the components. Fluent UI React currently supports multiple ways of applying theme. You can read [this wiki](https://github.com/microsoft/fluentui/wiki/How-to-apply-theme-to-Fluent-UI-React-components) in details.
