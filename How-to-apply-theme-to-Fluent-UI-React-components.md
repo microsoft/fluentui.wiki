@@ -54,9 +54,9 @@ export const App = () => (
 You can find more examples and supported props of `ThemeProvider` [here](TODO: add link to doc page).
 
 ### loadTheme
-If you are `loadTheme` today, you are recommended to replace it with `ThemeProvider. That way, your application consistently has one way of providing theme. Unlike `ThemeProvider`, `loadTheme` can only provides global theme which will affect your entire application. 
+If you are `loadTheme` today, you are recommended to replace it with `ThemeProvider`. That way, your application consistently has one way of providing theme. Unlike `ThemeProvider`, `loadTheme` can only provides global theme which will affect your entire application. 
 
-One caveat here is that if you app has styles which relies on `@microsoft/load-themed-styles`, `ThemeProvider` won't be able to replace `loadTheme` in this case. Only `loadTheme` calls `loadTheme` from `@microsoft/load-themed-styles` internally.
+One caveat here is that if you app has styles which is authored in raw CSS which uses theming tokens and relies on `@microsoft/load-themed-styles`, `ThemeProvider` won't be able to replace `loadTheme` in this case without the needs to re-write the styles. Only `loadTheme` calls `loadTheme` from `@microsoft/load-themed-styles` internally.
 
 Here is a basic example of using `loadTheme`:
 ```tsx
