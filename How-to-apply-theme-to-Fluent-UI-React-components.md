@@ -84,4 +84,4 @@ export const App = () => (
 ```
 
 ### Customizer (deprecated/legacy)
-Starting from `@fluentui/react#v8`, `Customizer` is deprecated in favor of `ThemeProvider`. Compared to `ThemeProvider`, `Customizer` is not type-safe and does not support partial theme. For the sole purpose of providing and consuming theme in your app, `ThemeProvider` is able to do every `Customizer` can do today. 
+Starting from `@fluentui/react@v8`, `Customizer` is deprecated in favor of `ThemeProvider`. Compared to `ThemeProvider`, `Customizer` is not type-safe and does not support partial theme. For the sole purpose of providing and consuming theme in your app, `ThemeProvider` is able to do every `Customizer` can do today. 
