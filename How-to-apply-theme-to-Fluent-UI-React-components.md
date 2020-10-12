@@ -51,7 +51,7 @@ export const App = () => (
 );
 ```
 
-You can find more examples and supported props of `ThemeProvider` [here](TODO: add link to doc page).
+You can find more examples and supported props of `ThemeProvider` [here](https://github.com/microsoft/fluentui/blob/master/packages/react-theme-provider/README.md).
 
 ### loadTheme
 `loadTheme` is a way to provide a theme in global (and only global) scope, which will affect your entire application. 
