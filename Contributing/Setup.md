@@ -111,11 +111,10 @@ Create a branch from your fork for your code changes. If you prefer not to use G
 
 Next, build the code. 
 
-The first time you setup your repo you'll need to build office-ui-fabric-react.
 ```
 cd fluentui
 yarn
-yarn buildto office-ui-fabric-react
+yarn build
 ```
 
 For all subsequent runs (unless you clean your repo) you can just run:
@@ -129,7 +128,7 @@ After you've successfully built for the first time, start making your changes.
 
 ### Making a pull request
 
-Before creating a pull request, be sure to run `yarn change` (in `master`) or `npm run change` (in `5.0`/`6.0`) and provide a high-level description of your change, which will be used in the release notes. Please read the [Change-Files](Change-Files) document for more details.
+Before creating a pull request, be sure to run `yarn change` (in `master`/`7.0`) or `npm run change` (in `5.0`/`6.0`) and provide a high-level description of your change, which will be used in the release notes. Please read the [Change-Files](Change-Files) document for more details.
 
 Once you are happy with the changes and want to merge them into the main **fluentui** project, [create a pull request](https://github.com/microsoft/fluentui/pulls) from your branch to the `master` branch in `microsoft/fluentui`.
 
