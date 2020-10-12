@@ -22,25 +22,24 @@ Please use the following steps to contribute bug fixes or other changes.
 
 [Follow the steps on the Setup page.](Setup) This includes instructions for installing development tools, setting up your own fork, and setting up your local clone.
 
-If you're developing against `6.0`, see the [Legacy Branches](Legacy-Branches) page for instructions on setting up a local copy of the `6.0` branch.
+If you're developing against a previous major version branch, it's recommended to set up a separate local copy of the repo for that branch.
+- For `7.0`, see [Contributing to the `7.0` branch](Contributing-to-the-7.0-branch)
+- For `6.0` or `5.0`, see [Legacy Branches](Legacy-Branches)
 
 ### Optional: Extra VS Code setup
 
-These are some VS Code extensions and settings that can be helpful for Fabric development.
+These are some VS Code extensions and settings that can be helpful for Fluent UI React development.
 
 Some of the setup steps including updating VS Code settings. To open the settings page, press `ctrl+shift+P` (`cmd+shift+P`) and type **user settings**.
 
 * Prettier
   * [Install extension](https://marketplace.visualstudio.com/items?itemName=esbenp.prettier-vscode)
-  * It's recommended to enable the "Prettier: Require Config" setting to prevent Prettier from enforcing obnoxious defaults (such as line length 80) everywhere.
-* TSLint
-  * Install dependencies: on the command line, run `npm install -g typescript tslint`
-  * [Install extension](https://marketplace.visualstudio.com/items?itemName=ms-vscode.vscode-typescript-tslint-plugin)
-    * If this version doesn't work reliably, try the [old version](https://marketplace.visualstudio.com/items?itemName=eg2.tslint)
+  * It's recommended to enable the "Prettier: Require Config" setting (in VS Code settings) to prevent Prettier from enforcing obnoxious defaults (such as line length 80) everywhere.
+* [ESLint](https://marketplace.visualstudio.com/items?itemName=dbaeumer.vscode-eslint)
 
 ## Update your master branch
 
-Skip this if you just cloned the repo. Otherwise, run the following to ensure that your branch is up to date. (Replace `master` with `6.0` if applicable.)
+Skip this if you just cloned the repo. Otherwise, run the following to ensure that your branch is up to date. (Replace `master` with `7.0` or `6.0` if applicable.)
 
 **Note: these steps assume you have your `origin` and `upstream` remotes configured as described on the [setup page](Setup#setting-the-upstream-remote).**
 
@@ -54,7 +53,7 @@ git push
 
 If this is your first change, below are some more detailed steps for getting your branch set up and submitting a PR. You can either do this with the command prompt or with a combination of the command prompt and Sourcetree or VS Code.
 
-Some of steps below include instructions specific to VS Code. It's fine to use another editor/IDE if you prefer, but we're providing instructions for VS Code because its automatic TypeScript integration and other features make it very convenient for Fabric development.
+Some of steps below include instructions specific to VS Code. It's fine to use another editor/IDE if you prefer, but we're providing instructions for VS Code because its automatic TypeScript integration and other features make it very convenient for Fluent UI React development.
 
 ### Open the repo 
 
@@ -85,7 +84,7 @@ If you're familiar with Git/GitHub and have a preferred way to create branches, 
 
 ### Optional: Clean up the repo
 
-If you haven't made any Fabric changes in awhile or you're switching between major release branches (`master`/`6.0`/`5.0`), it's recommended to use the `scrub` script to clean up the repo. (This shouldn't be needed if you've been making Fabric changes regularly and haven't switched major release branches.)
+If you haven't made any Fluent UI React changes in awhile or you're switching between major release branches (`master`/`7.0`/`6.0`/`5.0`), it's recommended to use the `scrub` script to clean up the repo. (This shouldn't be needed if you've been making Fluent UI React changes regularly and haven't switched major release branches.)
 
 `scrub` permanently removes all node_modules, build output, and other untracked files or uncommitted changes, which reduces the possibility of strange install/build issues.
 
@@ -95,8 +94,9 @@ _**Commit or stash any changes you want to keep**_, then run `yarn scrub` (in `m
 
 **Every time you update from master, you should install dependencies and do a basic build** (to pick up any changes others made).
 
-If working in a branch based on `master`:
+If working in a branch based on `master` or `7.0`:
 1. Run `yarn` to install dependencies
+2. Depending on which package(s) you're working in and the type of change, you may need to run a build. You can either do `yarn build` to build everything, `yarn build:min` to build common packages, or `yarn buildto your-package-name`.
 
 If working on a branch based on `6.0`:
 1. Run `npm install` to install dependencies and build up to office-ui-fabric-react
@@ -108,8 +108,8 @@ If working on a branch based on `6.0`:
 
 Now it's time to start making your change. In most cases, if your change is in a single package, the easiest way to build and verify your change is with the local demo app.
 
-If working in a branch based on `master`:
-1. Run `yarn start` to start the local demo app, backed by [Storybook](https://storybook.js.org/)
+If working in a branch based on `master` or `7.0`:
+1. Run `yarn start` (and choose your package name) to start the local demo app, backed by [Storybook](https://storybook.js.org/)
 2. When you make changes and save the file, it will re-compile
 
 If working on a branch based on `6.0`:
@@ -120,18 +120,18 @@ If working on a branch based on `6.0`:
 Alternatively, if you prefer not to re-compile on change, you can run `yarn build` from the package folder.
 
 If you're making changes across multiple packages, you can either:
-- `yarn start` in the "leaf" package (the one consuming the other packages) and `yarn build` in the other packages, OR
+- `yarn start` and choose the "leaf" package (the one consuming the other packages) and `yarn build` in the other packages, OR
 - From the root, `yarn buildto leaf-package-name`
  
 ### Verify your changes
 
 #### Run package unit tests
 
-To verify your changes, start by running unit tests in the package where your change is. Start by `cd`ing to the package's folder, then choose one of the following:
-- To rebuild the package and run tests once: `yarn build` (in 6: `npm run build`)
-- To run tests once, without a full package build: `yarn just jest` (in 6: `npm run just jest`)
-  - Note: this should still pick up the latest changes to TS files
+To verify your changes, start by running unit tests in the package where your change is. **Start by `cd`ing to the package's folder**, then choose one of the following:
+- To run tests once: `yarn test` (in 6: `npm run build`)
 - To start the tests and re-run when a file changes: `yarn start-test` (in 6: `npm run start-test`)
+- (`6.0` only) To run tests once, without a full package build: `npm run just jest`
+  - Note: this should still pick up the latest changes to TS files
 
 Some of the tests take "snapshots" of the rendered controls. If you get a snapshot failure, and the change is expected, run `yarn update-snapshots` (in 6: `npm run update-snapshots`) and commit the changed files.
 
@@ -149,11 +149,16 @@ If you're having a lot of trouble with a test, or are writing a new test and wou
 
 The test will re-run as you make and save changes. You can also set breakpoints and debug into the test or component code.
 
-#### Run all tests
+#### Run all tests and lint
 
 Once the tests in the package you've modified are passing, it's time to run a full build.
 
-Go to the root folder of the repo and run `yarn build` (in 6: `npm run buildfast`), and address any failures that come up.
+Go to the root folder of the repo and run the following, then address any failures that come up.
+- For `master` or `7.0`: run `yarn buildci` to run tests and lint
+  - You can optionally follow this with `yarn bundle` but this is less likely to fail in most scenarios.
+  - If any API files (`*.api.md`) change, you should check them in.
+- For `6.0`: run `npm run buildfast`
+  - If you get a message in a package about the API file being out of date, `cd` to that package and run `yarn update-api`.
  
 ### Commit your changes
 
@@ -183,7 +188,7 @@ In Sourcetree, click on commit in the top left. This won't actually do anything 
 
 ### Create change files
 
-Fabric uses "change files" to figure out what type of release to make based on your changes (none, patch, minor, major) and generate a list of changes included in each release.
+Fluent UI React uses "change files" to figure out what type of release to make based on your changes (none, patch, minor, major) and generate a list of changes included in each release.
 
 From the root of the repo, run `yarn change` (in 6: `npm run change`). This will prompt you to write a change description for each package. 
 
@@ -213,9 +218,11 @@ To push additional changes later, you can just run `git push`.
 
 In Sourcetree click Push.
 
-## Creating a Pull Request
+## Creating a pull request
 
-Go to the [main Fabric repo on GitHub](https://github.com/OfficeDev/office-ui-fabric-react). You should see a yellow bar at the top with your branch name and a button that says **Compare & Pull Request**. Click that button. 
+Go to the [main Fluent UI React repo on GitHub](https://github.com/OfficeDev/office-ui-fabric-react). You should see a yellow bar at the top with your branch name and a button that says **Compare & Pull Request**. Click that button.
+
+> **NOTE:** If your change is based on the `7.0` or `6.0` branch, be sure to select that branch for the **base:** option instead of `master`. Otherwise your PR will have conflicts and lots of extra changes.
  
 Fill out the fields with full description of your change, areas to test, and make sure you fill out the checklist when you have completed each item (add an `x` in between the `[]` at the top and make sure there are no spaces). If you are modifying the UI, this is also a good location to add screenshots of the before and after. 
  
@@ -223,7 +230,7 @@ Click **Create Pull Request**, then watch it go through the process of running b
 
 ### Addressing check/build failures
 
-The most common check failure is the PR build (**office-ui-fabric-react - PR and CI** or similar). To see why the build (or another step) failed:
+The most common check failure is the PR build (**Fluent UI React - PR and CI** or similar). To see why the build (or another step) failed:
 
 1. Scroll down to the bottom of the PR page and click **Details** next to the check name.
 2. On the next page, click the text **1 errors / 0 warnings** (or similar) or **View more details on Azure Pipelines**.
@@ -233,11 +240,7 @@ The most common check failure is the PR build (**office-ui-fabric-react - PR and
 The most common errors are:
 - Missing change files: run `yarn change` and push again
 - Missing snapshot updates: if the updates seem reasonable, run `yarn update-snapshots`, commit, and push. Run this command from the root to update all snapshots, or within a package to update only that package's snapshots.
-- Missing API file updates: if the updates seem reasonable, run `yarn update-api`, commit, and push
-  - If the updates are in a package besides office-ui-fabric-react, the update steps are:
-    1. From the repo root, run `yarn buildto package-name`
-    2. `cd` to the package's folder
-    3. Run `yarn update-api`
+- *(Now applicable to `6.0` only--`7.0` and `master` handle this automatically)* Missing API file updates: if the updates seem reasonable, run `yarn update-api` from the relevant package, commit, and push
 
 ### Pull request reviews
 
