@@ -135,7 +135,7 @@ import {
   Link,
   SearchBox,
   Text
-} from "office-ui-fabric-react";
+} from "@fluentui/react";
 import { renderStatic } from "@uifabric/merge-styles/lib/server";
 import "./styles.css";
 
@@ -164,7 +164,7 @@ serverRenderExample();
 In unit or end-to-end tests that run in an SSR-like (non-browser) environment such as Node, you'll need to disable style loading.
 
 ```typescript
-import { initializeIcons } from 'office-ui-fabric-react/lib/Icons';
+import { initializeIcons } from '@fluentui/react';
 initializeIcons('dist/');
 
 // Configure load-themed-styles to avoid registering styles.
@@ -174,12 +174,12 @@ themeLoader.configureLoadStyles(styles => {
 });
 
 // Set ssr mode to true, and rtl to false.
-let library = require('office-ui-fabric-react/lib/Utilities');
+let library = require('@fluentui/react/lib/Utilities');
 library.setSSR(true);
 library.setRTL(false);
 
 // Assume a large screen.
-let responsiveLib = require('office-ui-fabric-react/lib/utilities/decorators/withResponsiveMode');
+let responsiveLib = require('@fluentui/react/lib/utilities/decorators/withResponsiveMode');
 responsiveLib.setResponsiveMode(responsiveLib.ResponsiveMode.large);
 ```
 
@@ -212,7 +212,7 @@ configureLoadStyles((styles: string) => {
 
 import * as React from 'react';
 import * as ReactDOMServer from 'react-dom/server';
-import { Button } from 'office-ui-fabric-react/lib/Button';
+import { Button } from '@fluentui/react/lib/Button';
 
 let body = ReactDOMServer.renderToString(<Button>hello</Button>);
 
