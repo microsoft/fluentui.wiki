@@ -5,10 +5,10 @@
 For basic instructions on getting Next.js set up, see https://nextjs.org/
 
 1. Get a basic next.js setup running, rendering a page from the `pages` folder, as guided by the tutorial.
-2. Add the Fabric dependencies: `office-ui-fabric-react`, `@uifabric/utilities and `@uifabric/merge-styles`.
+2. Add the Fluent UI dependencies: `@fluentui/react`, `@uifabric/utilities` and `@uifabric/merge-styles`.
 
 ```bash
-yarn add @uifabric/utilities @uifabric/merge-styles office-ui-fabric-react
+yarn add @uifabric/utilities @uifabric/merge-styles @fluentui/react
 ```
 
 3. Create a `_document.js` file under your `pages` folder with the following content:
