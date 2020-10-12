@@ -7,16 +7,12 @@ Fabric provides various options for customizing text fonts. For customizing icon
 You can change the default text font using theming:
 
 ```ts
-import { createTheme, Customizations } from 'office-ui-fabric-react';
+import { createTheme, } from '@fluentui/react';
 
 const theme = createTheme({
   // You can also modify certain other properties such as fontWeight if desired
   defaultFontStyle: { fontFamily: 'Monaco, Menlo, Consolas' }
 });
-// If you're changing font globally, it's best to call this at the root of your app,
-// not inside a component lifecycle. To apply locally, use Customizer.
-// (loadTheme will also work for applying globally but is no longer recommended.)
-Customizations.applySettings({ theme });
 ```
 
 You can also target specific variants (small, medium, large, etc.) through the `fonts` property. The overrides can include any property from [`IRawStyle`](#/controls/web/references/irawstyle).
@@ -42,7 +38,6 @@ const theme = createTheme({
     }
   }
 });
-Customizations.applySettings({ theme });
 ```
 
 ### Caveats
@@ -64,11 +59,11 @@ var FabricConfig = { fontBaseUrl: 'https://your-url-here' };
 </script>
 ```
 
-You can also set it from your app's root JS file, but **it MUST run before anything is imported from Fabric!** For example:
+You can also set it from your app's root JS file, but **it MUST run before anything is imported from Fluent UI React!** For example:
 ```ts
 window.FabricConfig = { fontBaseUrl: 'https://your-url-here' };
 // Fabric imports must go AFTER this ^^^
-import { Button } from 'office-ui-fabric-react';
+import { Button } from '@fluentui/react';
 ```
 
 ### Caveats
