@@ -27,7 +27,7 @@ There are various ways to make a new branch based on the `7.0` branch. One optio
 ```
 git fetch upstream
 git checkout upstream/7.0 --no-track
-git push -u origin
+git push -u origin 7.0
 ```
 
 > What this does:
@@ -47,7 +47,7 @@ In this example, we'll cherry-pick a commit `ce137b9` from `master` into `7.0`.
     ```
     git checkout 7.0
     git pull upstream 7.0
-    git push
+    git push origin 7.0
    ```
 3. Create a new branch (use any name): `git checkout -b cherry-pick-example`
 4. Run the cherry pick command, but don't commit: `git cherry-pick ce137b9 --no-commit`
