@@ -1,6 +1,6 @@
 Once you have defined the [`theme`](https://github.com/microsoft/fluentui/wiki/Theming) for your app, you need to apply the theme. Fluent UI React currently supports multiple ways of applying theme. Below is the detailed guidance on each and recommended approach.
 
-### ThemeProvider
+### ThemeProvider (in preview)
 
 Starting from `@fluentui/react@v8`, we introduced a new component called `ThemeProvider`. It's designed to provide contextual theme down to its child components. By default, it provides the Fluent theme. You can pass a partial/full theme you have created using `theme` prop. `ThemeProvider` will then merge it with the default (Fluent) theme and provide down to its children.
 
