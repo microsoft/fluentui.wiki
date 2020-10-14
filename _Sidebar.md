@@ -7,6 +7,9 @@
 * [Legacy Branches (5.0, 6.0)](Legacy-Branches)
 * [Cherry-picking from 7.0 to 6.0](Cherry-Picking-fixes-from-Fabric-7.0-to-6.0)
 
+### Fluent UI Objectives
+* Quarterly OKRs
+
 ### Usage
 * [Setup (configuring your environment)](Setup)
 * [Getting Started With UI Fabric](Getting-Started-with-UI-Fabric)
