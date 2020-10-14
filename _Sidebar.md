@@ -8,7 +8,7 @@
 * [Cherry-picking from 7.0 to 6.0](Cherry-Picking-fixes-from-Fabric-7.0-to-6.0)
 
 ### Fluent UI Objectives
-* Quarterly OKRs
+* [Quarterly OKRs](Fluent-UI-Objectives)
 
 ### Usage
 * [Setup (configuring your environment)](Setup)
