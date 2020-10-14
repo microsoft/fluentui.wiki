@@ -7,7 +7,7 @@
 * [Legacy Branches (5.0, 6.0)](Legacy-Branches)
 * [Cherry-picking from 7.0 to 6.0](Cherry-Picking-fixes-from-Fabric-7.0-to-6.0)
 
-### Fluent UI Objectives
+### Objectives & Key Results
 * [Quarterly OKRs](Fluent-UI-Objectives)
   * [Current - Q42020](Fluent-UI-React-OKRs-Q4-2020)
 
