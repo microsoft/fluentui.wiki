@@ -1,0 +1,22 @@
+
+- **Vette Fluent UI in Product​**
+  - Ship hooks component model and design tokens in Ribbon (dogfood)
+  - Ship open source subset of MDL2 icons
+  - OWA integrates new ThemeProvider​
+  - Use of converged utilities in newly build react-northstar components​
+- **Prove out our new styling and component model​**
+  - Deliver ThemeProvider to consume the same converged primitives in both Office and Teams - Xu
+  - Deliver refreshed primitives for Card Scenario to Office.com and Teams
+  - Deliver refreshed primitives and update existing Me control for Teams
+  - Release a guide covering how to build components​ with new hooks based model
+  - Identify next set of converged primitives and roll out plan​
+  - Prototype and close on converged Accessibility approach​
+- **Upgrades of @fluentui/react-northstar and @fluentui/react@8 are easy and less time consuming**
+  - Reduce the engineering cost it takes Teams to consume an update of @fluentui/react-northstar to 1eng/month
+  - Move Tier 1 partners on to @fluentui/react@8 by end of the quarter​
+- **Customers and Partners find the answers they need when reaching out to our team through broad channels**
+  - Responses on React Teams channel increase by 50%​
+  - Increase Github Issues that are either fixed or closed by 35%​
+- **The microsoft/fluentui repo fosters community and contribution with fast builds, good testing, and great documentation​**
+  - Improve PR/CI pipeline duration (30 day) 24m to 17m (30% improvement)
+  - Improve PR/CI build reliability by 30% (measurement TBD)
