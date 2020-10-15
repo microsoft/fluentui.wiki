@@ -5,7 +5,7 @@
   - OWA integrates new ThemeProvider​
   - Use of converged utilities in newly build react-northstar components​
 - **Prove out our new styling and component model​**
-  - Deliver ThemeProvider to consume the same converged primitives in both Office and Teams - Xu
+  - Deliver ThemeProvider to consume the same converged primitives in both Office and Teams
   - Deliver refreshed primitives for Card Scenario to Office.com and Teams
   - Deliver refreshed primitives and update existing Me control for Teams
   - Release a guide covering how to build components​ with new hooks based model
