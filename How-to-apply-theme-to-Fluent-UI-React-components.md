@@ -51,7 +51,7 @@ export const App = () => (
 );
 ```
 
-You can find more examples and supported props of `ThemeProvider` [here](https://github.com/microsoft/fluentui/blob/master/packages/react-theme-provider/README.md).
+You can find more examples and supported props of `ThemeProvider` [here](https://fabricweb.z5.web.core.windows.net/oufr/8.0.0-beta.2/#/examples/themeprovider).
 
 ### loadTheme
 `loadTheme` is a way to provide a theme in global (and only global) scope, which will affect your entire application. 
@@ -84,4 +84,4 @@ export const App = () => (
 ```
 
 ### Customizer (deprecated/legacy)
-Starting from `@fluentui/react@v8`, `Customizer` is deprecated in favor of `ThemeProvider`. Compared to `ThemeProvider`, `Customizer` is not type-safe and does not support partial theme. For the sole purpose of providing and consuming theme in your app, `ThemeProvider` is able to do every `Customizer` can do today. You can learn more about how to replace `Customizer` with `ThemeProvider` [here](https://fabricweb.z5.web.core.windows.net/oufr/8.0.0-beta.2/#/examples/themeprovider).
+Starting from `@fluentui/react@v8`, `Customizer` is deprecated in favor of `ThemeProvider`. Compared to `ThemeProvider`, `Customizer` is not type-safe and does not support partial theme. For the sole purpose of providing and consuming theme in your app, `ThemeProvider` is able to do every `Customizer` can do today. You can learn more about how to replace `Customizer` with `ThemeProvider` [here](https://github.com/microsoft/fluentui/blob/master/packages/react-theme-provider/README.md#customizer).
