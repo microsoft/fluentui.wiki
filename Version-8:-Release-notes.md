@@ -46,4 +46,4 @@
 
 ...
 
-<span id="link-here"></span>
+<a id="link-here" style="display:none"></a>
