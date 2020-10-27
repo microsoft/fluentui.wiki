@@ -37,6 +37,13 @@ git push -u origin 7.0
 
 With this approach, you can use the same commands listed in the standard development instructions to update the branch or create additional branches off of it; just replace `master` with `7.0`
 
+### Git settings
+
+Since many files were renamed between versions 7 and 8, it's recommended to set `diff.renameLimit` to a high number to make cherry-picks go more smoothly. For example:
+```
+git config diff.renameLimit 9999
+```
+(you can also add the `--global` flag to set it for all repos)
 
 ## Cherry-picking
 
