@@ -10,7 +10,8 @@
 ### Objectives & Key Results
 * [Quarterly OKRs](Fluent-UI-Objectives)
   * [Current - Q42020](Fluent-UI-React-OKRs-Q4-2020)
-
+* [Monthly Project Cycles](Fluent-UI-Project-Cycles)
+  * [Current - November](Fluent-UI-React-November-2020)
 ### Usage
 * [Setup (configuring your environment)](Setup)
 * [Getting Started With UI Fabric](Getting-Started-with-UI-Fabric)
