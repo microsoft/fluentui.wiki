@@ -3,7 +3,7 @@
 ## Quick links
 
 *   [Q4 2020 OKRs](Fluent-UI-React-OKRs-Q4-2020)
-
+* [Create a new Proposal](https://github.com/microsoft/fluentui/issues/new?milestone=November+Project+Cycle&body=%23%20Project%20Proposal%0A%0A%23%23%20Problem%0A%23%23%20Appetite%0A%23%23%20Solution%0A%23%23%20Risks%20%28Rabbit%20holes%29%0A%23%23%20Out%20of%20scope%20%28No-gos%29)
+* https://github.com/microsoft/fluentui/milestone/19
 ## Proposed Projects for November
 
-<table><tbody><tr><td>Project</td><td>Status</td><td>Contributors</td></tr><tr><td><a href="https://github.com/microsoft/fluentui/projects/36">v8 release tasks</a></td><td>GitHub Project</td><td>Elizabeth</td></tr><tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr><tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr></tbody></table>
