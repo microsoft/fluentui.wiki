@@ -6,18 +6,18 @@ https://github.com/microsoft/fluentui/wiki/Setup
 
 * Git
 * Node
-* VSCode
+* VS Code (or other editor of choice)
 * Sourcetree (optional)
 
 You need to fork (press fork on the repo)
 
-You need to clone the fork:
+You need to clone the fork and set up your `upstream` remote:
 
-```bash
-git clone https://github.com/{yourgithubalias}/fluentui
 ```
-
-You need to set up your `upstream` remote.
+git clone https://github.com/{yourgithubalias}/fluentui
+cd fluentui
+git remote add upstream https://github.com/microsoft/fluentui.git
+```
 
 ## Building
 
@@ -141,7 +141,7 @@ Good:
 ![](https://i.imgur.com/SEaFS1L.png)
 
 6. Know who is responsible for reviewing your change and reach out to them. Check the owners. Check assignments. Make sure they know you're waiting by talking with them over Teams chat; it will ensure your changes make sense and get and merged. Communicating is really important here, as things can be dismissed/ignored when we don't understand each others' needs.
- 
+
 ### Things you might find after you submit
 
 #### Performance regressed

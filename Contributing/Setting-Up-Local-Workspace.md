@@ -1,1 +1,1 @@
-See the [readme](Home#building-the-repo).
+Please see the [setup instructions page](https://github.com/OfficeDev/office-ui-fabric-react/wiki/Setup).

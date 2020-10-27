@@ -39,11 +39,11 @@ With this approach, you can use the same commands listed in the standard develop
 
 ### Git settings
 
-Since many files were renamed between versions 7 and 8, it's recommended to set `diff.renameLimit` to a high number to make cherry-picks go more smoothly. For example:
+Since many files were renamed between versions 7 and 8, you may want to try setting `diff.renameLimit` to a high number to make cherry-picks go more smoothly. For example:
 ```
 git config diff.renameLimit 9999
 ```
-(you can also add the `--global` flag to set it for all repos)
+(The downside is that this can sometimes contribute to files incorrectly being marked as deleted when they were actually just moved, so you may have to change the setting for different cherry-picks depending on the specific files involved.)
 
 ## Cherry-picking
 
@@ -59,14 +59,14 @@ In this example, we'll cherry-pick a commit `ce137b9` from `master` into `7.0`.
 3. Create a new branch (use any name): `git checkout -b cherry-pick-example`
 4. Run the cherry pick command, but don't commit: `git cherry-pick ce137b9 --no-commit`
 5. Ensure the change is applied in the correct package, and resolve any merge conflicts (see tips below).
-6. If your change is in a package that changed names, unstage and revert the change files (they'll need to be re-generated).
+6. Unstage and revert the change files (they'll need to be re-generated).
 7. Repeat the`cherry-pick` command with other commits if needed.
 8. Run `yarn change` to ensure you have updated change files.
 9. Run `git push -u origin` to push the branch
 
 ### Merge conflict resolution tips
 
-Changes in the following packages should be ported to `office-ui-fabric-react`. Imports from these packages should also be updated to reference `office-ui-fabric-react`. 
+Changes in the following packages in `master` should be ported to `office-ui-fabric-react` in `7.0`. Imports from these packages should also be updated to reference `office-ui-fabric-react`.
 - `@fluentui/react`
 - `@fluentui/react-checkbox`
 - `@fluentui/react-link`

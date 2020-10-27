@@ -1,5 +1,7 @@
 # Contributing a new component to Fluent UI React
 
+**WARNING: This documentation is partially out of date as of Fluent UI React version 7/8. Until we have a chance to fully update this page, please file a ["new component" issue](https://github.com/microsoft/fluentui/issues/new?template=new_component.md) or [feature request](https://github.com/microsoft/fluentui/issues/new?template=feature_request.md) with an overview of your idea or reach out to the team internally for current guidance.**
+
 ## Components
 Our components are a collection of small, independent, general-purpose UI components intended to be reused throughout an application.
 
