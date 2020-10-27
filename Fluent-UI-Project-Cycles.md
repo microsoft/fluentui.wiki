@@ -3,4 +3,4 @@ We use Monthly Project Cycles to execute on work. These help our team focus on a
 The following outlines current and past Project Cycles for the Fluent UI projects
 
 ## Fluent UI React
-* [Q4 2020](Fluent-UI-React-November-2020)
+* [November 2020 (Nov 2 - Nov 27)](Fluent-UI-React-November-2020)
