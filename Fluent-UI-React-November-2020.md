@@ -6,18 +6,4 @@
 
 ## Proposed Projects for October
 
-| Project | Status | Contributors |
-| --- | --- | --- |
-| [v8 release tasks](https://github.com/microsoft/fluentui/projects/36) | GitHub Project | Elizabeth, Xu, Jon, Mak |
-| [Fluent UI upgrades (northstar)](/_7uLsbHXS6ytTBOvVNaURg) | Reviewed | Miro + Jon |
-| [Versioned docsite for northstar](/roW27OhISDmCcQnOm2hviA) | Reviewed | Ling |
-| Avatar, Badge/Status |   | Ben |
-| [Converge Tabs](/JaKTijmWS2a5bJU4CvI5iQ) |   | Ben |
-| [Bug bash! _Subset of v8 release tasks_](/OhQnHLNMQgqeLGGCNYQNSQ?both) |   | Jon |
-| Integrate hooks and utilities into react-northstar | On-Hold | Levi |
-| Shield |   | Tomi |
-| Bug fixing |   | Jon |
-| [v8 IE11 polyfill alternative](/SVBThXZNSimOx3t-RDbygw) |   | 
-David, Tomi, Xu
-
- |
+<table><tbody><tr><td>Project</td><td>Status</td><td>Contributors</td></tr><tr><td><a href="https://github.com/microsoft/fluentui/projects/36">v8 release tasks</a></td><td>GitHub Project</td><td>Elizabeth</td></tr><tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr><tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr></tbody></table>
