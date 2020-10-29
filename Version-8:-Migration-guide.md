@@ -1,20 +1,18 @@
-# @fluentui/react version 8 migration guide
+This page provides a detailed list of changes and migration guide for Fluent UI React version 8. [See the release notes for a higher-level overview.](Version-8%3A-Release-notes)
 
-<!-- UPDATING HEADINGS? Also update table of contents with doctoc or https://ecotrust-canada.github.io/markdown-toc/ -->
-
-This page provides a detailed list of changes and migration guide for Fluent UI React version 8. [See the release notes for a higher-level overview.](Version-8:-Release-notes)
+<!-- UPDATING HEADINGS? Also update table of contents with doctoc or other tool (and be sure to test the new heading links). -->
 
 * [Using codemods](#using-codemods)
 * [Supported dependency versions](#supported-dependency-versions)
 * [Package renames](#package-renames)
-  - [`office-ui-fabric-react` to `@fluentui/react`](#-office-ui-fabric-react--to---fluentui-react-)
-  - [`@uifabric` package renames](#--uifabric--package-renames)
+  - [`office-ui-fabric-react` to `@fluentui/react`](#office-ui-fabric-react-to-fluentui-react)
+  - [`@uifabric` package renames](#uifabric-package-renames)
 * [Function component conversions](#function-component-conversions)
   - [Converted components](#converted-components)
   - [Potentially breaking changes](#potentially-breaking-changes)
 * [Theming changes](#theming-changes)
-* [Individual components: new features](#individual-components--new-features)
-* [Individual components: breaking changes](#individual-components--breaking-changes)
+* [Individual components: new features](#individual-components-new-features)
+* [Individual components: breaking changes](#individual-components-breaking-changes)
 * [Keytips](#keytips)
 * [Child window support](#child-window-support)
 * [Other changes](#other-changes)
@@ -36,7 +34,7 @@ The minimum supported **React** version remains at **16.8**. (We also expect to 
 
 The minimum supported **TypeScript** version has increased to **3.7**. Later versions should also work.
 
-(Currently our `tslib` dependency remains at `^1.10.0`, but we're investigating switching to or adding support for version 2. Please comment on [this issue](https://github.com/microsoft/fluentui/issues/15730) if you have any input here.)
+Currently our `tslib` dependency remains at `^1.10.0`, but we're investigating switching to or adding support for version 2. Please comment on [this issue](https://github.com/microsoft/fluentui/issues/15730) if you have any input here.
 
 ----
 

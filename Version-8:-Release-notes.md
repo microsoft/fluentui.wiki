@@ -43,7 +43,7 @@ Starting in v8, the `office-ui-fabric-react` name has been discontinued and you 
 
 #### `[Breaking]` `@uifabric` to `@fluentui` package renames
 
-The `@uifabric` packages have been moved to the `@fluentui` scope, and in some cases renamed to better align with current conventions. [More details and migration tips here.](Version-8%3A-Migration-guide#--uifabric--package-renames)
+The `@uifabric` packages have been moved to the `@fluentui` scope, and in some cases renamed to better align with current conventions. [More details and migration tips here.](Version-8%3A-Migration-guide#uifabric-package-renames)
 
 We plan to provide a codemod (not yet implemented) to help with picking up the renames, but in the meantime you can find the mapping between old and new names in the link above.
 
@@ -93,4 +93,4 @@ These "In Preview" utilities are meant for component authors to try out and give
 
 ### Individual components: new features and breaking changes
 
-In addition to the larger features outlined above, we've made some smaller features additions and breaking changes in individual components. [See the migration guide for details.](Version-8%3A-Migration-guide#individual-components--new-features)
+In addition to the larger features outlined above, we've made some smaller features additions and breaking changes in individual components. [See the migration guide for details.](Version-8%3A-Migration-guide#individual-components-new-features)
