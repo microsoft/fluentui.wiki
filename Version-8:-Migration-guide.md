@@ -1,11 +1,13 @@
 This page provides a detailed list of changes and migration guide for Fluent UI React version 8. [See the release notes for a higher-level overview.](Version-8%3A-Release-notes)
 
+**These notes are a work in progress and will not be final until we approach release.**
+
 <!-- UPDATING HEADINGS? Also update table of contents with doctoc or other tool (and be sure to test the new heading links). -->
 
 * [Using codemods](#using-codemods)
 * [Supported dependency versions](#supported-dependency-versions)
 * [Package renames](#package-renames)
-  - [`office-ui-fabric-react` to `@fluentui/react`](#office-ui-fabric-react-to-fluentui-react)
+  - [`office-ui-fabric-react` to `@fluentui/react`](#office-ui-fabric-react-to-fluentuireact)
   - [`@uifabric` package renames](#uifabric-package-renames)
 * [Function component conversions](#function-component-conversions)
   - [Converted components](#converted-components)
