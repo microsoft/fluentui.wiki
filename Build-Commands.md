@@ -1,4 +1,4 @@
-This page outlines the major commands used for development in the Fabric repo **master branch**.
+This page outlines the major commands used for development in the Fluent UI repo **master and 7.0 branches**.
 
 (For the **5.0** and **6.0** branches, [see this page](Build-Commands-(5.0,-6.0-Branches)).)
 
@@ -14,30 +14,31 @@ This page outlines the major commands used for development in the Fabric repo **
 
 ### Quick reference: repo-wide commands
 
-These commands should be run from the root of the Fabric Git repo.
+These commands should be run from the root of the Fluent UI Git repo.
 
-You can see all the available commands by looking at the `scripts` section of the [root `package.json`](https://github.com/OfficeDev/office-ui-fabric-react/blob/master/package.json).
+You can see all the available commands by looking at the `scripts` section of the [root `package.json`](https://github.com/microsoft/fluentui/blob/master/package.json).
 
 | Command | Explanation |
 |------------|------------|
 |[`yarn`](#yarn-install)|Install dependencies and build most code|
-|[`yarn start`](#yarn-start-repo)|Start demo site and inner development loop for `office-ui-fabric-react`|
+|[`yarn start`](#yarn-start-repo)|Start demo site and inner development loop for `@fluentui/react`|
 |[`yarn build`](#yarn-build)|Run a build on all packages|
+|[`yarn build:min`](#yarn-buildmin)|Build only up to `@fluentui/react` and `@fluentui/react-northstar`|
 |`yarn build:prod`|Runs a production build on all packages|
-|[`yarn buildci`](#yarn-buildci)|Runs build, lint, test and bundle <br/>**This command approximates CI build steps and is useful for validating your changes locally** |
-|`yarn buildci:prod`|Runs production versions of build, lint, test and bundle |
+|[`yarn buildci`](#yarn-buildci)|Runs build, lint, and test (run `yarn bundle` separately to also test bundling) <br/>**This command approximates CI build steps and is useful for validating your changes locally** |
+|`yarn buildci:prod`|Runs production versions of build, lint, test and bundle|
 |[`yarn buildto`](#yarn-build-and-yarn-buildto)|Run a build up to a certain package|
+|`yarn bundle`|Runs `yarn bundle` (builds webpack bundles) in all packages|
 |`yarn clean`|Cleans package build output.|
 |[`yarn codepen`](#yarn-codepen)|Use a local build in codepen|
 |[`yarn change`](#yarn-change)|Create change files|
 |`yarn lint`|Runs lint on all packages|
 |`yarn test`|Runs unit tests on all packages|
 |[`yarn update-snapshots`](#yarn-update-snapshots-repo)|Update Jest snapshots for all packages|
-|[`yarn update-api`](#yarn-update-api-repo)|Update API review file for `office-ui-fabric-react`|
-|[`yarn update-a11y`](#yarn-update-a11y-repo)|Update accessibility snapshots for `office-ui-fabric-react`|
 |[`yarn scrub`](#yarn-scrub)|Revert the repo to a clean state *(commit or stash your changes first)*|
-|[`yarn create-component`](#yarn-create-component)|Create a new experimental component|
 |[`yarn create-package`](#yarn-create-package)|Create a new package|
+|~~[`yarn update-api`](#yarn-update-api-repo)~~|API files are now updated automatically when building|
+|~~[`yarn update-a11y`](#yarn-update-a11y-repo)~~|~~Update accessibility snapshots for `@fluentui/react`~~ (these tests are disabled)|
 
 ### Quick reference: package-specific commands
 
@@ -64,35 +65,33 @@ Most packages support the commands outlined below. You can see all the available
 
 In general, we abstract away the tooling behind `yarn` scripts. This way, we can avoid forcing developers to have global tools to be installed, other than what was already available from node.js.
 
-You can see all the available commands by looking at the `scripts` section of the [root `package.json`](https://github.com/OfficeDev/office-ui-fabric-react/blob/master/package.json).
+You can see all the available commands by looking at the `scripts` section of the [root `package.json`](https://github.com/microsoft/fluentui/blob/master/package.json).
 
 ## Install and build
 
 ### `yarn` (install)
 
-`yarn` installs dependencies. It should be run immediately after each `git pull` or `git merge` to get your repo back into a consistent state that allows for development. 
+`yarn` installs dependencies. It should be run immediately after each `git pull` or `git merge` to get your repo back into a consistent state that allows for development.
 
 If you've added/updated any dependencies, running `yarn` will automatically install those and add them to `yarn.lock`. Updates to this file *must* be checked in with your other changes.
 
-### `yarn builddemo`
-
-Since most of our development work is on `office-ui-fabric-react` (OUFR), this command will build **up to OUFR**: packages it depends on, OUFR itself, and `fabric-website-resources` which powers `yarn start`.
-
 ### `yarn start` (repo)
 
-After running `yarn builddemo`, you are ready to start innerloop development!
-
-To see a demo app with the OUFR components and much of our development happens inside the OUFR package. We make it very easy to begin developing there. Simply run `yarn start`. Note this starts  `webpack-dev-server` only on OUFR. This command relies on certain other projects having been built. If it fails to find some files, stop the command, run `yarn builddemo`, and try `yarn start` again.
+After running `yarn`, you should be able to start a demo app for any package (without further build steps) by running `yarn start`.
 
 ### `yarn build`
 
 `yarn build` builds all packages.
 
+### `yarn build:min`
+
+This command will build `@fluentui/react` and `@fluentui/react-northstar` and all their dependencies.
+
 ### `yarn buildto`
 
 `yarn buildto [project]` is a command for building dependent packages up to a certain package. That means the specified package and its dependencies would be built. The project name can be just a substring. For example:
 
-`yarn buildto office` would build `office-ui-fabric-react` package and its dependencies. If more than one project is matched, all the matched packages and their dependencies would be built in reverse topological order.
+`yarn buildto react-examples` would build the `@fluentui/react-examples` package and its dependencies. If more than one project is matched, all the matched packages and their dependencies would be built in reverse topological order.
 
 ### `yarn codepen`
 
@@ -114,12 +113,6 @@ We use Jest snapshots heavily in our repository. In fact, all the examples are s
 
 This command can either be run at the repo root to update all projects' snapshots, or in an individual project to update that project's snapshots.
 
-### `yarn update-api` (repo)
-
-To ensure Fabric has a consistent API that is semver-friendly, we need a way to make sure any public API changes are vetted in our PR review process. When a public API is changed, you will need to run `yarn update-api` to update the API review file (generated by `api-extractor`). These updates need to be reviewed and checked in along with the API code changes themselves. 
-
-This command can either be run at the repo root to update the OUFR API file, or in an individual project to update that project's API file.
-
 ## Troubleshooting
 
 ### `yarn scrub`
@@ -132,15 +125,9 @@ This command **permanently removes** all `node_modules`, build output, and other
 
 ## Advanced: adding packages/components
 
-### `yarn create-component`
-
-Use this command to create a new experimental component from a template.
-
-See the [New Component](New-Components) page for details on how this works.
-
 ### `yarn create-package`
 
-Use this command to create a new package inside the Fabric repo using a template: `yarn create-package your-package-name`. This is conceptually similar to the `create-component` command above, and it's a much more reliable approach than copying files manually.
+Use this command to create a new package inside the Fluent UI repo using a template: `yarn create-package your-package-name`. You may still need to make some manual updates, but overall this is a much more reliable approach than copying files manually.
 
 # Package-specific commands
 
@@ -148,7 +135,7 @@ These commands can be used in an individual package during development. You must
 
 Package-specific commands also support passing flags, such as `yarn build --production`. Note that since this is a yarn script, you must include a `--` in the argument list before any flags: `yarn build -- --production`.
 
-You can see all the available commands for a package by looking at the `scripts` section of its `package.json`: for example, to see the commands for the `experiments` package, look at [`packages/experiments/package.json`](https://github.com/OfficeDev/office-ui-fabric-react/blob/master/packages/experiments/package.json).
+You can see all the available commands for a package by looking at the `scripts` section of its `package.json`: for example, to see the commands for the `experiments` package, look at [`packages/experiments/package.json`](https://github.com/microsoft/fluentui/blob/master/packages/experiments/package.json).
 
 **Do not run plain `yarn` (install) in an individual package.** This should only be run at the repo root.
 
@@ -164,9 +151,9 @@ Cleans the package build artifacts. Combined with the `yarn build` command, this
 
 Update `jest` snapshots for a particular package. (Not available in all packages.)
 
-### `yarn update-api` (package)
+### ~~`yarn update-api` (package)~~
 
-Update the API review file for a particular package. (Not available in all packages.)
+API report files (where applicable) are now updated automatically on a local run of `yarn build`. If you see `*.api.md` file change, be sure to commit those changes!
 
 ### `yarn start` (package)
 
@@ -178,11 +165,11 @@ This command (not available in all packages) starts an "inner loop" for `jest` t
 
 To focus on a single file, you can include a filename pattern in the command to make it faster:
 
-`yarn start-test TextField` 
+`yarn start-test TextField`
 
 ### `yarn just`
 
-Fabric uses the [`just`](https://github.com/kenotron/just-task) build system. All build, test, and lint tasks are defined as `just` tasks. These tasks are sequenced in parallel and series in a deterministic way according to the definition inside the project's `just-task.js`. 
+Fabric uses the [`just`](https://github.com/kenotron/just-task) build system. All build, test, and lint tasks are defined as `just` tasks. These tasks are sequenced in parallel and series in a deterministic way according to the definition inside the project's `just-task.js`.
 
 To run only an individual task, you can use `yarn just`. Some (non-comprehensive) examples:
 - `yarn just ts`

@@ -11,3 +11,7 @@ Fluent UI React is a collection of robust React-based components designed to mak
 For information about basics of using, building, and contributing to Fluent UI React, see the [README](https://github.com/microsoft/fluentui/blob/master/README.md#using-fabric-react).
 
 For more detailed information, see the topics in the sidebar.
+
+## Fluent UI React version 8 beta is now available!
+
+`@fluentui/react` version 8 is now in beta! See the [release notes](Version-8:-Release-notes) for more information.

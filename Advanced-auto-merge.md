@@ -36,11 +36,11 @@ Examples of what to say (illustrative, not prescriptive nor exhaustive):
 Examples of what to say (illustrative, not prescriptive nor exhaustive):
 * > hold this pr for the next 2 hours
 * > please wait 1 more day before merging this
-* > delay merging this pull request for 2 hours 30 mins 
+* > delay merging this pull request for 2 hours 30 mins
 
 
 ***
 
-Note that the examples above of what to say are only meant to be illustrative and not definitive. 
+Note that the examples above of what to say are only meant to be illustrative and not definitive.
 
 Additionally, if the bot has misinterpreted you or you have changed your mind, you can express such an intent with a phrase like "nevermind" or "forget what I just told you".

@@ -1,4 +1,4 @@
-The `migration` package provides code modifications and notes in order to ease upgrades between fabric versions.
+The `migration` package provides code modifications and notes in order to ease upgrades between fabric versions. **This package is only applicable when upgrading from `office-ui-fabric-react` 6 to 7.**
 
 Can be run with `npx` inside your project without being an explicit dependency.
 
@@ -48,7 +48,7 @@ Apply migration steps:
 
 **Run in write mode:**
 
-**Important: Before running with `-w`, ensure all files are backed up or checked in to version control.** 
+**Important: Before running with `-w`, ensure all files are backed up or checked in to version control.**
 
 ```
 $ npx @uifabric/migration@7.0.0 -w 7

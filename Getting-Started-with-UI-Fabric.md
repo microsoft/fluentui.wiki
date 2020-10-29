@@ -1,40 +1,5 @@
-**Note: This page is about _consuming_ the UI Fabric library. If you're interested in _contributing_, start from the [Contributing page](Contributing).**
+**Note: This page is about _consuming_ the Fluent UI React library. If you're interested in _contributing_, start from the [Contributing page](Contributing).**
 
 ----
 
-The UI Fabric library is really easy to use! To get started, make sure you have the [latest LTS node.js](https://nodejs.org) installed.
-
-After you have downloaded and installed this, simply run this command in a folder in which you want to have the project created:
-
-```
-npm init uifabric
-```
-
-It'll prompt you for a project name. If you choose to create a project called `my-app`, you can start working on the project like this:
-
-```
-cd my-app
-npm start
-```
-
-This scaffold uses the [`just`](https://github.com/microsoft/just) build library. It is very flexible and requires no "eject" script to allow for customization on its configurations.
-
-## Create React App
-
-UI Fabric also provides a precanned `create-react-app` version of the above application due to its popularity and community support. 
-
-Clone or fork this repo: https://github.com/kenotron/create-react-app-uifabric
-
-```
-git clone https://github.com/kenotron/create-react-app-uifabric.git my-app
-cd my-app
-yarn
-yarn start
-```
-
-## Next Steps
-
-If you are interested in learning more about how to use UI Fabric, here are few resources:
-
-1. [Frontend Bootcamp](https://microsoft.github.io/frontend-bootcamp/)'s day 2 materials
-2. [UI Fabric Documentation](https://developer.microsoft.com/en-us/fabric/#/components)
+[Please see the "Get started" section on our website.](https://developer.microsoft.com/en-us/fluentui#/get-started/web)

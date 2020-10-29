@@ -1,11 +1,9 @@
 ### What's new
 * [FAQ - Fabric and Stardust to Fluent UI](FAQ---Fabric-and-Stardust-to-Fluent-UI)
+* `@fluentui/react version 8`
+  * [Release notes](Version-8:-Release-notes)
+  * [Migration guide](Version-8:-Migration-guide)
 * [Contributing to the `7.0` branch](Contributing-to-the-7.0-branch)
-* [Build Command Changes](Build-Command-Changes)
-* [Perf Testing](Perf-Testing)
-* [Layer & Portals](Layer-&-Portals)
-* [Legacy Branches (5.0, 6.0)](Legacy-Branches)
-* [Cherry-picking from 7.0 to 6.0](Cherry-Picking-fixes-from-Fabric-7.0-to-6.0)
 
 ### Objectives & Key Results
 * [Quarterly OKRs](Fluent-UI-Objectives)
@@ -14,11 +12,11 @@
 
 ### Usage
 * [Setup (configuring your environment)](Setup)
-* [Getting Started With UI Fabric](Getting-Started-with-UI-Fabric)
-* [The Fabric component](The-Fabric-Component)
-* [Using icons](Using-icons)
-* [Customizing fonts](Customizing-fonts)
-* [Server-side rendering and browserless testing](Server-side-rendering-and-browserless-testing)
+* [Getting started with Fluent UI React version 7/8](Getting-Started-with-Fluent-UI-React)
+  * [Applying themes](How-to-apply-theme-to-Fluent-UI-React-components)
+  * [Using icons](Using-icons)
+  * [Customizing fonts](Customizing-fonts)
+  * [Server-side rendering and browserless testing](Server-side-rendering-and-browserless-testing)
 
 ### Reporting Issues
 * [Overview](Reporting-Issues)
@@ -28,19 +26,21 @@
 * [CLA](CLA)
 * [Overview](Contributing)
 * [Setup](Setup) (and development basics)
-* [Development Workflow](Development-Workflow)
+* [Development workflow](Development-Workflow)
 * [Contributing to the `7.0` branch](Contributing-to-the-7.0-branch)
-* [Legacy Branches (5.0, 6.0)](Legacy-Branches)
-* [Change Files](Change-Files)
+* [Legacy branches (5.0, 6.0)](Legacy-Branches)
+  * [Cherry-picking to 6.0](Cherry-Picking-fixes-from-Fabric-7.0-to-6.0)
+* [Change files](Change-Files)
 * [API Extractor](API-Extractor)
-* [Build Commands](Build-Commands)
+* [Build Commands (master, 7.0)](Build-Commands)
+  * [Build Command Changes](Build-Command-Changes) made in early 2020
 * [Build Commands (5.0, 6.0 Branches)](Build-Commands-(5.0,-6.0-Branches))
 
 ### Coding Guidelines
 * [Coding Style](Coding-Style)
 * [React Guidelines](React-Guidelines)
 * [TypeScript Guidelines](TypeScript-Guidelines)
-    
+
 ### Creating New Components
 * [Creating a Component](New-Components)
 * [Component Anatomy](Component-Anatomy)
@@ -64,6 +64,8 @@
 * [FAQ](FAQ)
 * [Browser Support](Browser-Support)
 * [mergeStyles reference](https://github.com/OfficeDev/office-ui-fabric-react/blob/master/packages/merge-styles/README.md)
+* [Perf Testing](Perf-Testing)
+* [Layer & Portals](Layer-&-Portals)
 * [Migration from 4.x to 5.x](Fabric5)
 * [Fabric 7.0 release notes](Fabric-7)
 

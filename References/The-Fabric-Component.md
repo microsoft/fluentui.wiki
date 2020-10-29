@@ -1,4 +1,10 @@
-Consumers using Fabric components should be wrapping their content within the Fabric component. 
+**The `Fabric` component has been deprecated in favor of `ThemeProvider` starting in version 8 (`ThemeProvider` will also be available in version 7 soon). Please see [this page](How-to-apply-theme-to-Fluent-UI-React-components) for more details.**
+
+**The content below is preserved for reference purposes for those still on earlier versions.**
+
+----
+
+Consumers using Fabric components should be wrapping their content within the `Fabric` component.
 
 ```tsx
 import { Fabric } from 'office-ui-fabric-react/lib/Fabric';
@@ -13,9 +19,9 @@ ReactDOM.render(
   element);
 ```
 
-* Note: The Fabric component will render a div, and will mix in div properties. You may use it as a replacement for a root div.
+* Note: The `Fabric` component will render a div, and will mix in div properties. You may use it as a replacement for a root div.
 
-The Fabric component is a root wrapper component which solves 2 problems:
+The `Fabric` component is a root wrapper component which solves 2 problems:
 
 1. The default fontFamily css style is defined at this layer, allowing components within to inherit the default fontFamily. The class `ms-Fabric` defines this.
 
