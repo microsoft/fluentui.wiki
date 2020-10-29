@@ -142,7 +142,7 @@ The following components have been converted:
 - Link
 - MaskedTextField
 - MessageBar
-- Modal
+- Modal (still [in PR](https://github.com/microsoft/fluentui/pull/15569) as of Oct. 29)
 - OverflowSet
 - Persona (and PersonaCoin, PersonaPresence)
 - Pivot
@@ -229,7 +229,7 @@ For either controlled or uncontrolled `Rating`s, the current value is now access
 
 #### SpinButton
 
-`SpinButton` now (finally) has a standard `onChange` prop. This means you can easily use it as a controlled component without having to re-implement the default increment/decrement/validate handlers.
+Once [this PR](https://github.com/microsoft/fluentui/pull/15431) merges, `SpinButton` will (finally) have a standard `onChange` prop. This means you can easily use it as a controlled component without having to re-implement the default increment/decrement/validate handlers.
 
 #### SwatchColorPicker
 
@@ -361,7 +361,6 @@ If you're using a removed `ISpinButtonStyles` prop, you can instead pass a style
 
 ----
 
-
 ## Keytips
 
 Previously, `KeytipData` was built into different components which needed Keytip support. This added extra bundle size to our components. In version 8, we have removed `KeytipData` and `keytipProps` props from `Link`, `Toggle`, `Checkbox`, `ComboBox`, `Dropdown`, `SpinButton` and other non-compat `Button`s (the ones which are not exported from `lib/compat`).
@@ -409,3 +408,7 @@ You can find more code examples on the public documentation site [here](https://
   - `office-ui-fabric-react/src/customizations/TeamsTheme.ts` (use `@fluentui/theme-samples`)
   - `office-ui-fabric-react/src/utilities/exampleData.ts` (use `@fluentui/example-data`)
 - (TODO: finish list)
+
+### Something missing? Let us know!
+
+If you encounter any breaking changes which were not mentioned here, feel free to [file an issue](https://github.com/microsoft/fluentui/issues/new) or let us know internally.
