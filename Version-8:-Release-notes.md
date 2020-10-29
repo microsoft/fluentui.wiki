@@ -6,7 +6,7 @@ Fluent UI React version 8 (v8) is a little different than previous releases: we 
 
 Prior to the official release, you can start testing version 8 by installing the `beta` npm tag: `npm install @fluentui/react@beta`.
 
-For a more detailed list of changes and features included in this release, see the [migration guide](Version-8:-Migration-guide).
+For a more detailed list of changes and features included in this release, see the [migration guide](Version-8%3A-Migration-guide).
 
 Highlights:
 
@@ -39,11 +39,11 @@ As part of this release, we're starting to restructure our packages to pave the 
 
 #### `[Breaking]` Package renaming `office-ui-fabric-react` to `@fluentui/react`
 
-Starting in v8, the `office-ui-fabric-react` name has been discontinued and you will need to install `@fluentui/react` instead. Note that as a consequence of some related changes, **deep imports are no longer supported.** [More details and migration tips here.](Version-8:-Migration-guide#package-renames)
+Starting in v8, the `office-ui-fabric-react` name has been discontinued and you will need to install `@fluentui/react` instead. Note that as a consequence of some related changes, **deep imports are no longer supported.** [More details and migration tips here.](Version-8%3A-Migration-guide#package-renames)
 
 #### `[Breaking]` `@uifabric` to `@fluentui` package renames
 
-The `@uifabric` packages have been moved to the `@fluentui` scope, and in some cases renamed to better align with current conventions. [More details and migration tips here.](Version-8:-Migration-guide#--uifabric--package-renames)
+The `@uifabric` packages have been moved to the `@fluentui` scope, and in some cases renamed to better align with current conventions. [More details and migration tips here.](Version-8%3A-Migration-guide#--uifabric--package-renames)
 
 We plan to provide a codemod (not yet implemented) to help with picking up the renames, but in the meantime you can find the mapping between old and new names in the link above.
 
@@ -57,7 +57,7 @@ There may still be some more subtle strict/concurrent mode issues with component
 
 #### `[Breaking]` Function component conversion
 
-Some components have been converted from class components to function components (and the remaining components may be converted in a minor version).  In general this will not result in a significant change to the component API surface. However, there are a few important implications, [outlined in detail here](Version-8:-Migration-guide#function-component-conversions).
+Some components have been converted from class components to function components (and the remaining components may be converted in a minor version).  In general this will not result in a significant change to the component API surface. However, there are a few important implications, [outlined in detail here](Version-8%3A-Migration-guide#function-component-conversions).
 
 Main points:
 - Class extension of components is no longer supported (exception: Picker components, BaseComponent)
@@ -93,4 +93,4 @@ These "In Preview" utilities are meant for component authors to try out and give
 
 ### Individual components: new features and breaking changes
 
-In addition to the larger features outlined above, we've made some smaller features additions and breaking changes in individual components. [See the migration guide for details.](Version-8:-Migration-guide#individual-components--new-features)
+In addition to the larger features outlined above, we've made some smaller features additions and breaking changes in individual components. [See the migration guide for details.](Version-8%3A-Migration-guide#individual-components--new-features)
