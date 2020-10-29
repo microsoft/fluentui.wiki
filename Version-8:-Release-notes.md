@@ -1,4 +1,4 @@
-# @fluentui/react version 8 release notes (draft)
+**These notes are a work in progress and will not be final until we approach release.**
 
 ## Summary
 
@@ -26,8 +26,6 @@ Highlights:
     * Allows recomposing Fluent UI components without wrapping them
     * Used internally in Button
     * Still in preview--check it out and give feedback!
-
-**These notes are a work in progress and will not be final until we approach release.**
 
 *Note: "v8" here refers to "version 8," not the v8 JavaScript engine.*
 
