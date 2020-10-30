@@ -1,8 +1,8 @@
 ### What's new
 * [FAQ - Fabric and Stardust to Fluent UI](FAQ---Fabric-and-Stardust-to-Fluent-UI)
 * `@fluentui/react` version 8
-  * [Release notes](Version-8:-Release-notes)
-  * [Migration guide](Version-8:-Migration-guide)
+  * [Release notes](Version-8%3A-Release-notes)
+  * [Migration guide](Version-8%3A-Migration-guide)
 * [Contributing to the `7.0` branch](Contributing-to-the-7.0-branch)
 
 ### Objectives & Key Results
