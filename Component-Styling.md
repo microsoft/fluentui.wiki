@@ -1,26 +1,27 @@
-Fabric's recommended styling approach uses CSS-in-JS and revolves around the `styles` prop, which is provided by most Fabric components and allows strongly-typed customizations to individual areas of a component. This article explains how to customize existing styled components, write your own styled components, and convert an existing component which uses SCSS into a styled component.
+**WARNING: This page describes an older way of handling component styles in `@fluentui/react` 7/8 (and `office-ui-fabric-react` previously). As of late 2020, many existing components still use this approach, but new components should not.** Until updated guidance is finalized, please talk to the team (or file an issue) about what pattern to use if you'd like to add a new component.
+
+Fluent UI React's recommended styling approach uses CSS-in-JS and revolves around the `styles` prop, which is provided by most Fluent UI React components and allows strongly-typed customizations to individual areas of a component. This article explains how to customize existing styled components, write your own styled components, and convert an existing component which uses SCSS into a styled component.
 
 If you'd like to customize colors and more for the whole app in one place, take a look at the [Theming](Theming) article instead.
 
-- [Using a Styleable Component](#using-a-styleable-component)
+- [Using a styleable component](#using-a-styleable-component)
   * [`styles` prop](#-styles--prop)
   * [Styling best practices](#styling-best-practices)
-- [Creating a Styleable Component](#creating-a-styleable-component)
+- [Creating a styleable component](#creating-a-styleable-component)
   * [Component.types.ts](#componenttypests)
   * [Component.base.ts](#componentbasets)
   * [Component.ts](#componentts)
 - [Moving styles from scss to ts](#moving-styles-from-scss-to-ts)
   * [ClassNames logic](#classnames-logic)
   * [mixins and includes](#mixins-and-includes)
-- [Common Roadblocks](#common-roadblocks)
+- [Common roadblocks](#common-roadblocks)
   * [Applying a style set to a sub-component that already has a root style set](#applying-a-style-set-to-a-sub-component-that-already-has-a-root-style-set)
 - [Footnotes](#footnotes)
-  * [Common Fabric Snippets](#common-fabric-snippets)
   * [Motivations for moving away from SCSS](#motivations-for-moving-away-from-scss)
 
-# Using a Styleable Component
+# Using a styleable component
 
-Unlike a `style` prop that only applies styles to the root component, the `styles` prop (provided by most Fabric components) allows you to control the styling of every part of a component: the root, the children, and even sub-components. You can use this for one-off component customizations, or you can create a brand new component with these custom styles. In fact, all of the variants in Fabric are just components built by passing in different values for `styles`.
+Unlike a `style` prop that only applies styles to the root component, the `styles` prop (provided by most Fluent UI React components) allows you to control the styling of every part of a component: the root, the children, and even sub-components. You can use this for one-off component customizations, or you can create a brand new component with these custom styles. In fact, all of the variants in Fluent UI React are just components built by passing in different values for `styles`.
 
 ## `styles` prop
 
@@ -62,10 +63,10 @@ const styles = {
           background: theme.palette.themeSecondary,
         },
         '&.isExpanded': {
-            display: 'block'
+          display: 'block'
         },
         ':hover .childElement': {
-            color: 'white' 
+          color: 'white'
         }
       }
     }
@@ -76,7 +77,7 @@ const styles = {
 return <Component styles={styles} ... />;
 ```
 
-### Function-based Styling
+### Function-based styling
 
 The styling applied to each area may depend on the state of the component as well as the contextual theme settings. So you should also be able to define styles as a function of these inputs:
 
@@ -173,10 +174,7 @@ Due to the values passed into the styling objects needing to be strings, and the
 Use type-safe enums instead of the sass variables:
 
 ```ts
-import {
-  FontSizes,
-  FontWeights,
-} from 'office-ui-fabric-react/lib/Styling';
+import { FontSizes, FontWeights } from '@fluentui/react/lib/Styling';
 
 return ({
   root: [
@@ -225,7 +223,7 @@ return ({
 
 
 
-# Creating a Styleable Component
+# Creating a styleable component
 
 ## Component.types.ts
 Our CSS-in-JS approach introduces two new types of interfaces to your types file, and adds a couple of props to IComponentProps:
@@ -303,7 +301,7 @@ Our exported components are nothing more than base components with a default `st
 The `styled` function is a public export, as are our base components. This means that you can create completely custom styled components that will be functionally identical to those coming from Fabric.
 
 ```tsx
-import { styled } from 'office-ui-fabric-react/lib/Utilities';
+import { styled } from '@fluentui/react/lib/Utilities';
 import { IMyComponentProps, IMyComponentStyleProps, IMyComponentStyles } from './MyComponent.types';
 import { styles } from './MyComponentVariant.styles';
 
@@ -418,12 +416,10 @@ Here is what the resulting conversion should look like:
 
 Sass mixins are simply an informal way of using functions. Translating them into actual javascript, where you can reuse and import/export them, is really easy.
 
-If you find some fabric-core mixins are missing, consider adding them to the `@uifabric/styling` package if they are highly reusable. However keep in mind that the PLT1 (initial page load) bundle size WILL be affected, so do this sparingly only for very common things.
+If you find some fabric-core mixins are missing, consider adding them to the `@fluentui/style-utilities` (`@uifabric/styling`) if they are highly reusable. However keep in mind that the initial page load bundle size WILL be affected, so do this sparingly only for very common things.
 
 
-
-
-# Common Roadblocks
+# Common roadblocks
 
 ## Applying a style set to a sub-component that already has a root style set
 
@@ -434,7 +430,7 @@ When applying style sets in a component (e.g. Nav) to a sub-component (e.g. Acti
      color: blue
 }
 ```
-The conflict happens because it's root style set would normally be applied to a class like **root-###**, but being applied as `link` inside the Nav component applies that style set to **link-###** class name. Styles applied using this `$` selector syntax do not render out. This is an open bug [here](https://github.com/OfficeDev/office-ui-fabric-react/issues/4138).
+The conflict happens because it's root style set would normally be applied to a class like **root-###**, but being applied as `link` inside the Nav component applies that style set to **link-###** class name. Styles applied using this `$` selector syntax do not render out. This is an open bug [here](https://github.com/microsoft/fluentui/issues/4138).
 
 Until then the only option is to use semantic classNames to target these elements.
 
@@ -446,16 +442,6 @@ Until then the only option is to use semantic classNames to target these element
 
 
 # Footnotes
-
-## Common Fabric Snippets
-
-There is a helpful VSCode extension containing snippets of commonly used Fabric and mergeStyles code here:
-https://marketplace.visualstudio.com/items?itemName=jordanjanzen.office-ui-fabric-react-snippets.
-
-You can also install it from the Extensions panel in VSCode.
-
-The extension readme has instructions on how to use it, but the snippets do assume a few things so it's best to review after use and make sure to remove any unnecessary code or move it into the appropriate places.
-
 
 ## Motivations for moving away from SCSS
 

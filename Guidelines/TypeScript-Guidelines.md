@@ -8,15 +8,15 @@ Module and classes should only have a single purpose. It is a code smell when we
 
 Having a single purpose makes the code more easily testable. Often complex classes which do many things will retain internal state that makes things difficult to mock or to cover every permutation.
 
-### Be wary of your browser matrix (Fabric must support IE 11)
+### Be wary of your browser matrix (Fluent UI React must support IE 11)
 
-IE11 does not support most ES6+ features natively. The unsupported features fall into two categories: **APIs** which require polyfills and **must not** be used in published Fabric code, and **syntax** which TypeScript can transpile out.
+IE11 does not support most ES6+ features natively. The unsupported features fall into two categories: **APIs** which require polyfills and **must not** be used in published Fluent UI React code, and **syntax** which TypeScript can transpile out.
 
 (Exception: code which runs in a Node environment, primarily tests and build scripts, can use ES6+ features.)
 
 #### APIs
 
-Published Fabric code **must not** use ES6+ APIs which IE11 doesn't support, including (but not limited to) `[].find`, `WeakMap`, `IntersectionObserver`, `Promise`, `Object.assign`, and some features in `Map`. We do not provide polyfills and can't assume our consumers will do so. 
+Published Fluent UI React code **must not** use ES6+ APIs which IE11 doesn't support, including (but not limited to) `[].find`, `WeakMap`, `IntersectionObserver`, `Promise`, `Object.assign`, and some features in `Map`. We do not provide polyfills and can't assume our consumers will do so.
 
 Some of these can fail type checking if you set your `lib` in `tsconfig.json` to `["es5", "dom"]` only.
 
@@ -24,7 +24,7 @@ Some of these can fail type checking if you set your `lib` in `tsconfig.json` to
 
 #### Syntax
 
-IE11 also doesn't support certain ES6+ syntax, such as classes and async functions. However, these are **safe to use** in published Fabric code because TypeScript transpiles them down into ES5-compatible constructs.
+IE11 also doesn't support certain ES6+ syntax, such as classes and async functions. However, these are **safe to use** in published Fluent UI React code because TypeScript transpiles them down into ES5-compatible constructs.
 
 ## React guidelines
 
@@ -133,7 +133,7 @@ let list: Array<number> = [1, 2, 3];
 
 ### Use `for` or `for of` loops, especially in performance-sensitive code
 
-Loops using `forEach` add function / closure allocation and add stack entries, which especially in legacy browsers can add overhead. Using `for of` will transpile into a transitional `for` loop which is proven to be slightly faster. Performance issues are death by a thousand papercuts, so be aware to adopt best practices and in bulk it makes a difference.
+Loops using `forEach` add function / closure allocation and add stack entries, which especially in legacy browsers can add overhead. Using `for of` will transpile into a transitional `for` loop which is proven to be slightly faster. Performance issues are death by a thousand paper cuts, so be aware to adopt best practices and in bulk it makes a difference.
 
 [Performance comparison of for vs forEach](https://hackernoon.com/javascript-performance-test-for-vs-for-each-vs-map-reduce-filter-find-32c1113f19d7)
 
@@ -167,7 +167,7 @@ if (isValid) {
 }
 ```
 
-JavaScript treats all values as [truthy or falsey](https://www.sitepoint.com/javascript-truthy-falsy/). Everything is truthy, except the following six values which are falsey: `false`, `0`, `''` (empty string), `null`, `undefined`, `NaN`.
+JavaScript treats all values as [truthy or falsy](https://www.sitepoint.com/javascript-truthy-falsy/). Everything is truthy, except the following six values which are falsy: `false`, `0`, `''` (empty string), `null`, `undefined`, `NaN`.
 
 *With some caveats*, this allows a simpler conditional check syntax: `if (foo) { ... }`). This is okay to use if `foo` is an object and you'd like to check whether it's defined. However, **be careful with strings and numbers** if `0` or `''` is a valid value!
 
@@ -229,7 +229,7 @@ for (let key of Object.keys(bar)) {
 
 ### Avoid default exports
 
-We typically don't use default exports in Fabric. If you do want to export something as default, you should also export it as a named entity.
+We typically don't use default exports in Fluent UI React. If you do want to export something as default, you should also export it as a named entity.
 
 ```js
 // Good

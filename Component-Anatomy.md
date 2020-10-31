@@ -1,3 +1,5 @@
+**WARNING: This page describes an older way of structuring components in `@fluentui/react` 7/8 (and `office-ui-fabric-react` previously). As of late 2020, many existing components still use this structure, but new components should not.** Until updated guidance is finalized, please talk to the team (or file an issue) about what pattern to use if you'd like to add a new component.
+
 A component should consist of these files:
 
 * [`ComponentName.types.ts`](#componentnametypests) - The interfaces for the component. We separate these out for documentation reasons.
@@ -82,7 +84,7 @@ const getClassNames = classNameFunction<IComponentNameStyleProps, IComponentName
 
 /**
  * ComponentName with no default styles.
- * [Use the `styles` API to add your own styles.](https://github.com/OfficeDev/office-ui-fabric-react/wiki/Styling)
+ * [Use the `styles` API to add your own styles.](https://github.com/microsoft/fluentui/wiki/Styling)
  */
 export class ComponentName extends React.Component<...> {
   public render() {

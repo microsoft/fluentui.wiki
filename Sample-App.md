@@ -1,2 +1,1 @@
-Content for creating a simple application has moved to:
-[Getting Started with UI Fabric](Getting-Started-with-UI-Fabric)
+[Please see the "Get started" section on our website.](https://developer.microsoft.com/en-us/fluentui#/get-started/web)

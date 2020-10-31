@@ -82,7 +82,7 @@ We know that the number of possible theming approaches and lack of clear guidanc
 
 Please see [this wiki page](How-to-apply-theme-to-Fluent-UI-React-components) and/or the [`@fluentui/react-theme-provider` package README](https://github.com/microsoft/fluentui/blob/master/packages/react-theme-provider/README.md) for details about usage and migration. Note if you're using the new Button, it's also required to use `ThemeProvider`.
 
-The `Fabric` and `Customizer` components have been deprecated in favor of `ThemeProvider`. (If you're using `Customizer` for purposes besides styling, please let us know.)
+The `Fabric` and `Customizer` components have been deprecated in favor of `ThemeProvider`. (If you're using `Customizer` for purposes besides theming, please let us know.)
 
 ### `[IN PREVIEW]` Composition utilities
 These "In Preview" utilities are meant for component authors to try out and give us feedback on creating new components like we did with the new Button component. Note that these APIs are subject to change as we learn and iterate with component authors.

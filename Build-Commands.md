@@ -169,7 +169,7 @@ To focus on a single file, you can include a filename pattern in the command to 
 
 ### `yarn just`
 
-Fabric uses the [`just`](https://github.com/kenotron/just-task) build system. All build, test, and lint tasks are defined as `just` tasks. These tasks are sequenced in parallel and series in a deterministic way according to the definition inside the project's `just-task.js`.
+Fluent UI uses the [`just`](https://github.com/kenotron/just-task) build system. All build, test, and lint tasks are defined as `just` tasks. These tasks are sequenced in parallel and series in a deterministic way according to the definition inside the project's `just.config.ts`.
 
 To run only an individual task, you can use `yarn just`. Some (non-comprehensive) examples:
 - `yarn just ts`
@@ -177,4 +177,4 @@ To run only an individual task, you can use `yarn just`. Some (non-comprehensive
 - `yarn just lint`
 - `yarn just jest`
 
-Open the project's `just.config.js` and/or the repo-wide `scripts/just.config.js` to see the available task names.
+Open the project's `just.config.ts` and/or the repo-wide `scripts/just.config.ts` to see the available task names.

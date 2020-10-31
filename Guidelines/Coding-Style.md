@@ -26,12 +26,14 @@ Some of these guidelines are enforced by TSLint rules, while others are just con
 
 Use [JSDoc](http://usejsdoc.org/about-getting-started.html) comments for function, interfaces, enums, and classes. Be sure to include comments describing the item's functionality.
 
-**Do not** include annotations in your doc comments which TS could infer from the context. These include:
+In TS files, **do not** include annotations in your doc comments which TS could infer from the context. These include:
 - Type annotations (example: `{string}` in `@param {string} foo`)
 - Class-related tags: `@class`, `@member`, `@abstract`, `@extends`, `@constructor`, `@implements`, `@member`, `@memberof`, `@static`, `@protected`
 - `@export`, `@exports`, `@async`, `@constant`, `@enum`, `@function`, `@interface`, `@readonly`, `@typedef`
 - `@private` (using `@internal` is okay to indicate something which is exported from its file is not meant as a public API; not necessary to use on private class members)
 - `@this`: outside a class, include `this: sometype` as the first parameter in the function signature (it won't be included at runtime but tells TS the type of `this`)
+
+(Exception: If the file is in JS, please DO use the extra type annotations to help with maintainability! This mostly just applies to build scripts.)
 
 ### Use camelCase when naming objects, functions, and instances.
 
@@ -93,29 +95,11 @@ function _privateFunction() {
 }
 ```
 
-### Prefix interfaces (and sometimes types) with I
+### Interface prefixing
 
-TypeScript interfaces produce no code in the transpiled JavaScript output. This is an important distinction to understand and visualize, as we can alleviate bundle size increase concerns when they are used. Because of this, we prefix interfaces and interface-like types with I.
+Historically we've prefixed all interface names (and sometimes type names) with `I`, for example `IPerson`. In newer code, we're dropping this prefix.
 
-**Bad**
-```ts
-interface Person {
-  name: string;
-  age: number;
-}
-
-type Thing = Person;
-```
-
-**Good**
-```ts
-interface IPerson {
-  name: string;
-  age: number;
-}
-
-type IThing = IPerson;
-```
+Until all code is updated, please follow the convention for the package you're working in. This is enforced by lint rules.
 
 ### Avoid including the words Core, Utility, Common, or Helper in names
 

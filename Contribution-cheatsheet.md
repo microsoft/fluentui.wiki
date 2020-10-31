@@ -123,7 +123,7 @@ If you're adjusting project dependencies, you may need to run `yarn` at the root
 
 1. Create your branch on your fork
 2. Push changes to it
-3. **Important:** Run `yarn change` to create a changefile. This command will detect which packages changed and ask you if it's a patch/minor/major and what your release notes are. You answer these, it creates a json file which you will need to push to your branch.
+3. **Important:** Run `yarn change` to create a change file. This command will detect which packages changed and ask you if it's a patch/minor/major and what your release notes are. You answer these, it creates a json file which you will need to push to your branch.
   * Note you may need to add `yarn change -b upstream/master` if you're on a Mac so that the tool compares your changes against the right branch.
   * The comments you include in the change file will show up in the release notes for the package. Please write meaningful things such as:
 
@@ -165,27 +165,38 @@ When the major changes have been vetted and are final, we will coordinate a majo
 
 ### Packaging and versioning within the repo
 
-Historically we have released "suite" packages only. We are moving to a sub-package model over time, where individual components live within their own package and use their own versioning. This means that major releases of one component don't require a major release of another unrelated one.
+Historically we have released "suite" packages only. We are moving to a sub-package model over time, where individual components live within their own package and use their own versioning. (This is still a work in progress as of version 8.) Once this is fully implemented, it means that major releases of one component won't require a major release of another unrelated one.
 
 Suite packages will still export a set of sub packages and will not take major re-exported dependency changes without major releasing themselves. This is done on a less frequent cadence to avoid too much required churn on partners.
 
-## See nightly builds
+## See releases
 
-https://uifabric.visualstudio.com/UI%20Fabric/_build?definitionId=104
+Changes are typically published around 5 AM Pacific time Monday through Friday. (Note that this means changes checked in on Friday typically won't be published until Monday morning.) New releases for each package will show up on its npm page, or you can see releases for all packages on our [GitHub releases page](https://github.com/microsoft/fluentui/releases).
 
 ## Getting help
 
-1. Use the Microsoft 1ES extension:
-https://docs.opensource.microsoft.com/tools/browser.html
+#### Bugs
 
-2. Be familiar with the CODEOWNERS list
-https://github.com/microsoft/fluentui/blob/master/.github/CODEOWNERS
+If you encounter a problem which seems like a bug in Fluent UI React itself (or a problem with the website or documentation), please [search for an existing issue](https://github.com/microsoft/fluentui/issues) and if you can't find one, [file a new issue](https://github.com/microsoft/fluentui/issues/new/choose). Issues will be triaged each weekday by our shield team.
 
+Before filing a bug, it's preferred that you have an isolated *public* repro (the issue template has some tips for making a repro). If the repro is inside a Microsoft product and you're having trouble making an isolated repro, please contact the team internally as described under "Questions" before filing an issue.
+
+#### Feature requests
+
+For feature requests, you can either [file an issue](https://github.com/microsoft/fluentui/issues/new/choose) or contact the team internally as described under "Questions."
+
+#### Questions
+
+Anyone can ask questions on [Stack Overflow](https://stackoverflow.com/questions/tagged/fluentui-react).
+
+Microsoft employees can join [Fluent Community](https://teams.microsoft.com/l/channel/19%3a86b094239256467da9dfa96ba0897ca2%40thread.skype/Fluent%2520UI%2520React%2520(Web)?groupId=ffe264f2-14d0-48b5-9384-64f808b81294&tenantId=72f988bf-86f1-41af-91ab-2d7cd011db47) on Teams. This is a good place to ask usage questions or get help isolating an issue repro.
+
+There are also a few other ways Microsoft employees can get help:
+1. Use the [Microsoft 1ES extension](https://docs.opensource.microsoft.com/tools/browser.html) to help map GitHub usernames to internal aliases
+2. Be familiar with the [CODEOWNERS list](https://github.com/microsoft/fluentui/blob/master/.github/CODEOWNERS)
 3. Use Teams chat to:
-  * Ping codeowners directly for help
   * Ping the assigned owner for the issue/PR for help
-  * Ask the community for help
-
+  * Ping codeowners directly for help (please ask the community first unless urgent)
 4. Not getting traction? Ask leads for help:
   * React - Justin Slone (EM), Paul Gildea (PM)
   * Web components - Chris Holt (EM)

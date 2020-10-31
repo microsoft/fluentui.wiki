@@ -1,4 +1,4 @@
-This document describes how to set up your development environment and contribute changes to the **fluentui** project. This document assumes basic working knowledge with Git and related tools. We are providing instructions specific to this project.
+This document describes how to set up your development environment and contribute changes to the Fluent UI project. This document assumes basic working knowledge with Git and related tools. We are providing instructions specific to this project.
 
 - [Basic setup](#basic-setup)
   - [Development environment](#development-environment)
@@ -18,7 +18,7 @@ This document describes how to set up your development environment and contribut
 - Install [**Yarn 1**](https://classic.yarnpkg.com/) (not Yarn 2).
   - the easiest way is to run `npm install -g yarn@1`
 - Install **[Git](https://git-scm.com/)**.
-- For code editing we like **[Visual Studio Code](https://code.visualstudio.com/)**
+- For code editing we like **[Visual Studio Code](https://code.visualstudio.com/)** but any editor of your preference is fine.
   - If you use VS Code, we recommend the **[Prettier plugin](https://marketplace.visualstudio.com/items?itemName=esbenp.prettier-vscode)**.
 - For Git branch management, some team members like **[SourceTree](https://www.atlassian.com/software/sourcetree)** (others just use the command line or VS Code).
 
@@ -30,7 +30,7 @@ Open a command line and run these:
 
 * Run `npm -v` to check your npm version. If your version is below 6, run `npm install -g npm@6.x.x` (literal "x" characters here) to update it.
 
-* Run `yarn -v` to check your yarn version. If it is below 1.15.0, run `npm install -g yarn@1.x.x` (literal "x" characters here) to update it. (Do not install Yarn 2.)
+* Run `yarn -v` to check your yarn version. If it is below 1.15.0, run `npm install -g yarn@1.x.x` (literal "x" characters here) to update it. *(Do not install Yarn 2.)*
 
 * Go to a folder and run `code .` to open the folder in VS Code. If you don't have VS Code in your path, you can open VS Code and press `F1` or `ctrl+shift+P` (`cmd+shift+P`), type `path`, and select the `Install 'code' command in PATH` option.
 
@@ -38,7 +38,7 @@ Open a command line and run these:
 
 ## Building (without contributing)
 
-If you do not wish to contribute changes, please follow the instructions on the [README](https://github.com/microsoft/fluentui#building-the-repo) page for how to clone and build the main repo. Else, keep reading.
+If you do not wish to contribute changes, for `@fluentui/react` version 8 please follow the instructions on the [`@fluentui/react` README](https://github.com/microsoft/fluentui/blob/master/packages/react/README.md#building-the-repo) page for how to clone and build the main repo. Else, keep reading.
 
 # Contributing changes
 
@@ -69,7 +69,7 @@ We recommend setting up the following Git configuration. In the command line, ru
 
 ### Setting the upstream remote
 
-Before starting to contribute changes, please set your upstream remote to the primary **office-ui-fabric-react** repository.
+Before starting to contribute changes, please set your upstream remote to the primary **fluentui** repository.
 
 When you initially run `git remote -v`, you should see only your fork (the "origin") in the output list.
 
@@ -109,7 +109,7 @@ Create a branch from your fork for your code changes. If you prefer not to use G
 
 ### Building
 
-Next, build the code. 
+Next, build the code.
 
 ```
 cd fluentui
@@ -117,12 +117,12 @@ yarn
 yarn build
 ```
 
-For all subsequent runs (unless you clean your repo) you can just run:
+Generally for subsequent runs (unless you clean your repo) you can just run:
 ```
 yarn start
 ```
 
-After you've successfully built for the first time, start making your changes. 
+After you've successfully built for the first time, start making your changes.
 
 [See this page for details about the development workflow.](Development-Workflow)
 

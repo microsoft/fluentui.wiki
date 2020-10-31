@@ -201,7 +201,7 @@ We know that the number of possible theming approaches and lack of clear guidanc
 
 Please see [this wiki page](https://github.com/microsoft/fluentui/wiki/How-to-apply-theme-to-Fluent-UI-React-components) and the [`@fluentui/react-theme-provider` package README](https://github.com/microsoft/fluentui/blob/master/packages/react-theme-provider/README.md) for details about usage and migration. Note if you're using the new Button (`@fluentui/react/lib/Button`), it's also required to use `ThemeProvider`.
 
-The `Fabric` and `Customizer` components have been deprecated in favor of `ThemeProvider`.
+The `Fabric` and `Customizer` components have been deprecated in favor of `ThemeProvider`. (If you're using `Customizer` for purposes besides theming, please let us know.)
 
 ----
 

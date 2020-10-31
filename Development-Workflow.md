@@ -55,7 +55,7 @@ If this is your first change, below are some more detailed steps for getting you
 
 Some of steps below include instructions specific to VS Code. It's fine to use another editor/IDE if you prefer, but we're providing instructions for VS Code because its automatic TypeScript integration and other features make it very convenient for Fluent UI React development.
 
-### Open the repo 
+### Open the repo
 
 To start, open the root folder of the repo in VS Code. You can do this by either `cd`ing to the folder and running `code .`, or opening VS Code and going to File > Open Folder. (You can also use another IDE or editor if you prefer.)
 
@@ -64,7 +64,7 @@ To open files in VS Code, use the navigation sidebar or press `ctrl+P` (Mac: `cm
 VS Code also has a built-in terminal. Press ``ctrl+` `` (Windows or Mac) to open it. (Using the built-in terminal isn't required, just convenient.)
 
 ### Create a branch
- 
+
 It's recommended to start with a fresh branch for each bug or task. If you have any lingering changes in your current branch that you want to save, go ahead and commit them. If you are just beginning, then you are good to go.
 
 If you're familiar with Git/GitHub and have a preferred way to create branches, go ahead and use that. Otherwise, choose one of the options below.
@@ -122,7 +122,7 @@ Alternatively, if you prefer not to re-compile on change, you can run `yarn buil
 If you're making changes across multiple packages, you can either:
 - `yarn start` and choose the "leaf" package (the one consuming the other packages) and `yarn build` in the other packages, OR
 - From the root, `yarn buildto leaf-package-name`
- 
+
 ### Verify your changes
 
 #### Run package unit tests
@@ -159,12 +159,12 @@ Go to the root folder of the repo and run the following, then address any failur
   - If any API files (`*.api.md`) change, you should check them in.
 - For `6.0`: run `npm run buildfast`
   - If you get a message in a package about the API file being out of date, `cd` to that package and run `yarn update-api`.
- 
+
 ### Commit your changes
 
 Once you've made your change, or a subset of the change, you need to **commit** it to Git. A commit is a list of changes and a message describing them, plus other metadata. (Other terminology: In Git, files must be **staged** before committing, which just means telling Git which changes you'd like to commit now or leave for later.)
 
-You can commit multiple times until you are ready to make a pull request. You should keep the message short since it will not be used in the release notes and is just for keeping track of the multiple commits in one pull request. 
+You can commit multiple times until you are ready to make a pull request. You should keep the message short since it will not be used in the release notes and is just for keeping track of the multiple commits in one pull request.
 
 To commit files, choose one of the options below. (As usual, if you already have a different way you like to commit changes, that's fine too.)
 
@@ -180,22 +180,22 @@ To commit files, choose one of the options below. (As usual, if you already have
 1. `cd` to the root folder of the repo
 2. Run `git status` to see the list of changed files
 3. If you'd like to commit all the files, run `git add -A`. Otherwise, run `git add path/to/file-or-folder` to stage files individually.
-4. Run `git commit -m "your message here"` 
+4. Run `git commit -m "your message here"`
 
 #### Option 3: Sourcetree
 
-In Sourcetree, click on commit in the top left. This won't actually do anything to your files, it will just change to show the commit UI. In the bottom container, stage all of the files you want to submit by selecting them and clicking "Stage". Add a short message in the textbox at the bottom on what is included in your change. This will not show as your entire submission text, just for this commit. 
+In Sourcetree, click on commit in the top left. This won't actually do anything to your files, it will just change to show the commit UI. In the bottom container, stage all of the files you want to submit by selecting them and clicking "Stage". Add a short message in the textbox at the bottom on what is included in your change. This will not show as your entire submission text, just for this commit.
 
 ### Create change files
 
 Fluent UI React uses "change files" to figure out what type of release to make based on your changes (none, patch, minor, major) and generate a list of changes included in each release.
 
-From the root of the repo, run `yarn change` (in 6: `npm run change`). This will prompt you to write a change description for each package. 
+From the root of the repo, run `yarn change` (in 6: `npm run change`). This will prompt you to write a change description for each package.
 
 The change description will be used in the release notes, so it should include the name of the component (or utility etc) that you modified and a high-level summary of what you did.
 
 See the [Change Files](Change-Files) page for more information about change files, including how to choose the appropriate change type.
- 
+
 ### Push changes
 
 Before making a pull request, you must push your branch to your fork on GitHub. Choose one of the methods below (or some other method you prefer).
@@ -220,12 +220,12 @@ In Sourcetree click Push.
 
 ## Creating a pull request
 
-Go to the [main Fluent UI React repo on GitHub](https://github.com/OfficeDev/office-ui-fabric-react). You should see a yellow bar at the top with your branch name and a button that says **Compare & Pull Request**. Click that button.
+Go to the [main Fluent UI React repo on GitHub](https://github.com/microsoft/fluentui). You should see a yellow bar at the top with your branch name and a button that says **Compare & Pull Request**. Click that button.
 
 > **NOTE:** If your change is based on the `7.0` or `6.0` branch, be sure to select that branch for the **base:** option instead of `master`. Otherwise your PR will have conflicts and lots of extra changes.
- 
-Fill out the fields with full description of your change, areas to test, and make sure you fill out the checklist when you have completed each item (add an `x` in between the `[]` at the top and make sure there are no spaces). If you are modifying the UI, this is also a good location to add screenshots of the before and after. 
- 
+
+Fill out the fields with full description of your change, areas to test, and make sure you fill out the checklist when you have completed each item (add an `x` in between the `[]` at the top and make sure there are no spaces). If you are modifying the UI, this is also a good location to add screenshots of the before and after.
+
 Click **Create Pull Request**, then watch it go through the process of running build checks and wait for reviews.
 
 ### Addressing check/build failures
@@ -244,4 +244,4 @@ The most common errors are:
 
 ### Pull request reviews
 
-Someone will review your change before the change is allowed to be merged in. They may ask questions for more information or ask you to change things. Be sure to respond to their comments and push additional changes to the branch if they ask you to modify things before they sign off. If no one has looked at it in a few days, you can ping whomever is on shield and ask them to take a look. 
+Someone will review your change before the change is allowed to be merged in. They may ask questions for more information or ask you to change things. Be sure to respond to their comments and push additional changes to the branch if they ask you to modify things before they sign off. If no one has looked at it in a few days, you can ping whomever is on shield and ask them to take a look.

@@ -1,4 +1,4 @@
-**Note: This page is about *contributing changes* to legacy versions of the UI Fabric library, not using them in your app. If you're consuming Fabric, please use the latest version if possible!** 
+**Note: This page is about *contributing changes* to legacy versions of the UI Fabric library, not using them in your app. If you're consuming Fabric/Fluent UI React, please use the latest version if possible!**
 
 (If you must use an old version, the process for consuming it is similar; just substitute the old version number when installing, e.g. `npm install --save office-ui-fabric@6`. Also, be sure to reference the correct version of the control documentation: [here for version 6](https://developer.microsoft.com/en-us/fabric#/controls/web?fabricVer=6) or [here for version 5](https://developer.microsoft.com/en-us/fabric#/components?fabricVer=5).)
 
@@ -17,7 +17,7 @@ Fabric has separate branches with the code from previous major releases, such as
 
 ### Working copy setup
 
-Due to the install structure differences and the significant number of changed files between major release branches (`master`, `6.0`, and `5.0`, etc), it's recommended to make a **separate clone** for each one. 
+Due to the install structure differences and the significant number of changed files between major release branches (`master`, `6.0`, and `5.0`, etc), it's recommended to make a **separate clone** for each one.
 
 #### Option 1: Making a separate clone
 
@@ -28,7 +28,7 @@ To make a separate clone for development based off the `6.0` branch (as an examp
 3. Choose a name for your new clone's folder (in this example, `fabric6`)
 4. Clone the repo, supplying the folder name as an additional argument, and cd into the folder:
 ```
-git clone https://github.com/OfficeDev/office-ui-fabric-react.git fabric6
+git clone https://github.com/microsoft/fluentui.git fabric6
 cd fabric6
 ```
 

@@ -14,7 +14,7 @@ The Link component has the following default behavior
 
 If for some reason the above does not fit your usecase you can chose to override by proving a HTML tag name or a React Component.
 
-Lets say your application would require Links to be rendered as `<Route />` elements. 
+Lets say your application would require Links to be rendered as `<Route />` elements.
 ```jsx
 import { Route } from './router'
 
@@ -22,7 +22,7 @@ import { Route } from './router'
 <Link as={Route} onClick={() => alert("Hello")} />
 ```
 
-If your link has complex children that also require onClick you might run into trouble when Fabric renders a button as a child of a button. In that case you could override the HTML component of the parent by providing the `as` prop.
+If your link has complex children that also require onClick you might run into trouble when Fluent UI React renders a button as a child of a button. In that case you could override the HTML component of the parent by providing the `as` prop.
 ```jsx
 // Specify what to render by providing an HTML tag name
 <Link as="div" onClick={() => alert("Hello")}>

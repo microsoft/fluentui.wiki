@@ -2,7 +2,7 @@
 * Microsoft Edge & Narrator
 
 ## Other Configurations
-Issues that do not reproduce in Edge & Narrator should be filed with the respective screen reading software, not the Fabric repo.
+Issues that do not reproduce in Edge & Narrator should be filed with the respective screen reading software, not the Fluent UI repo.
 
 ## Troubleshooting
 1. Check for duplicate issues! Many accessibility issues are reported multiple times. If they are caused by external factors such as screen reader issues they may take some time to resolve.
@@ -11,7 +11,7 @@ Issues that do not reproduce in Edge & Narrator should be filed with the respect
     1. [Accessibility Insights](https://github.com/microsoft/accessibility-insights-web/issues)
     1. [Axe Core](https://github.com/dequelabs/axe-core/issues) (used by Accessibility Insights)
 
-1. Find a reference example implementing the same [ARIA `role`](https://www.w3.org/TR/wai-aria-1.1/#role_definitions) and see if the reference exhibits the same behavior. 
+1. Find a reference example implementing the same [ARIA `role`](https://www.w3.org/TR/wai-aria-1.1/#role_definitions) and see if the reference exhibits the same behavior.
     * Examples are usually found with a simple search of terms of "aria *role* example", such as ["aria grid example"](https://www.w3.org/TR/wai-aria-practices/examples/grid/dataGrids.html).
     * Determine what `role` the component is using. This is most often accomplished by looking for `role` attribute value either in the source code or by inspecting the element's `role` attribute in a browser.
     * The easiest way to find a reference is to search for `aria role x` or `aria attribute y` where `x` is the component role and `y` is the attribute name. For example searching `aria grid role` brings up some reference implementations for various grid implementations.
@@ -22,7 +22,7 @@ Issues that do not reproduce in Edge & Narrator should be filed with the respect
         * If the issue is reported against JAWS, NVDA, or another browser, the issue is with the screen reader or browser and should most likely be resolved as external.
         * If the issue is reported against Microsoft Edge & Narrator, then continue trubleshooting below.
 
-1. Verify ARIA is implemented by Fabric correctly. Note applicable references:
+1. Verify ARIA is implemented by Fluent UI React correctly. Note applicable references:
     * [ARIA Role Definitions](https://www.w3.org/TR/wai-aria-1.1/#role_definitions) for determining component attribute behavior by component's `role` attribute.
     * [ARIA Attributes](https://www.w3.org/TR/wai-aria-1.1/#state_prop_def) for determining required attributes and correct attribute behavior.
     * [ARIA Design Patterns](https://www.w3.org/TR/wai-aria-practices-1.1/#aria_ex) for specifying component behavior, such as navigation behavior.
@@ -34,9 +34,9 @@ Issues that do not reproduce in Edge & Narrator should be filed with the respect
 ### [No ARIA is better than bad ARIA.](https://www.w3.org/TR/wai-aria-practices-1.1/#no_aria_better_bad_aria)
 
 Don't assume:
-* That any missing ARIA attribute is required. 
+* That any missing ARIA attribute is required.
 * That any ARIA is better than no ARIA.
-* That the issue is with Fabric as opposed to MS Edge/Narrator/consuming app/third-party software.
+* That the issue is with Fluent UI React as opposed to MS Edge/Narrator/consuming app/third-party software.
 
 Before modifying ARIA roles, attributes or component navigation behavior, make sure you check the [ARIA Role Definitions](https://www.w3.org/TR/wai-aria-1.1/#role_definitions), [ARIA Attributes](https://www.w3.org/TR/wai-aria-1.1/#state_prop_def), and [ARIA Design Patterns](https://www.w3.org/TR/wai-aria-practices-1.1/#aria_ex) to verify correct behavior.
 
@@ -68,13 +68,13 @@ What can we conclude?
 * [ARIA Attributes](https://www.w3.org/TR/wai-aria-1.1/#state_prop_def) for determining required attributes and correct attribute behavior.
 * [ARIA Design Patterns](https://www.w3.org/TR/wai-aria-practices-1.1/#aria_ex) for specifying component behavior, such as navigation behavior.
 
-## Issue Reporting 
+## Issue Reporting
 
-### Microsoft Edge 
+### Microsoft Edge
 1. Sign into https://issues.microsoftedge.com with your account.
-1. Check for a pre-existing issue, hit `Me too` under `Reports` on the issue if it exists. Otherwise, `Open new issue`. 
-1. Please provide the Windows build number (`Settings` > `System` > `About`), which screen readers replicate the issue, detailed steps to reproduce the issue, and a simplified test case, such as a JS Fiddle. 
+1. Check for a pre-existing issue, hit `Me too` under `Reports` on the issue if it exists. Otherwise, `Open new issue`.
+1. Please provide the Windows build number (`Settings` > `System` > `About`), which screen readers replicate the issue, detailed steps to reproduce the issue, and a simplified test case, such as a JS Fiddle.
 
-### Narrator 
+### Narrator
 
-The best way to file feedback is via the feedback hub built into Windows. Put `Accessibility` and `Narrator` in the feedback item for increased visibility.  
+The best way to file feedback is via the feedback hub built into Windows. Put `Accessibility` and `Narrator` in the feedback item for increased visibility.

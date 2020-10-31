@@ -1,8 +1,8 @@
-Components in Fabric 7 use the Fluent theme by default, but you can also use the Fluent theme in Fabric 6.
+Components in Fluent UI React (Fabric) 7+ use the Fluent theme by default, but you can also use the Fluent theme in Fabric 6.
 
 The Fluent theme and component updates are included in the Fluent theme package:
 
-```shell
+```
 npm install @uifabric/fluent-theme
 ```
 

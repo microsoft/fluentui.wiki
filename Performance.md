@@ -6,7 +6,7 @@ Fluent V7 components support `styles` prop for you to customize styles. It can i
 ---
 *Styles is an object.*
 #### Good
-```
+```tsx
 const checkboxStyles = { root: { background: 'red' } };
 const App = () => {
    return (
@@ -15,7 +15,7 @@ const App = () => {
 };
 ```
 #### Bad
-```
+```tsx
 const App = () => {
    return (
       <Checkbox styles={{ root: { background: 'red' }} />
@@ -25,10 +25,10 @@ const App = () => {
 ---
 *Styles is a function.*
 #### Good
-```
-const checkboxStyles = ({ checked }) => 
+```tsx
+const checkboxStyles = ({ checked }) =>
     ({ root: { background: checked ? 'red' : 'blue' } });
-    
+
 const App = () => {
    return (
       <Checkbox styles={checkboxStyles} />
@@ -36,7 +36,7 @@ const App = () => {
 };
 ```
 #### Bad
-```
+```tsx
 const App = () => {
    return (
       <Checkbox styles={({ checked }) => ({ root: { background: checked ? 'red' : 'blue' } })} />
@@ -46,8 +46,8 @@ const App = () => {
 ---
 #### Good
 *With memoization.*
-```
-import { memoizeFunction } = '@fluentui/react/lib/Utilities';
+```tsx
+import { memoizeFunction } from '@fluentui/react/lib/Utilities';
 
 const getCheckboxStyles = memoizeFunction((background) => ({ root: { background } }));
 
@@ -64,7 +64,7 @@ const App = () => {
 ```
 #### Bad
 *New styles object will be passed every time `getCheckboxStyles` is called :(*
-```
+```tsx
 const getCheckboxStyles = (background) => ({ root: { background } });
 
 const App = () => {
@@ -78,8 +78,8 @@ const App = () => {
    );
 };
 ```
-*Do not use `React.useMemo` for memoizing styles creation. Because it resets the cache every time component unmounts. It will help in case of re-renders, but not if the same component gets mounted multiple times.*
-```
+*Do not use `React.useMemo` for memoizing styles creation, because it resets the cache every time component unmounts. It will help in case of re-renders, but not if the same component gets mounted multiple times.*
+```tsx
 const App = () => {
    const [color, setColor] = React.useState('red');
    const toggleColor = () => setColor(color === 'red' ? 'blue' : 'red');
@@ -87,7 +87,7 @@ const App = () => {
        () => ({ root: { background: color } }),
        [color]
    );
-   
+
    return (
       <>
         <button onClick={toggleColor}>Toggle color</button>

@@ -1,96 +1,30 @@
-# Fabric markdown documentation
-
-Use markdown syntax to create jsx, that can be edited in GitHub (Link to edit in doc sections coming soon).
+# Fluent UI React markdown documentation
 
 ## Overview
 
-Component example pages can import markdown files (using Webpack's [raw-loader](https://github.com/webpack-contrib/raw-loader)) as a `string`, which can then be used as a child to the component `PageMarkdown`. These markdown files can then be edited from GitHub. This requires a commit and a Pull Request to master. Once merged, the changes to the MD files will render on the docs.
+Pages in the Fluent UI React [documentation site](https://developer.microsoft.com/en-us/fluentui) can import markdown files (using Webpack's [raw-loader](https://github.com/webpack-contrib/raw-loader)) as a `string`, which can then be passed as a child to the `Markdown` component from `@uifabric/example-app-base` (`@fluentui/react-docsite-components` in version 8+). These markdown files can be edited from GitHub (using a commit and a pull request). Once merged, the changes to the MD files will render on the website.
 
-Currently, these are the sections that use markdown on each example page:
-
-- Overview
-- Best Practices
-- Best Practices - Do
-- Best Practices - Don't
-
-All other sections are currently generated with React code.
+Many of the sections on the website pages, such as component overviews and best practices, are rendered from markdown files. Since text in markdown files is much easier to read, edit, and format than text in TSX, we recommend using a markdown file for each page section unless it needs more complex content which can't be represented with built-in markdown syntax. (The [markdown renderer](https://www.npmjs.com/package/markdown-to-jsx) we use has extremely limited support for custom HTML within markdown files.)
 
 ## Usage
 
-Make your markdown file, preferably inside a docs folder. Then you can use that in the example page.
+The pattern for where to locate markdown files and where to add references varies; the best way to figure it out is to either look for a similar existing page (and follow that pattern) or ask a team member.
 
-```tsx
-import * as React from 'react';
-import {
-  ComponentPage,
-  PageMarkdown
-} from '@uifabric/example-app-base';
-
-export class YourComponentPage {
-  render() {
-    return (
-      <ComponentPage
-        title='YourComponent'
-        componentName='YourComponent'
-        // Link to the component root on GitHub
-        componentUrl='https://github.com/OfficeDev/office-ui-fabric-react/tree/master/packages/office-ui-fabric-react/src/components/YourComponent'
-        overview={
-          <PageMarkdown>
-            {/* Import your markdown file with raw-loader like so: */}
-            { require<string>('!raw-loader!office-ui-fabric-react/src/components/YourComponent/docs/YourComponentOverview.md') }
-          </PageMarkdown>
-        }
-      />
-    );
-  }
-}
-```
+The [GetStartedPage](https://github.com/microsoft/fluentui/tree/master/apps/public-docsite/src/pages/Overviews/GetStartedPage) and [LocalizationPage](https://github.com/microsoft/fluentui/tree/master/apps/public-docsite/src/pages/Styles/LocalizationPage) provide decent examples of some simple and slightly more complex scenarios.
 
 ## Images
 
-### Hosted images
+Images on the website are hosted on a CDN. Contact a team member for more information about how to get new images added.
 
-The easiest way to inline an image is to host your image and get the URL. Then you can use standard markdown to render an image inline. The image uses Fabric's Image component. 👍
+Once an image is on a CDN, you can reference it like this:
 
 Example:
 
-`![image](https://media.giphy.com/media/111ebonMs90YLu/giphy.gif)`
+`![image](https://some/url/here/img.jpg)`
 
 Outputs:
 
-`<img alt="image" src="https://media.giphy.com/media/111ebonMs90YLu/giphy.gif" class="foo-Image-generatedClassNames">`
-
-Rendered:
-
-![image](https://media.giphy.com/media/111ebonMs90YLu/giphy.gif)
-
-### Local images
-
-Internal images (hosted within the repository) need specific syntax to render, and have to be defined within the `<PageMarkdown>` component `resources` prop. The `resources` prop accepts an object of `images`. Specify your image import in the `src` attribute.
-
-```tsx
-<PageMarkdown
-  resources={{
-    images: {
-      // [key: string]: IImageProps;
-      ImageInParagraph: { src: require('./images/YourComponentImageFoo.png'), width: 800 },
-      Image1: { src: require('./images/YourComponentImage1.png'), width: 500 },
-      Image2: { src: require('./images/YourComponentImage2.png'), width: 500 },
-    }
-  }}
->
-  { YourComponentOverview }
-</PageMarkdown>
-```
-
-Images can then be used in a paragraph or an unordered list like so:
-
-```md
-image: ImageInParagraph
-
-* image: Image1
-* image: Image2
-```
+`<img alt="image" src="https://some/url/here/img.jpg">`
 
 ## Default overrides
 
@@ -98,26 +32,14 @@ When using HTML in your markdown, some tags are automatically replaced by pre-st
 
 Tag | Component | Notes
 --- | --- | ---
-h1 | PageHeader |
-h2 | PageHeader | as h2
-h3 | PageHeader | as h3
-code | PageTag | Also works on backtick code blocks.
-````tsx` | SyntaxHighlighter | Code fences display code blocks with syntax highlighting.
-p | PageParagraph |
-a | Link |
-ul | | Renders list of internal images if `image:` is found
-img | Image |
-button | DefaultButton | You can pass DefaultButton's top level props such as `primary`
+`h1` | `MarkdownHeader` |
+`h2` | `MarkdownHeader` | as h2
+`h3` | `MarkdownHeader` | as h3
+`code` | `MarkdownCode` | Also works on backtick code blocks.
+````tsx` | `SyntaxHighlighter` | Code fences display code blocks with syntax highlighting.
+`p` | `MarkdownParagraph` |
+`a` | `MarkdownLink` |
+`img` | `MarkdownImage` |
+`button` | `DefaultButton` | You can pass `DefaultButton`'s top-level props such as `primary`
 
-
-## Roadblocks
-
-- GitHub doesn't allow you to paste an image from the clipboard to upload to the GitHub CDN from an MD edit page, unlike the comment box.
-- Comments in markdown need to have HTML syntax
-  - Multiline comments not currently possible, use HTML comment tags on each new line of your comments
-
-
-## What's to come
-
-- Investigate using Cloudinary or similar API to enable simple image hosting.
-- Investigate adding WYSIWYG to fabric documentation.
+Note that [`markdown-to-jsx`](https://www.npmjs.com/package/markdown-to-jsx) which we use for rendering markdown has extremely limited support for custom HTML: for example, it can't render nested HTML tags. If you need more complex formatting, you'll need to write that section in a TSX file instead.

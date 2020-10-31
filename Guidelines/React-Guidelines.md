@@ -10,51 +10,109 @@ React 16.8 added support for [hooks in function components](https://reactjs.org/
 
 ## Ref usage
 
-React exposes a special `ref` prop for components. If you use `ref` on an intrinsic elements such as divs or spans, React will give you a reference to the element, allowing you access to the public API for the elements.
+React exposes a special [`ref` prop](https://reactjs.org/docs/refs-and-the-dom.html) for components. Its behavior is different between intrinsic elements, class components, and function components:
+- For **intrinsic/native elements** such as `<div>` or `<a>`, it returns a reference to the underlying HTML/DOM element object, allowing you access to its API.
+- For **class components**, it exposes the class instance and its public API.
+- For **function components**, it returns nothing by default, but Fluent UI components use [`React.forwardRef`](https://reactjs.org/docs/react-api.html#reactforwardref) to expose a reference to the component's root DOM element.
 
-Using `ref` to access component public methods is more error prone:
-
-1. If the component wraps itself in a higher order component or decorator, the `ref` will return the wrapper component rather than what you intended to access.
-
-2. Accessing the full component's public methods is probably not desirable. It isn't exactly intended to access `public render` or to allow the consumer to call `componentWillUnmount`, despite these being publicly exposed to React.
+Although it's possible to access a class component's public API using `ref`, we don't recommend this:
+1. It will stop working if the component is converted to a function component
+2. It's more error-prone:
+   * If the component wraps itself in a higher order component or decorator, the `ref` will return the wrapper component rather than what you intended to access.
+   * Accessing the full component's public methods is probably not desirable. It isn't exactly intended to access `public render` or to allow the consumer to call `componentWillUnmount`, despite these being publicly exposed to React.
 
 ### Consuming a component's public API
 
-There ARE limited cases where a component should expose a public API contract. Usually, things can be more declarative in React, but some scenarios which are perhaps easier to do imperatively are:
+There ARE limited cases where a component should expose a public API contract. It's recommended to do things declaratively in React, but there are some scenarios which are perhaps easier to do imperatively:
 
-1. Exposing a `focus` method.
-2. Accessing current values of uncontrolled prop values (such as the current value of a `TextField`.)
+1. Exposing a `focus` method (or similar)
+2. Accessing current values of uncontrolled prop values (such as the current value of a `TextField`)
 
-In Fabric, we do the following for components which expose an imperative API surface:
+In Fluent UI React, we do the following for components which expose an imperative API surface:
 
 1. Define an `I{ComponentName}` interface which only exposes the methods intended to be supported.
-2. Every component supports a `componentRef` prop, which will return the `I{ComponentName}` interface if provided.
+2. Add a prop `componentRef?: IRefObject<IComponentName>`
 
-So, use `componentRef` as a drop-in replacement for `ref`.
+In the consuming code, you can create a ref with `React.createRef` (class components) or `React.useRef` (function components) and pass it as the `componentRef` prop.
 
-Example usage of `componentRef` to access the `IButton` interface:
+Example usage of `componentRef` to access the `ITextField` interface:
 
 ```tsx
-private _primaryButton: IButton = React.createRef<IButton>();
+const FooFunc: React.FunctionComponent = () => {
+  const textField = React.useRef<ITextField>();
 
-public render() {
-  return <PrimaryButton componentRef={ this._primaryButton } ... />;
+  React.useEffect(() => {
+    textField.current.focus();
+    console.log(textField.current.value);
+  }, []);
+
+  return <TextField componentRef={textField} />;
 }
 
-public componentDidMount() {
-  this._primaryButton.value.focus();
+class FooClass extends React.Component {
+  private _textField = React.createRef<ITextField>();
+
+  public render() {
+    return <TextField componentRef={this._textField} />;
+  }
+
+  public componentDidMount() {
+    this._textField.current.focus();
+    console.log(this._textField.current.value);
+  }
 }
 ```
 
-### Abstract resolving the componentRef
+### Setting up the componentRef
 
-Current recommended approach to automatically set up the componentRef is using `initializeComponentRef`.
+This section is about how to set up `componentRef` for a new component, not how to use it.
 
-```ts
-import { initializeComponentRef } from 'office-ui-fabric-react/lib/Utilities';
+For function component, use `useImperativeHandle`. (As a bonus, this example also shows how to use `forwardRef`.) For class components, use `initializeComponentRef`.
 
-// inside the constructor
-initializeComponentRef(this);
+```tsx
+import { IRefObject } from '@fluentui/react/lib/Utilities';
+
+interface IFoo {
+  focus(): void;
+  otherMethod(): number;
+  readonly someValue: string;
+}
+
+interface IFooProps extends React.RefAttributes<HTMLDivElement> {
+  componentRef?: IRefObject<IFoo>;
+}
+
+const FooFunc: React.FunctionComponent<IFooProps> = React.forwardRef<HTMLDivElement, IFooProps> => {
+  React.useImperativeHandle(props.componentRef, () => ({
+    focus: () => /* do stuff to focus */,
+    otherMethod: () => /* do stuff */,
+    someValue: /* value here */
+  }));
+
+  return <div>...</div>;
+}
+
+import { initializeComponentRef } from '@fluentui/react/lib/Utilities';
+
+class FooClass extends React.Component {
+  constructor(props) {
+    super(props);
+    // must be inside the constructor
+    initializeComponentRef(this);
+  }
+
+  public get someValue() {
+    // return value here
+  }
+
+  public focus() {
+    // do stuff to focus
+  }
+
+  public otherMethod() {
+    // do stuff
+  }
+}
 ```
 
 **We no longer recommend using BaseComponent due to its negative performance and bundle size implications.**

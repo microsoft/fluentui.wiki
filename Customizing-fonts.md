@@ -1,4 +1,4 @@
-Fabric provides various options for customizing text fonts. For customizing icon fonts, [see this page instead](Using-icons).
+Fluent UI React provides various options for customizing text fonts. For customizing icon fonts, [see this page instead](Using-icons).
 
 [This codesandbox](https://codesandbox.io/s/customizing-fabric-icons-and-fonts-bveg8) has working examples of various font and icon customization methods.
 
@@ -7,7 +7,7 @@ Fabric provides various options for customizing text fonts. For customizing icon
 You can change the default text font using theming:
 
 ```ts
-import { createTheme, } from '@fluentui/react';
+import { createTheme } from '@fluentui/react';
 
 const theme = createTheme({
   // You can also modify certain other properties such as fontWeight if desired
@@ -21,7 +21,7 @@ You can also target specific variants (small, medium, large, etc.) through the `
 // Partial example of what can be done
 const theme = createTheme({
   defaultFontStyle: { fontFamily: 'Monaco, Menlo, Consolas', fontWeight: 'regular' },
-  fonts: { 
+  fonts: {
     small: {
       fontSize: '11px'
     },
@@ -42,12 +42,12 @@ const theme = createTheme({
 
 ### Caveats
 
-- This works in Fabric 7+ but not 5 or 6.
+- This works in Fluent UI React (Fabric) 7+ but not 5 or 6.
 - This does not prevent the Segoe `@font-face`s from being defined. In some browsers, this may mean the default font files are still loaded.
 
 ## Changing the CDN
 
-By default, text fonts (such as Segoe) are loaded from `https://static2.sharepointonline.com/files/fabric/assets`. 
+By default, text fonts (such as Segoe) are loaded from `https://static2.sharepointonline.com/files/fabric/assets`.
 
 To load the default text fonts from a different CDN, set the global variable `FabricConfig.fontBaseUrl`. The URL should **not** have a trailing slash.
 
@@ -68,6 +68,6 @@ import { Button } from '@fluentui/react';
 
 ### Caveats
 
-- Again: this global must be set **BEFORE** any Fabric code is imported or executed.
-- The alternative CDN is assumed to follow the same file structure (relative to `fontBaseUrl`) as the default CDN. 
-- [#3881](https://github.com/OfficeDev/office-ui-fabric-react/issues/3881) tracks adding a way to change the CDN without a global.
+- Again: this global must be set **BEFORE** any Fluent UI React code is imported or executed.
+- The alternative CDN is assumed to follow the same file structure (relative to `fontBaseUrl`) as the default CDN.
+- [#3881](https://github.com/microsoft/fluentui/issues/3881) tracks adding a way to change the CDN without a global.

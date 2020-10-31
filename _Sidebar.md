@@ -4,6 +4,7 @@
   * [Release notes](Version-8%3A-Release-notes)
   * [Migration guide](Version-8%3A-Migration-guide)
 * [Contributing to the `7.0` branch](Contributing-to-the-7.0-branch)
+* [How to apply themes (version 7/8)](How-to-apply-theme-to-Fluent-UI-React-components)
 
 ### Objectives & Key Results
 * [Quarterly OKRs](Fluent-UI-Objectives)
@@ -43,7 +44,6 @@
 
 ### Creating New Components
 * [Creating a Component](New-Components)
-* [Component Anatomy](Component-Anatomy)
 * [Styling](Component-Styling)
 * [Testing](Testing)
 * [Theming](Theming)
@@ -63,7 +63,7 @@
 ### References
 * [FAQ](FAQ)
 * [Browser Support](Browser-Support)
-* [mergeStyles reference](https://github.com/OfficeDev/office-ui-fabric-react/blob/master/packages/merge-styles/README.md)
+* [mergeStyles reference](https://github.com/microsoft/fluentui/blob/master/packages/merge-styles/README.md)
 * [Perf Testing](Perf-Testing)
 * [Layer & Portals](Layer-&-Portals)
 * [Migration from 4.x to 5.x](Fabric5)

@@ -1,6 +1,10 @@
 Once you have defined the [`theme`](https://github.com/microsoft/fluentui/wiki/Theming) for your app, you need to apply the theme. Fluent UI React currently supports multiple ways of applying theme. Below is detailed guidance on the recommended and possible approaches.
 
-### ThemeProvider (in preview)
+- [ThemeProvider (in preview)](#themeprovider-in-preview)
+- [loadTheme](#loadtheme)
+- [Customizer (deprecated/legacy)](#customizer-deprecatedlegacy)
+
+## ThemeProvider (in preview)
 
 Starting in `@fluentui/react@8`, we've introduced a new component called `ThemeProvider`. It's designed to provide a contextual theme down to its child components. By default, it provides the Fluent theme. You can pass a partial or full theme you have created using `theme` prop. `ThemeProvider` will then merge it with the default (Fluent) theme and provide down to its children.
 
@@ -45,7 +49,7 @@ export const App = () => (
     <ThemeProvider theme={headerTheme}>
       <MyHeader />
     </ThemeProvider>
-    
+
     App content ...
   </ThemeProvider>
 );
@@ -55,11 +59,11 @@ You can find more examples and supported props of `ThemeProvider` [here](https:/
 
 `ThemeProvider` is supported with both version 7 and version 8 of Fluent UI react.
 
-### loadTheme
+## loadTheme
 
-`loadTheme` is a way to provide a theme in global (and only global) scope, which will affect your entire application. 
+`loadTheme` is a way to provide a theme in global (and only global) scope, which will affect your entire application.
 
-If you are `loadTheme` today, it's recommended to replace it with `ThemeProvider`. That way, your application consistently has one way of providing a theme. 
+If you are `loadTheme` today, it's recommended to replace it with `ThemeProvider`. That way, your application consistently has one way of providing a theme.
 
 One caveat here is that if you app has styles which is authored in raw CSS which uses theming tokens and relies on `@microsoft/load-themed-styles`, `ThemeProvider` won't be able to replace `loadTheme` in this case without the need to re-write the styles. Only `loadTheme` calls `loadTheme` from `@microsoft/load-themed-styles` internally.
 
@@ -86,6 +90,8 @@ export const App = () => (
 );
 ```
 
-### Customizer (deprecated/legacy)
+## Customizer (deprecated/legacy)
 
-Starting from `@fluentui/react@8`, `Customizer` is deprecated in favor of `ThemeProvider`. Compared to `ThemeProvider`, `Customizer` is not type-safe and does not support partial themes. For the sole purpose of providing and consuming a theme in your app, `ThemeProvider` is able to do everything `Customizer` can do today. You can learn more about how to replace `Customizer` with `ThemeProvider` [here](https://github.com/microsoft/fluentui/blob/master/packages/react-theme-provider/README.md#customizer).
+Starting from `@fluentui/react` version 8, `Customizer` is deprecated in favor of `ThemeProvider`. Compared to `ThemeProvider`, `Customizer` is not type-safe and does not support partial themes. For the sole purpose of providing and consuming a theme in your app, `ThemeProvider` is able to do everything `Customizer` can do today. You can learn more about how to replace `Customizer` with `ThemeProvider` [here](https://github.com/microsoft/fluentui/blob/master/packages/react-theme-provider/README.md#customizer).
+
+(If you're using `Customizer` for purposes besides theming, please let us know.)
