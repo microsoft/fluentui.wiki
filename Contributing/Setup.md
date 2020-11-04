@@ -15,6 +15,7 @@ This document describes how to set up your development environment and contribut
 
 - Make sure you have a **GitHub** account. If not, [create one](https://github.com/join).
 - Install [**Node.js LTS**](https://nodejs.org/en/) (12 as of writing).
+  - Optional: If you're developing across multiple repos or branches with varying Node version requirements, you may want to use [`nvm-windows`](https://github.com/coreybutler/nvm-windows) (Windows) or [`nvm`](https://github.com/nvm-sh/nvm) (Mac/Linux) to install and manage Node versions. See more detailed instructions on the [Legacy Branches page](Legacy-Branches#node-version-setup).
 - Install [**Yarn 1**](https://classic.yarnpkg.com/) (not Yarn 2).
   - the easiest way is to run `npm install -g yarn@1`
 - Install **[Git](https://git-scm.com/)**.

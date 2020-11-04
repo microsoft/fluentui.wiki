@@ -2,6 +2,8 @@ This page outlines the major commands used for development in the Fluent UI (Fab
 
 For the **master** or **7.0** branches, [see this page](Build-Commands).
 
+🚨🚨🚨&nbsp; **WARNING** 🚨🚨🚨&nbsp; You **MUST** use **Node 8 or 10** for development in the `5.0` and `6.0` branches. It's recommended to set this up using `nvm`--see instructions on the [Legacy Branches page](Legacy-Branches#node-version-setup).
+
 - Quick references
   - [Repo-wide commands](#quick-reference-repo-wide-commands)
   - [Package-specific commands](#quick-reference-package-specific-commands)
@@ -11,6 +13,7 @@ For the **master** or **7.0** branches, [see this page](Build-Commands).
   - [Troubleshooting](#troubleshooting)
   - [Advanced: modifying dependencies, adding packages/components](#advanced-modifying-dependencies-adding-packagescomponents)
 - [Package-specific commands](#package-specific-commands)
+
 
 ### Quick reference: repo-wide commands
 
@@ -57,6 +60,8 @@ In general, we abstract away the tooling behind `npm run` scripts. This way, we 
 `npm install` installs dependencies and builds most code. It should be run immediately after each `git pull` or `git merge` to get your repo back into a consistent state that allows for development.
 
 Since most of our development work is on `office-ui-fabric-react` (OUFR), this command will build **up to OUFR**: packages it depends on, OUFR itself, and `fabric-website-resources` which powers `npm start`.
+
+If `npm install` reports that your Node version is too new (or fails with an error like `TypeError: cb.apply is not a function`), [see these instructions](Legacy-Branches#node-version-setup) for how to install Node 8 or 10 alongside your current main Node version.
 
 ### `npm start` (repo)
 
