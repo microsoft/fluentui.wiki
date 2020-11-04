@@ -57,9 +57,6 @@
 * [Component Usage](Component-Usage)
 * [Deprecation Guidelines](Deprecation-Guidelines)
 
-### Experimental
-* [Slots & Tokens](Slots-&-Tokens)
-
 ### References
 * [FAQ](FAQ)
 * [Browser Support](Browser-Support)
@@ -70,5 +67,4 @@
 * [Fabric 7.0 release notes](Fabric-7)
 
 ### Useful Tools
-* [Ngrok - Share localhost](Ngrok)
 * [Advanced auto-merge commands](Advanced-auto-merge)
