@@ -10,7 +10,7 @@
 * [Quarterly OKRs](Fluent-UI-Objectives)
   * [Current - Q42020](Fluent-UI-React-OKRs-Q4-2020)
 * [Monthly Project Cycles](Fluent-UI-Project-Cycles)
-* [Development Process](Fluent-UI-Dev-Process)
+* [Development Process Overview](Fluent-UI-Dev-Process)
 
 ### Usage
 * [Setup (configuring your environment)](Setup)
