@@ -92,7 +92,7 @@ Below is a repetition of the OKRs above, but with proposed work mapped to the OK
   - [ ] Proper domain for v0 docs 
 
 ## **The microsoft/fluentui repo fosters community and contribution with fast builds, good testing, and great documentation**
-  - For ideas, not committed yet: [Build wish list](/mjciSB_aTqGUU_ox3o7eCQ) (feel free to add things)
+  - For ideas, not committed yet: [Build wish list](https://hackmd.io/mjciSB_aTqGUU_ox3o7eCQ) (feel free to add things)
   - Improve test coverage through screener, leak detection, testing-library work
     - [ ] integrate Teams' leak detection in CI
     - [ ] use testing-library (Enzyme renders differently than ReactDOM.render() & it continues to loose community, adapter for React 17RC was not released yet.)
