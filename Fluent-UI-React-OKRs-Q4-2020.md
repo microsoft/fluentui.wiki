@@ -51,7 +51,7 @@ Below is a repetition of the OKRs above, but with proposed work mapped to the OK
   - Consider https://react-spectrum.adobe.com/react-aria/index.html
 * [ ] Deliver Theme provider to consume the same converged primitives in both Office and Teams - Xu [#15749](https://github.com/microsoft/fluentui/issues/15749)
 * [ ] [Epic] Deliver primitives for Card Scenario to Office.com and enable buidling Me control for Teams – Mak [TODO wording]
-  - Full details here: [Component Refresh + Convergence Schedule](/r0um5AmQQJaE7fwgY8PLAQ)
+  - Full details here: [Component Refresh + Convergence Schedule](/coming soon)
   - Build: 
     - [ ] Card - Mak/Josche
     - [ ] Link - Mak/Josche
