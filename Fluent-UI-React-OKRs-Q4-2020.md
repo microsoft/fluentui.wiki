@@ -1,4 +1,3 @@
-# October - December 2020 OKRS
 - **Vette Fluent UI in Product​**
   - Ship hooks component model and design tokens in Ribbon (dogfood)
   - Ship open source subset of MDL2 icons
