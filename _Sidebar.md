@@ -6,7 +6,7 @@
 * [Contributing to the `7.0` branch](Contributing-to-the-7.0-branch)
 * [How to apply themes (version 7/8)](How-to-apply-theme-to-Fluent-UI-React-components)
 
-### Objectives & Key Results
+### Planning & Process
 * [Quarterly OKRs](Fluent-UI-Objectives)
   * [Current - Q42020](Fluent-UI-React-OKRs-Q4-2020)
 * [Monthly Project Cycles](Fluent-UI-Project-Cycles)
