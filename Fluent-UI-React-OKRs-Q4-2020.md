@@ -22,7 +22,7 @@
   - Improve PR/CI build reliability by 30% (measurement TBD)
 
 # OKR Work Breakdown
-Below is a repetition of the OKRs above, but with proposed work mapped to the OKRs. This is the master list of potential work that will help move our OKRs forward. Not all of this work will be completed this quarter, but should be considered our backlog. 
+Below is a repetition of the OKRs above, but with proposed work mapped to the OKRs. This is the master list of potential work that will help move our OKRs forward. Not all of this work will be completed this quarter, but should be considered our backlog. Look to [Monthly Project Cycles](Fluent-UI-Project-Cycles) for committed work.
 
 - **Reflect Fluent UI in Product**
     - [ ] [Open question Aneesha/Mak] Cards in Office.com
