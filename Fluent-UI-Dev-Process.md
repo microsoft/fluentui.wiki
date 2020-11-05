@@ -1,5 +1,3 @@
-# Development Process
-
 ## Objectives and Key Results (OKRs)
 Quarterly, we plan using OKRs
 - Use [OKRs](Fluent-UI-Objectives) to set our goals and measurable results 
