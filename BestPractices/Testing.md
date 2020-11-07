@@ -114,6 +114,11 @@ In cases where you need to automate a component and validate it performs correct
 
 [Storybook](https://storybook.js.org/basics/introduction/) is a dev environment for UI components. We write "stories" to capture different states of components. With every pull request, the stories are rendered by [Screener](https://screener.io/) to check for any visual changes. Screener posts a status to Github PRs where you can view the visual test report. If changes are found, the status will fail on Github until the regressions are fixed or an admin approves the changes. You can also validate with Screener locally by running `yarn screener:local` from `./apps/vr-tests`.
 
+NOTE: running screener in Windows Subsystem for Linux (WSL) requires installing the following packages:
+```
+sudo apt-get install libxcursor1 libnss3 libcups2 libxss1 libasound2 libatk1.0-0 libatk-bridge2.0-0 libpangocairo-1.0-0 libgtk-3-0
+```
+
 Stories are found at `./apps/vr-tests/src/stories`. Most stories are written with a `FabricDecorator` that wraps the components with consistent padding. [Screener](https://github.com/screener-io/screener-storybook) steps are added to crop to a specific CSS class (most stories should crop to the `.testWrapper` class of the `FabricDecorator`) and to simulate different events, such as `hover` and `click`.
 
 ```tsx
