@@ -49,11 +49,13 @@ We plan to provide a codemod (not yet implemented) to help with picking up the r
 
 ### React strict mode support
 
-#### Full [strict mode](https://reactjs.org/docs/strict-mode.html) support for all components
+#### Full [strict mode](https://reactjs.org/docs/strict-mode.html) support for all suite components
 
-We've removed usage of all features that are unsupported in strict mode, such as legacy React lifecycle APIs (`UNSAFE_*`) and `ReactDOM.findDOMNode`. This should unblock testing with strict mode, as well as adoption of [concurrent mode](https://reactjs.org/docs/concurrent-mode-intro.html) once it's released.
+In components exported by the main `@fluentui/react` suite package, we've removed usage of all features that are unsupported in strict mode, such as legacy React lifecycle APIs (`UNSAFE_*`) and `ReactDOM.findDOMNode`. This should unblock testing with strict mode, as well as adoption of [concurrent mode](https://reactjs.org/docs/concurrent-mode-intro.html) once it's released.
 
 There may still be some more subtle strict/concurrent mode issues with components which can't be found just in a search for deprecated APIs (such as unsafe side effects in render lifecycles). If you encounter one of these, please file an issue.
+
+(Exception: There are still a few components in `@fluentui/react-experiments` which use `UNSAFE_` methods, as well as the `@fluentui/react/lib/compat` Calendar and DatePicker. These were lower priority to fix due to their experimental or deprecated status. If you have a dependency on an experimental component and need strict/concurrent mode, please file an issue.)
 
 #### `[Breaking]` Function component conversion
 
