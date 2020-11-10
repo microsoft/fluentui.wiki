@@ -144,7 +144,7 @@ The following components have been converted:
 - Link
 - MaskedTextField
 - MessageBar
-- Modal (still [in PR](https://github.com/microsoft/fluentui/pull/15569) as of Oct. 29)
+- Modal
 - OverflowSet
 - Persona (and PersonaCoin, PersonaPresence)
 - Pivot
