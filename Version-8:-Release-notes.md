@@ -29,6 +29,14 @@ Highlights:
 
 *Note: "v8" here refers to "version 8," not the v8 JavaScript engine.*
 
+## Timeline
+*Note: These dates are our best estimations.*
+
+| Milestone | Date |
+| -------- | -------- |
+| v8 beta release  | Now available! |
+| v8 official release  | (tentative) November 30, 2020 |
+
 ## What's in v8?
 
 Note that this is **still subject to change before the official release.** Related work is tracked [here](https://github.com/microsoft/fluentui/projects/36).
