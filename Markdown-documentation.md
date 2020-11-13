@@ -12,35 +12,22 @@ The pattern for where to locate markdown files and where to add references varie
 
 The [GetStartedPage](https://github.com/microsoft/fluentui/tree/master/apps/public-docsite/src/pages/Overviews/GetStartedPage) and [LocalizationPage](https://github.com/microsoft/fluentui/tree/master/apps/public-docsite/src/pages/Styles/LocalizationPage) provide decent examples of some simple and slightly more complex scenarios.
 
+## Markdown syntax
+
+If you're not familiar with Markdown syntax, [see this site](https://www.markdownguide.org/cheat-sheet/). Not all of the extended syntax is supported, so be sure to verify locally or using the PR deploy site that your content is rendered as expected.
+
+Markdown on the Fluent UI website is rendered using [`markdown-to-jsx`](https://www.npmjs.com/package/markdown-to-jsx), which is decently fast but with the tradeoff that it has **extremely limited custom HTML support**. If you need more complex formatting, you'll need to write that section in a TSX file instead.
+
 ## Images
 
 Images on the website are hosted on a CDN. Contact a team member for more information about how to get new images added.
 
-Once an image is on a CDN, you can reference it like this:
-
-Example:
-
-`![image](https://some/url/here/img.jpg)`
-
-Outputs:
-
-`<img alt="image" src="https://some/url/here/img.jpg">`
-
 ## Tag overrides
 
-When using HTML in your markdown on the Fluent UI website, some tags are automatically replaced by pre-styled components by default. An incomplete list:
+In markdown on the Fluent UI website, some tags in the generated HTML are automatically replaced by pre-styled components by default. The full mapping is defined in [this file](https://github.com/microsoft/fluentui/blob/master/packages/react-docsite-components/src/components/Markdown/Markdown.tsx), but notable replacements include:
 
 Tag | Component | Notes
 --- | --- | ---
-`h1` | `MarkdownHeader` |
-`h2` | `MarkdownHeader` | as h2
-`h3` | `MarkdownHeader` | as h3
 `code` | `MarkdownCode` | Also works on backtick code blocks.
 ````tsx` | `SyntaxHighlighter` | Code fences display code blocks with syntax highlighting.
-`p` | `MarkdownParagraph` |
-`a` | `MarkdownLink` |
-`img` | `MarkdownImage` |
-Tables | `MarkdownTable` |
 `button` | `DefaultButton` | You can pass `DefaultButton`'s top-level props such as `primary`
-
-Note that [`markdown-to-jsx`](https://www.npmjs.com/package/markdown-to-jsx) which we use for rendering markdown has extremely limited support for custom HTML: for example, it can't render nested HTML tags. If you need more complex formatting, you'll need to write that section in a TSX file instead.

@@ -49,7 +49,7 @@
 * [Styling](Component-Styling)
 * [Testing](Testing)
 * [Theming](Theming)
-* [Documenting](Using-markdown-for-Fabric-documentation)
+* [Documenting](API-Documentation)
 
 ### Best Practices
 * [Performance](Performance)
