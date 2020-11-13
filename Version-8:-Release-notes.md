@@ -21,7 +21,7 @@ Highlights:
 3. **[Improved Button](#button-component)**
     * Smaller bundle size, better render perf
     * Introduction of design tokens and slots - looking for feedback!
-4. `[IN PREVIEW]` **[Composition utilities](##in-preview-composition-utilities)**
+4. `[IN PREVIEW]` **[Composition utilities](#in-preview-composition-utilities)**
     * A way of building components
     * Allows recomposing Fluent UI components without wrapping them
     * Used internally in Button

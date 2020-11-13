@@ -10,4 +10,4 @@ Providing a CodePen exhibiting the issue you're seeing is the fastest way to get
 * Click "Export to CodePen" above most examples [on the website](https://developer.microsoft.com/en-us/fluentui#/controls/web)
 * [Fluent UI React CodePen examples](http://codepen.io/dzearing/pens/public/?grid_type=list)
 
-In addition, for each issue, please provide the information described in the [issue template](https://github.com/microsoft/fluentui/blob/master/.github/ISSUE_TEMPLATE.md).
+In addition, for each issue, please provide the information described in the issue template (varies by issue type).

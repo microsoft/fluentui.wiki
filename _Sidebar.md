@@ -14,7 +14,8 @@
 
 ### Usage
 * [Setup (configuring your environment)](Setup)
-* [Getting started with Fluent UI React version 7/8](Getting-Started-with-Fluent-UI-React)
+* Fluent UI React version 7/8
+  * [Getting started](Getting-Started-with-Fluent-UI-React)
   * [Applying themes](How-to-apply-theme-to-Fluent-UI-React-components)
   * [Using icons](Using-icons)
   * [Customizing fonts](Customizing-fonts)

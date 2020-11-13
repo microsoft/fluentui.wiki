@@ -10,6 +10,8 @@ If building locally, the API file will be updated automatically (in `7.0` and `m
 
 In PR builds, the task will fail if it detects missing API file updates.
 
+(Previously it was necessary to run a separate command `yarn update-api` to update the API files, but we decided to streamline this and do the update automatically as part of the build instead.)
+
 ### API Extractor code requirements
 
 API Extractor requires the package code that it analyzes to adhere to certain conventions; otherwise, the api-extractor build task will fail. The most common conventions pertaining to Fluent UI are:
