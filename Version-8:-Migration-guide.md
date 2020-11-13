@@ -90,7 +90,7 @@ The following table shows the new package names. For more details and history, [
 | `example-app-base`             | `react-docsite-components`   |                             |
 | `example-data`                 | same                         | `FluentUIExampleData`       |
 | `experiments`                  | `react-experiments`          | `FluentUIReactExperiments`  |
-| `file-type-icons`              | `file-type-icons`            |                             |
+| `file-type-icons`              | `react-file-type-icons`      |                             |
 | `foundation`                   | `foundation-legacy`          | `FluentUIFoundationLegacy`  |
 | `icons`                        | `font-icons-mdl2`            |                             |
 | `jest-serializer-merge-styles` | same                         |                             |
