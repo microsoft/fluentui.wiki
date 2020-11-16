@@ -326,16 +326,32 @@ If you would like to continue using the previous button components for now, upda
   - `spinButtonWrapperTopBottom`
 - Replaced `getClassNames` legacy prop with `styles` prop to bring component consistent to other components and improve cacheability of internal styles.
 
-If you're using a removed `ISpinButtonStyles` prop, you can instead pass a style function which returns appropriate styles based on the current state of the component. For example, instead of setting `spinButtonWrapperFocused`, you can do this:
+If you're using a removed `ISpinButtonStyles` prop, you can instead pass a style function which returns appropriate styles based on the current state of the component. The following code snippet shows how to do this for each removed prop.
 
 ```tsx
 <SpinButton styles={(props: ISpinButtonStyleProps) => {
-  const { isFocused, theme } = props;
+  const { disabled, isFocused, labelPosition, theme } = props;
   return {
-    spinButtonWrapper: isFocused && {
-      outline: '5px solid ' + theme.palette.yellow,
-    },
-  };
+    spinButtonWrapper: [
+      disabled && { /* spinButtonWrapperDisabled styles */ },
+      isFocused && { /* spinButtonWrapperFocused styles */ },
+      !disabled && { ':hover': { /* spinButtonWrapperHovered styles */ } }
+    ],
+    input: [
+      disabled && { /* inputDisabled styles */ },
+      !disabled && { '::selection': { /* inputTextSelected styles */ } }
+    ],
+    label: [
+      disabled && { /* labelDisabled styles */ }
+    ],
+    labelWrapper: [
+      (labelPosition === Position.top || labelPosition === Position.bottom)
+        && { /* spinButtonWrapperTopBottom styles */ }
+    ],
+    arrowButtonsContainer: [
+      disabled && { /* arrowButtonsContainerDisabled styles */ }
+    ]
+  }
 }}>
 ```
 
