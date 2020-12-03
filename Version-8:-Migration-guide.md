@@ -262,6 +262,9 @@ If you would like to continue using the previous button components for now, upda
   - `shouldFocusOnMount`: Use `ICalendar.focus()` instead (via `componentRef`)
   - `yearPickerHidden`: Moved to `ICalendarMonthProps` (settable via `ICalendarProps.calendarMonthProps`)
 
+#### Callout 
+- Prop `onDismiss?: (ev?: any) => void;` is now `onDismiss?: (ev?: Event | React.MouseEvent<HTMLElement> | React.KeyboardEvent<HTMLElement>) => void;`
+
 #### ChoiceGroup
 
 - Setting `checked` on individual options to indicate their checked state is no longer supported. Instead, use `defaultSelectedKey` or `selectedKey`.
