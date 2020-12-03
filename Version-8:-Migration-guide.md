@@ -283,7 +283,7 @@ If you would like to continue using the previous button components for now, upda
 
 #### Grid
 
-`Grid` has been renamed to `ButtonGrid` to better reflect what it is, and to free up the more generic name for a possible future abstraction of CSS grid. (The new name is also available in version 7.)
+`Grid` has been renamed to `ButtonGrid` to better reflect what it is, and to free up the more generic name for a possible future abstraction of CSS grid. (The new name is also available in version 7.) Exported `IGridStyles` are now `IButtonGridStyles`.
 
 #### OverflowSet
 
