@@ -253,8 +253,8 @@ If you would like to continue using the previous button components for now, upda
 
 `Calendar` has been replaced with the version from the `@fluentui/react-date-time` package (formerly `@uifabric/date-time`).
 
-- Converted styling from legacy SCSS to CSS-in-JS. Styling can now be customized using `ICalendarProps.styles`. Caveats:
-  - Currently Calendar does not directly support `subComponentStyles` for styling days, months, and years. We'll fix this before release ([see details here](https://github.com/microsoft/fluentui/issues/15646)), but in the meantime you can use e.g. `ICalendarProps.calendarDayProps.styles`.
+- Converted styling from legacy SCSS to CSS-in-JS. Styling can now be customized using `ICalendarProps.styles` or sub-component props, such as `ICalendarProps.calendarDayProps.styles`.
+  - [See here](https://github.com/microsoft/fluentui/issues/15646) for details of how to override sub-components' style props and related outstanding issues.
 - The DOM structure has changed, and most global classNames are no longer available. We plan to add some of the classNames back before release ([see details here](https://github.com/microsoft/fluentui/issues/15646)).
 - Removed the following props:
   - `autoNavigateOnSelection`: Now the default behavior.
@@ -262,7 +262,7 @@ If you would like to continue using the previous button components for now, upda
   - `shouldFocusOnMount`: Use `ICalendar.focus()` instead (via `componentRef`)
   - `yearPickerHidden`: Moved to `ICalendarMonthProps` (settable via `ICalendarProps.calendarMonthProps`)
 
-#### Callout 
+#### Callout
 - Prop `onDismiss?: (ev?: any) => void;` is now `onDismiss?: (ev?: Event | React.MouseEvent<HTMLElement> | React.KeyboardEvent<HTMLElement>) => void;`
 
 #### ChoiceGroup
@@ -316,13 +316,21 @@ If you would like to continue using the previous button components for now, upda
   - `IRatingProps` now extends `React.HTMLAttributes` rather than `React.AllHTMLAttributes`. The old interface included some props which don't actually apply to a `div`.
   - Corrected type of `IRatingProp.onChange`'s `event` parameter to reflect how it's used internally. It should be `React.FormEvent<HTMLElement>`, not `React.FocusEvent<HTMLElement>`.
 
+#### SearchBox
+
+- If `value` is provided, the `SearchBox` will now use strict controlled behavior (the displayed value won't update until the `value` prop changes). Use `defaultValue` for uncontrolled behavior.
+
 #### SpinButton
 
+- Removed default values of `min` and `max` (formerly 0 and 100).
+- If `value` is provided, the `SpinButton` will now use strict controlled behavior (the displayed value won't update until the `value` prop changes). Use `defaultValue` for uncontrolled behavior.
 - Simplified props to `ISpinButtonStyles` to include only the parts of the component to bring in line with other components. As a result, the following props have been removed (see below for migration tips):
   - `arrowButtonsContainerDisabled`
   - `inputDisabled`
   - `inputTextSelected`
   - `labelDisabled`
+  - `labelWrapperStart`
+  - `labelWrapperEnd`
   - `spinButtonWrapperDisabled`
   - `spinButtonWrapperFocused`
   - `spinButtonWrapperHovered`
@@ -349,7 +357,9 @@ If you're using a removed `ISpinButtonStyles` prop, you can instead pass a style
     ],
     labelWrapper: [
       (labelPosition === Position.top || labelPosition === Position.bottom)
-        && { /* spinButtonWrapperTopBottom styles */ }
+        && { /* spinButtonWrapperTopBottom styles */ },
+      labelPosition === Position.left && { /* labelWrapperStart styles */ },
+      labelPosition === Position.right && { /* labelWrapperEnd styles */ },
     ],
     arrowButtonsContainer: [
       disabled && { /* arrowButtonsContainerDisabled styles */ }
