@@ -207,13 +207,13 @@ The `Fabric` and `Customizer` components have been deprecated in favor of `Theme
 
 ## Individual components: new features
 
-#### Button
+#### `[IN PREVIEW]` Button
 
-The `Button` has been completely rewritten to be faster, smaller, and easier to customize. By default, Buttons now have no opinion about icons, menuing, or split button behavior, which has led to large bundle and performance hits for the most common cases in the past.
+Rewritten versions of the button components are available as a **pre-release** from `@fluentui/react-button`. They're not exported from `@fluentui/react` in version 8 since we're not yet ready to update all old Button references to the new one, but customers are welcome to migrate to the new Button and provide feedback before we release.
 
-Please see the [`@fluentui/react-button` package README](https://github.com/microsoft/fluentui/blob/master/packages/react-button/README.md) for details about improvements and a migration guide.
+The new versions are faster, smaller, and easier to customize. By default, they have no opinion about icons, menuing, or split button behavior, which has led to large bundle and performance hits for the most common cases in the past. See the [`@fluentui/react-button` package README](https://github.com/microsoft/fluentui/blob/master/packages/react-button/README.md) for more details about improvements and a migration guide.
 
-If you would like to continue using the previous button components for now, update your imports to reference `@fluentui/react/lib/compat/Button`.
+*(Note: when the beta was announced, we planned to officially release the new buttons with version 8 and export them by default from `@fluentui/react`. However, it became apparent that a bit more time was needed to ensure that we're using the right patterns to provide a good foundation for building components moving forward.)*
 
 #### Calendar/DatePicker
 
@@ -243,11 +243,11 @@ Also added support for the standard controlled/uncontrolled pattern: provide `se
 
 ## Individual components: breaking changes
 
-#### Button
+#### ~~Button~~
 
-`@fluentui/react` now exports the new Button by default. The new component has various benefits but a different API surface--see the [`@fluentui/react-button` package README](https://github.com/microsoft/fluentui/blob/master/packages/react-button/README.md) for details about improvements and a migration guide.
+Due to a change of plans, there are **no breaking changes** to Button in v8. The old version of Button remains exported by default from `@fluentui/react` for this release. The new version is available to **optionally** try out via `@fluentui/react-button`--see the [new package README](https://github.com/microsoft/fluentui/blob/master/packages/react-button/README.md) for details.
 
-If you would like to continue using the previous button components for now, update your imports to reference `@fluentui/react/lib/compat/Button`.
+The previously proposed "compat" import path for the old Button (`@fluentui/react/lib/compat/Button`) is still available, but updating it to this release is no longer necessary.
 
 #### Calendar
 
@@ -394,7 +394,7 @@ If you're using a removed `ISpinButtonStyles` prop, you can instead pass a style
 
 ## Keytips
 
-Previously, `KeytipData` was built into different components which needed Keytip support. This added extra bundle size to our components. In version 8, we have removed `KeytipData` and `keytipProps` props from `Link`, `Toggle`, `Checkbox`, `ComboBox`, `Dropdown`, `SpinButton` and other non-compat `Button`s (the ones which are not exported from `lib/compat`).
+Previously, `KeytipData` was built into different components which needed Keytip support. This added extra bundle size to our components. In version 8, we have removed `KeytipData` and `keytipProps` props from `Link`, `Toggle`, `Checkbox`, `ComboBox`, `Dropdown`, and `SpinButton`.
 
 Here is an example on how to migrate from this change:
 

@@ -10,34 +10,26 @@ For a more detailed list of changes and features included in this release, see t
 
 Highlights:
 
-1. **This is an incremental release**
-    * No major visual changes
-    * Limited API surface changes (mainly Button)
-    * [Package restructuring](#package-restructuring) paves the way for smoother updates in the future
-2. **[React strict mode support](#react-strict-mode-support)**
-    * Unblocks use of [React strict mode](https://reactjs.org/docs/strict-mode.html) while developing applications
-    * Unblocks adoption of [React concurrent mode](https://reactjs.org/docs/concurrent-mode-intro.html) once it's released
-    * Converted some components to function components and removed deprecated lifecycle methods on the rest
-3. **[Improved Button](#button-component)**
-    * Smaller bundle size, better render perf
-    * Introduction of design tokens and slots - looking for feedback!
-4. `[IN PREVIEW]` **[Composition utilities](#in-preview-composition-utilities)**
-    * A way of building components
-    * Allows recomposing Fluent UI components without wrapping them
-    * Used internally in Button
-    * Still in preview--check it out and give feedback!
+* **No major visual changes**
+* **[Package restructuring](#package-restructuring)** paves the way for smoother updates in the future
+* **[React strict mode support](#react-strict-mode-support)**
+  * Most components converted to function components with hooks
+  * Unblocks use of [React strict mode](https://reactjs.org/docs/strict-mode.html) while developing applications
+  * Unblocks adoption of [React concurrent mode](https://reactjs.org/docs/concurrent-mode-intro.html) once it's released
+* **[Theming improvements](#theming-changes)**: providing a unified way to apply and access themes
+* Enhancements and smaller breaking changes to individual components, including deprecated API surface removal -- see [migration guide](Version-8%3A-Migration-guide#individual-components-new-features) for details
+* **Previews** of what's up next:
+  *
 
 *Note: "v8" here refers to "version 8," not the v8 JavaScript engine.*
 
 ## Timeline
-*Note: These dates are our best estimations.*
 
-| Milestone | Date |
-| -------- | -------- |
-| v8 beta release  | Now available! |
-| v8 official release  | (tentative) November 30, 2020 |
+The version 8 beta is available now. Try it out with `npm install @fluentui/react@beta`.
 
-## What's in v8?
+Due to delays in working with partner teams to validate the new version (compounded by holidays), we're now hoping to release in January but don't have a set date yet.
+
+## What's in v8
 
 Note that this is **still subject to change before the official release.** Related work is tracked [here](https://github.com/microsoft/fluentui/projects/36).
 
@@ -70,37 +62,42 @@ There may still be some more subtle strict/concurrent mode issues with component
 Some components have been converted from class components to function components (and the remaining components may be converted in a minor version).  In general this will not result in a significant change to the component API surface. However, there are a few important implications, [outlined in detail here](Version-8%3A-Migration-guide#function-component-conversions).
 
 Main points:
+
 - Class extension of components is no longer supported (exception: Picker components, BaseComponent)
-- Changes to how the `ref` prop works.
+- The `ref` prop now consistently returns the root element of the component (or for portaled components, returns the root element within the portal)
 - `ReactDOM.findDOMNode` is not supported for function components
 - Directly accessing components' `state` is no longer supported
 - More components properly implement controlled/uncontrolled behavior and standard onChange signatures
-
-### Button component
-
-Our button components have a long history and debt. In order to truly improve them, we are essentially re-writing them. We're doing so with a lens of formalizing a styling API that we plan to adopt in more and more components over time. This comes with a set of breaking changes.
-
-The new Button is faster, smaller, and easier to customize. By default, Buttons now have no opinion about icons, menuing, or split button behavior, which has led to large bundle and performance hits for the most common cases in the past.
-
-Please see the [`@fluentui/react-button` package README](https://github.com/microsoft/fluentui/blob/master/packages/react-button/README.md) for details about improvements and a migration guide.
-
-If you would like to continue using the previous button components for now, update your imports to reference `@fluentui/react/lib/compat/Button`.
 
 ### Theming changes
 
 We know that the number of possible theming approaches and lack of clear guidance has been confusing to Fabric/Fluent UI React users in the past, so for version 8 we've added `ThemeProvider` as a unified approach to applying and accessing themes.
 
-Please see [this wiki page](How-to-apply-theme-to-Fluent-UI-React-components) and/or the [`@fluentui/react-theme-provider` package README](https://github.com/microsoft/fluentui/blob/master/packages/react-theme-provider/README.md) for details about usage and migration. Note if you're using the new Button, it's also required to use `ThemeProvider`.
+Please see [this wiki page](How-to-apply-theme-to-Fluent-UI-React-components) and/or the [`@fluentui/react-theme-provider` package README](https://github.com/microsoft/fluentui/blob/master/packages/react-theme-provider/README.md) for details about usage and migration.
 
 The `Fabric` and `Customizer` components have been deprecated in favor of `ThemeProvider`. (If you're using `Customizer` for purposes besides theming, please let us know.)
-
-### `[IN PREVIEW]` Composition utilities
-These "In Preview" utilities are meant for component authors to try out and give us feedback on creating new components like we did with the new Button component. Note that these APIs are subject to change as we learn and iterate with component authors.
-
-#### Customizability and component authoring
-* A set of composition utilities and guidance on how to build customizable components.
-* A set of utilities to help you provide contextual theme to components and retrieve the theme to build your own styles (a better alternative for `Customizer` and `Fabric`).
 
 ### Individual components: new features and breaking changes
 
 In addition to the larger features outlined above, we've made some smaller features additions and breaking changes in individual components. [See the migration guide for details.](Version-8%3A-Migration-guide#individual-components-new-features)
+
+## What's in preview
+
+### `[IN PREVIEW]` Improved Button
+
+As part of cleaning up the library, many of the components are being reworked. Each reworked component will be built out of a separate sub-package which will have its own versioning, allowing major releases of the suite package to further scope code changes to smaller units.
+
+The first reworked set of components is the buttons, which were overdue for cleanup. The new versions are available in the `@fluentui/react-button` package as a pre-release. They're not exported from `@fluentui/react` in version 8 since we're not yet ready to update all old Button references to the new one, but customers are welcome to migrate to the new Button and provide feedback before we release.
+
+Please see the [`@fluentui/react-button` package README](https://github.com/microsoft/fluentui/blob/master/packages/react-button/README.md) for details about improvements.
+
+*(Note: when the beta was announced, we planned to officially release the new buttons with version 8 and export them by default from `@fluentui/react`. However, it became apparent that a bit more time was needed to ensure that we're using the right patterns to provide a good foundation for building components moving forward.)*
+
+### `[IN PREVIEW]` Composition utilities
+These "In Preview" utilities are meant for component authors to try out and give us feedback on creating new components like we did with the new Button component. Note that these APIs are subject to change as we learn and iterate with component authors, so it's not recommended to use them in production yet.
+
+See the `@fluentui/react-compose` ["next" version readme](https://github.com/microsoft/fluentui/tree/master/packages/react-compose/src/next) for information about the latest version of the utilities.
+
+## Migration guide
+
+[See this page](Version-8%3A-Migration-guide#individual-components-new-features) for details on migrating to version 8, including a full list of breaking changes.
