@@ -1,0 +1,116 @@
+# Goals
+
+This article outlines the steps to follow to make a component that converges the existing components between Fabric and Northstar.
+
+- Has a defined upgrade path from the existing component in Fabric and Northstar
+- Well considered API that supports tokens, slots, and
+
+# Phase 1: Preparation
+
+## GitHub set up
+
+### GitHub Epic
+
+Create a GitHub Issue for your component, with the label `Type: Epic`. This will be used to track the convergence progress on this component.
+
+_[TODO link an issue template for component epic]_
+
+### Component package
+
+There should be a package in the fluentui repo for the component, named like `react-componentname` (e.g. [`react-button`](https://github.com/microsoft/fluentui/tree/master/packages/react-button)). If the package doesn't exist yet, you can create a new one.
+
+_[TODO add command for creating a new package]_
+
+Create a `next` folder inside the package for the converged component, to indicate that it is a work in progress.
+
+## Background Research
+
+Before writing the spec, you should make sure to do some research to figure out the requirements for this control, and help inform the API design and implementation.
+
+### Design Spec
+
+Make sure there's a specification for the visual and interaction design for this component. Work with designers to get the process started if not, so that the spec is done by the time you're ready to start implementing the component.
+
+### Existing Fabric and Northstar versions
+
+Compare the APIs of the Fabric/v7 and Northstar/v0 versions of the component, to see the list of features that the converged component needs to support.
+
+- [Fabric/v7 documentation](https://developer.microsoft.com/en-us/fluentui#/controls/web)
+- [Northstar/v0 documentation](https://fluentsite.z22.web.core.windows.net/)
+
+### Open UI Research
+
+The [Open UI](https://open-ui.org/) project is working on standardizing UI component names and structures, but it is still in the early stages. If the component you're converging doesn't already have a research page on Open UI, you should do a survey of other established UI platforms and contribute it Open UI to help with the standardization effort. This research will help inform the converged component's API, and help the Open UI effort to eventually create a standard for UI platforms.
+
+_[TODO describe the process for doing Open UI research]_
+
+### Find open issues on GitHub
+
+Search for open [GitHub issues](https://github.com/microsoft/fluentui/issues) related to this component, and link them in the Epic for the component.
+
+## Component Spec
+
+Write the spec in a file named `SPEC.md` in the component's folder. The spec should document your research above, and outline the proposed API, structure, and usage of the component.
+
+The spec should include the following:
+
+- Link to the GitHub epic issue
+- Relevant background research
+  - Details about what exists today in Fabric/v7 and Northstar/v0
+  - Link to the Open UI research
+  - Any relevant customer asks based on the open issues
+- The proposed API: the set of props, slots, and tokens for the component.
+  - Ideally you'd write the component's `.types.ts` file and use that directly as the API proposal.
+- A few examples of code using the component. These could take the form of what would eventually be in an example from the documentation.
+- A plan for migration from the v7 and v0 versions of the component.
+
+You can follow the template here:
+_[TODO create/link template for spec]_
+
+### Spec Review
+
+- Create a pull request that contains `SPEC.md` and `.types.ts` (if applicable).
+- Create a spec review meeting to walk through the spec, and include a link to the PR in the meeting invite.
+- The spec does not have to be final with all issues or open questions resolved before merging the first draft.
+  - If the open questions are large enough to warrant their own discussion, consider creating separate issues to track those open questions.
+
+# Phase 2: Implementation
+
+Once the first draft of the spec has been reviewed, you can get started on the implementation. This includes:
+
+- The implementation of the control itself. You can follow examples of other converged components for the structure of the implementation, such as:
+  - [Button](https://github.com/microsoft/fluentui/tree/master/packages/react-button/src/components/Button)
+  - [Avatar](https://github.com/microsoft/fluentui/tree/master/packages/react-avatar/src/components/Avatar)
+- Storybook stories in the react-examples package. You can get started by looking at existing storybook stories:
+  - [Button examples](https://github.com/microsoft/fluentui/tree/master/packages/react-examples/src/react-button/Button)
+  - [Avatar examples](https://github.com/microsoft/fluentui/tree/master/packages/react-examples/src/react-avatar/Avatar)
+- Conformance tests that the component's API meets the standards for FluentUI
+- Unit tests for the component's behavior
+- Snapshot tests to verify the component's DOM structure doesn't change unexpectedly
+- Visual regression (Screener) tests. For example:
+  - [Button VR tests](https://github.com/microsoft/fluentui/blob/master/apps/vr-tests/src/stories/Button.stories.tsx)
+- Documentation
+  - Documentation comments in code for all public APIs
+  - A `README.md` file in the component package
+  - Documentation page on the docsite (\* once the docsite is available)
+  - Initial migration guide from v7 and v0
+
+# Phase 3: Integration
+
+### Validation
+
+The converged component can't be considered fully complete until it is validated in a real product. Work with a partner team to make sure that they can use it in their product.
+
+### Migration guide
+
+Make sure the migration guide from v7 and v0 is complete. Also write codemods to automate the migration process whenever possible.
+
+### UI Builder
+
+Make sure the component is supported in the UI builder tool.
+
+_[TODO link to UI builder]_
+
+### Token Pipeline
+
+Make sure that the component's usage of tokens is compatible with the design tokens being delivered through the token pipeline.
