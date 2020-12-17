@@ -2,8 +2,14 @@
 
 This article outlines the steps to follow to make a component that converges the existing components between Fabric and Northstar.
 
-- Has a defined upgrade path from the existing component in Fabric and Northstar
-- Well considered API that supports tokens, slots, and
+Converging is more than just combining the implementations of the Fabric and Northstar components. We're also taking the opportunity to:
+
+- Clean up the API and align it with the APIs used for similar components across the industry.
+- Add support for FluentUI concepts:
+  - Composition - The basic logic of the component is separated from the styling so that a user can re-compose the component to create their own modified version of the component.
+  - Slots - Subelements of the component can be replaced by the user
+  - Tokens
+- Make sure there is a defined upgrade path from Fabric and Northstar to the converged component.
 
 # Phase 1: Preparation
 
