@@ -1,3 +1,6 @@
+# Table of Contents
+[jslone] Consider adding a table of contents
+
 # Goals
 
 This article outlines the steps to follow to make a component that converges the existing components between Fabric and Northstar.
@@ -27,7 +30,14 @@ There should be a package in the fluentui repo for the component, named like `re
 
 _[TODO add command for creating a new package]_
 
-Create a `next` folder inside the package for the converged component, to indicate that it is a work in progress.
+~Create a `next` folder inside the package for the converged component, to indicate that it is a work in progress.~\
+[jslone] No more `next` folders :tada: the new converged components should live in the root folder
+
+Make sure that the the README.md file is accurate and up to date for the component you are working on. Indicate the status as: 
+- WIP - Under active development not ready for use except in co-development situations
+- Experimental - Ready for close partners surface may undergo significant changes
+- Preview - Ready for public partners still a v0.x release surface may change between minors
+- Stable - Ready for production use. v1.0 release breaking changes will be part of major releases
 
 ## Background Research
 
@@ -35,13 +45,13 @@ Before writing the spec, you should make sure to do some research to figure out 
 
 ### Design Spec
 
-Make sure there's a specification for the visual and interaction design for this component. Work with designers to get the process started if not, so that the spec is done by the time you're ready to start implementing the component.
+Make sure there's a specification for the visual and interaction design for this component. Work with designers to get the process started if not, so that the spec is ready by the time you're ready to start implementing the component.
 
 ### Existing Fabric and Northstar versions
 
-Compare the APIs of the Fabric/v7 and Northstar/v0 versions of the component, to see the list of features that the converged component needs to support.
+Compare the APIs of the Fabric/v8 and Northstar/v0 versions of the component, to see the list of features that the converged component needs to support.
 
-- [Fabric/v7 documentation](https://developer.microsoft.com/en-us/fluentui#/controls/web)
+- [Fabric/v8 documentation](https://developer.microsoft.com/en-us/fluentui#/controls/web)
 - [Northstar/v0 documentation](https://fluentsite.z22.web.core.windows.net/)
 
 ### Open UI Research
@@ -52,7 +62,8 @@ _[TODO describe the process for doing Open UI research]_
 
 ### Find open issues on GitHub
 
-Search for open [GitHub issues](https://github.com/microsoft/fluentui/issues) related to this component, and link them in the Epic for the component.
+Search for open [GitHub issues](https://github.com/microsoft/fluentui/issues) related to this component, and link them in the Epic for the component.\
+[jslone] I was thinking we would create a separate issue to track current open issues. Like this: [tooltip open issues](https://github.com/microsoft/fluentui/issues?q=is%3Aissue+is%3Aopen+tooltip)
 
 ## Component Spec
 
