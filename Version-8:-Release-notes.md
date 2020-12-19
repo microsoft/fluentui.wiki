@@ -19,7 +19,8 @@ Highlights:
 * **[Theming improvements](#theming-changes)**: providing a unified way to apply and access themes
 * Enhancements and smaller breaking changes to individual components, including deprecated API surface removal -- see [migration guide](Version-8%3A-Migration-guide#individual-components-new-features) for details
 * **Previews** of what's up next:
-  *
+  * [Improved Button](#in-preview-improved-button) with smaller bundle size and better performance
+  * [Composition utilities](#in-preview-composition-utilities)
 
 *Note: "v8" here refers to "version 8," not the v8 JavaScript engine.*
 
