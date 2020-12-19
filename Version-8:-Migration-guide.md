@@ -231,7 +231,7 @@ For either controlled or uncontrolled `Rating`s, the current value is now access
 
 #### SpinButton
 
-Once [this PR](https://github.com/microsoft/fluentui/pull/15431) merges, `SpinButton` will (finally) have a standard `onChange` prop. This means you can easily use it as a controlled component without having to re-implement the default increment/decrement/validate handlers.
+`SpinButton` (finally) has a standard `onChange` prop. This means you can easily use it as a controlled component without having to re-implement the default increment/decrement/validate handlers.
 
 #### SwatchColorPicker
 
