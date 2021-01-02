@@ -31,3 +31,19 @@ As an open source project, features not tracked on this roadmap may be submitted
 - [ ] Verify version 8 beta with partners
 - [ ] Release version 8.0.0
 - [ ] Help internal partners upgrade
+
+## Q1 (Apr-Jun)
+### Component Convergence
+- Bring previously experimental components to preview phase
+- Next round of Fluent UI baseline components in experimental phase
+  - [ ] RadioGroup
+  - [ ] Tabs
+  - [ ] TextField (Form support)
+- Looking for contribution on the follow simpler components 🙏
+  - [ ] Checkbox
+  - [ ] Tooltip
+  - [ ] Toggle
+  - [ ] Spinner
+  - [ ] Slider
+  - [ ] Label
+
