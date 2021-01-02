@@ -6,7 +6,7 @@ As an open source project, features not tracked on this roadmap may be submitted
 |:-----------------------------------------|
 |Our roadmap provides insight into our current planning and is subject to change at any time based on new priorities, feature requests, or learnings. While we will do our best to maintain a stable roadmap, this document does not represent a firm commitment.|
 
-## Q1 (Jan-Mar)
+## Q1 (Jan-Mar) 2021
 ### Component Convergence
 - Initial round of Fluent UI baseline components in experimental phase
   - [ ] Button
@@ -32,7 +32,7 @@ As an open source project, features not tracked on this roadmap may be submitted
 - [ ] Release version 8.0.0
 - [ ] Help internal partners upgrade
 
-## Q2 (Apr-Jun)
+## Q2 (Apr-Jun) 2021
 ### Component Convergence
 - Bring previously experimental components to preview phase
 - Next round of Fluent UI baseline components in experimental phase
