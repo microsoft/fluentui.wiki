@@ -1,0 +1,34 @@
+# Fluent UI React roadmap
+This roadmap represents the currently planned work for Fluent UI React over the next 2 quarters. 
+
+As an open source project, features not tracked on this roadmap may be submitted by the community. If you are making a community contribution, you can submit a PR to this document to add your feature. To make a request for a feature to be added to this roadmap, please submit an [issue on github](https://). 
+
+| ⚠️ Subject to Change
+|:-----------------------------------------|
+|Our roadmap provides insight into our current planning and is subject to change at any time based on new priorities, feature requests, or learnings. While we will do our best to maintain a stable roadmap, this document does not represent a firm commitment.|
+
+## Q1 (Jan-Mar)
+### Component Convergence
+- Initial round of Fluent UI baseline components in experimental phase
+  - [ ] Button
+  - [ ] Separator
+  - [ ] Link
+  - [ ] Avatar
+  - [ ] Callout
+  - [ ] Text
+  - [ ] Menu
+  - [ ] Icon
+  - [ ] FocusZone
+  - [ ] Dropdown
+  - [ ] Image
+  - [ ] Badge
+  - [ ] Card
+  - [ ] OverflowSet (stretch)
+  - [ ] Stack (stretch)
+- Write up component model, share broadly
+- Write up styling approach, share broadly
+
+### Version 8 official release
+- [ ] Verify version 8 beta with partners
+- [ ] Release version 8.0.0
+- [ ] Help internal partners upgrade
