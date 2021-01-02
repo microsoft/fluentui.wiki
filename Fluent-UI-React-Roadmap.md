@@ -1,7 +1,7 @@
 # Fluent UI React roadmap
 This roadmap represents the currently planned work for Fluent UI React over the next 2 quarters. 
 
-As an open source project, features not tracked on this roadmap may be submitted by the community. If you are making a community contribution, you can submit a PR to this document to add your feature. To make a request for a feature to be added to this roadmap, please submit an [issue on github](https://). 
+As an open source project, features not tracked on this roadmap may be submitted by the community. To make a request for a feature to be added to this roadmap, please submit an [issue on github](https://github.com/microsoft/fluentui/issues/new/choose). 
 
 | ⚠️ Subject to Change
 |:-----------------------------------------|
