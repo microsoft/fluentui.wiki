@@ -32,7 +32,7 @@ As an open source project, features not tracked on this roadmap may be submitted
 - [ ] Release version 8.0.0
 - [ ] Help internal partners upgrade
 
-## Q1 (Apr-Jun)
+## Q2 (Apr-Jun)
 ### Component Convergence
 - Bring previously experimental components to preview phase
 - Next round of Fluent UI baseline components in experimental phase
