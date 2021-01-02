@@ -39,7 +39,7 @@ As an open source project, features not tracked on this roadmap may be submitted
   - [ ] RadioGroup
   - [ ] Tabs
   - [ ] TextField (Form support)
-- Looking for contribution on the follow simpler components 🙏
+- Looking for contribution on the following components 🙏
   - [ ] Checkbox
   - [ ] Tooltip
   - [ ] Toggle
