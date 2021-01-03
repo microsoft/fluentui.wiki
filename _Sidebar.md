@@ -27,6 +27,9 @@
 * [Overview](Reporting-Issues)
 * [Accessibility Troubleshooting](Accessibility-Troubleshooting)
 
+### Onboarding to the project
+* [Repro Structure - Fluent UI React](Fluent-UI-React-Repo-Structure)
+
 ### Contributing
 * [CLA](CLA)
 * [Overview](Contributing)
