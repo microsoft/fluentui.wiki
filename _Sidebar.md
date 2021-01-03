@@ -27,12 +27,10 @@
 * [Overview](Reporting-Issues)
 * [Accessibility Troubleshooting](Accessibility-Troubleshooting)
 
-### Onboarding to the project
-* [Repro Structure - Fluent UI React](Fluent-UI-React-Repo-Structure)
-
 ### Contributing
 * [CLA](CLA)
 * [Overview](Contributing)
+* [Repro Structure - Fluent UI React](Fluent-UI-React-Repo-Structure)
 * [Setup](Setup) (and development basics)
 * [Development workflow](Development-Workflow)
 * [Contributing to the `7.0` branch](Contributing-to-the-7.0-branch)
