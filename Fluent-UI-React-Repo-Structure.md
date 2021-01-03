@@ -1,0 +1,34 @@
+Our repository structure is an important topic to touch on as it is the gateway into contributing to our codebase. At the root level, there are general configuration files for the repository (such as package.json, prettier.config.js, tsconfig.json, yarn.lock, etc.) as well as a number of different folders, each with their own purpose as outlined below for the relevant ones:
+- `apps`: This folder contains a number of non-published packages used for internal purposes, such as tests and the website.
+- `packages`: This folder contains our published packages that cover everything from styling, theming and utilities to the components that make the Fluent UI React library.
+- `scripts`: This folder contains most of the scripts used for the inner loop build system and for the monorepo management.
+- `specs`: This folder includes a myriad of technical specs that lay the foundation on which a number of different components are built, although it is not being frequently updated as of now.
+- `typings`: This folder contains custom type definitions for custom global types and packages which don't have `@types` or included declaration files.
+
+# Information about relevant published packages
+
+Below is some information about some of the most relevant published packages, as they are where most of the work we do happens.
+
+Note: The repro structure and packages will change over time as we converge existing libraries. This is the reason for the current complexity with these packages. 
+
+First we have the packages that directly deal with the set of components we provide for consumption:
+- `@fluentui/react`: Exports the official finished components which we plan to support long-term or which we plan to provide good migration paths if major changes are made. This is a suite package that mostly re-exports components in other packages, however, a few components live here right now to avoid circular dependencies.
+- `@fluentui/react-internal`: This is a package that was split from the suite package solely to work around circular dependency issues. Most of the components that make up the suite package live here but it shouldn't be referenced directly outside of our repo.
+- `@fluentui/react-northstar` (under `packages/fluentui/react-northstar`): This package contains the set of components that is mainly consumed by the Teams web application. The set of packages under `packages/fluentui` contains utilities associated with these components.
+- `@fluentui/react-{component}`: This set of packages (with some exceptions outlined below) contain work on versions of the components that are expected to use our new compose and styling approaches that are expected to include the needs of both `react` and `react-northstar` variants in their design (we call these components "converged"). These packages are in varying states of active work and completeness.
+- `@fluentui/react-cards`, `@fluentui/react-checkbox`, `@fluentui/react-link`, `@fluentui/react-slider`, `@fluentui/react-tabs` and `@fluentui/react-toggle`: These packages by default export the non-converged version of their components which are then re-exported by the suite package. Some of them also contain a converged version of the components under a `src/next` folder. This is a point in time situation. Eventually, these packages will be updated to export new converged components as the root export. 
+- `@fluentui/react-focus`: This package is expected to include the associated components that have to deal with focus management. At the moment, the `FocusZone` component lives here and is re-exported by the suite package.
+
+Then we have those packages that, while not having components in them, are supporting on how we build them:
+- `@fluentui/merge-styles`: This package includes the inner workings of our existing styling solution used in most of the components in the suite package.
+- `@fluentui/make-styles`: This package contains explorations on newer styling solutions that are being experimented with to solve the problems that exist with today's styling solution.
+- `@fluentui/react-compose`: This package contains the composition utilities we are using to build the new set of converged components.
+- `@fluentui/style-utilities`: This package includes a number of styling helpers required by most Fluent UI React components.
+- `@fluentui/utilities`: This package includes a number of basic utility functions required by most Fluent UI React components.
+- `@fluentui/theme`: This package includes all the building blocks to create a theme to be consumed by Fluent UI React components.
+- `@fluentui/react-theme-provider`: This package includes all the necessary blocks to consume a theme in Fluent UI React components.
+
+The below packages are worth knowing about but are mostly not actively worked on by our team:
+- `@fluentui/react-charting`: This package has ongoing work but is owned and developed by a separate team. It does not follow most of the patterns that exist in the rest of the repo and we should consider splitting it out in the future.
+- `@fluentui/react-date-time`: This package contains components related to, as its name implies, date and time management. At the moment, the `Calendar` and `DatePicker` component live here and are re-exported by the suite package.
+- `@fluentui/react-experiments`: This is a legacy package that was used for developing experimental components and proofing out ideas. Some things in there are actively worked on or used by other teams while others have been abandoned.
