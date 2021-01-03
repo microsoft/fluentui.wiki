@@ -6,6 +6,10 @@ As an open source project, features not tracked on this roadmap may be submitted
 |:-----------------------------------------|
 |Our roadmap provides insight into our current planning and is subject to change at any time based on new priorities, feature requests, or learnings. While we will do our best to maintain a stable roadmap, this document does not represent a firm commitment.|
 
+| ❓ Got questions |
+|:------------------|
+|Post any questions or feedback on our Roadmap over on the [Q&A Discussions](https://github.com/microsoft/fluentui/discussions/categories/q-a)
+
 ## Q1 (Jan-Mar) 2021
 ### Component Convergence
 - Write up component model, share broadly for feedback
