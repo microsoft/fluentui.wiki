@@ -1,5 +1,6 @@
 ## Roadmap
 ~6-12 month outlook of high level work planned
+- See our current [Roadmap here](Fluent-UI-React-Roadmap)
 
 ## Objectives and Key Results (OKRs)
 Quarterly, we plan using OKRs
