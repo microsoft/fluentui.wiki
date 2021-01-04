@@ -15,6 +15,7 @@ As an open source project, features not tracked on this roadmap may be submitted
 - Write up component model, share broadly for feedback
 - Write up theming approach, share broadly for feedback
 - Write up styling approach, share broadly for feedback
+- Write up accessibility approach, share broadly for feedback
 - Initial round of Fluent UI baseline components in experimental phase
   - [ ] Button
   - [ ] Separator
