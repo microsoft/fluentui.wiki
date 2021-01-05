@@ -13,7 +13,6 @@
 * [Monthly Project Cycles](Fluent-UI-Project-Cycles)
 * [Development Process Overview](Fluent-UI-Dev-Process)
 
-
 ### Usage
 * [Setup (configuring your environment)](Setup)
 * Fluent UI React version 7/8
@@ -33,6 +32,7 @@
 * [Repro Structure - Fluent UI React](Fluent-UI-React-Repo-Structure)
 * [Setup](Setup) (and development basics)
 * [Development workflow](Development-Workflow)
+* [Component Convergence Guide](Component-Convergence-Guide)
 * [Contributing to the `7.0` branch](Contributing-to-the-7.0-branch)
 * [Legacy branches (5.0, 6.0)](Legacy-Branches)
   * [Cherry-picking to 6.0](Cherry-Picking-fixes-from-Fabric-7.0-to-6.0)
