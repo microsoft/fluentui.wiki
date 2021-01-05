@@ -18,7 +18,7 @@ yarn add @fluentui/utilities @fluentui/merge-styles @fluentui/react
 1. Create a `_document.js` file under your `pages` folder with the following content:
 ```tsx
 import * as React from 'react';
-import Document, { Head, Main, NextScript } from 'next/document';
+import Document, { Head, Html, Main, NextScript } from 'next/document';
 // Fluent UI React (Fabric) 7 or earlier
 import { Stylesheet, InjectionMode } from "@uifabric/merge-styles";
 import { resetIds } from "@uifabric/utilities";
@@ -48,7 +48,7 @@ export default class MyDocument extends Document {
 
   render() {
     return (
-      <html>
+      <Html>
         <Head>
           <style type="text/css" dangerouslySetInnerHTML={{__html: this.props.styleTags}} />
         </Head>
@@ -56,7 +56,7 @@ export default class MyDocument extends Document {
           <Main />
           <NextScript />
         </body>
-      </html>
+      </Html>
     );
   }
 }
