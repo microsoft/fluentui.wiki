@@ -1,5 +1,11 @@
 # Table of Contents
-[jslone] Consider adding a table of contents
+- [Goals](#goals)
+- [Phase 1: Preparation](#phase-1--preparation)
+  * [GitHub set up](#github-set-up)
+  * [Background Research](#background-research)
+  * [Component Spec](#component-spec)
+- [Phase 2: Implementation](#phase-2--implementation)
+- [Phase 3: Integration](#phase-3--integration)
 
 # Goals
 
@@ -30,9 +36,6 @@ There should be a package in the fluentui repo for the component, named like `re
 
 _[TODO add command for creating a new package]_
 
-~Create a `next` folder inside the package for the converged component, to indicate that it is a work in progress.~\
-[jslone] No more `next` folders :tada: the new converged components should live in the root folder
-
 Make sure that the the README.md file is accurate and up to date for the component you are working on. Indicate the status as: 
 - WIP - Under active development not ready for use except in co-development situations
 - Experimental - Ready for close partners surface may undergo significant changes
@@ -58,12 +61,12 @@ Compare the APIs of the Fabric/v8 and Northstar/v0 versions of the component, to
 
 The [Open UI](https://open-ui.org/) project is working on standardizing UI component names and structures, but it is still in the early stages. If the component you're converging doesn't already have a research page on Open UI, you should do a survey of other established UI platforms and contribute it Open UI to help with the standardization effort. This research will help inform the converged component's API, and help the Open UI effort to eventually create a standard for UI platforms.
 
-_[TODO describe the process for doing Open UI research]_
+_[TODO add more details about doing Open UI research]_
 
 ### Find open issues on GitHub
 
-Search for open [GitHub issues](https://github.com/microsoft/fluentui/issues) related to this component, and link them in the Epic for the component.\
-[jslone] I was thinking we would create a separate issue to track current open issues. Like this: [tooltip open issues](https://github.com/microsoft/fluentui/issues?q=is%3Aissue+is%3Aopen+tooltip)
+Create a query for open GitHub issues related to this component, and link it in the Epic issue for the component.
+For example, a query for Tooltip might be [`is:issue is:open tooltip`](https://github.com/microsoft/fluentui/issues?q=is%3Aissue+is%3Aopen+tooltip).
 
 ## Component Spec
 
