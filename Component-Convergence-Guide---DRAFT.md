@@ -1,1 +1,1 @@
-#REDIRECT [[Component Convergence Guide]]
+This page has moved to [[Component Convergence Guide]]
