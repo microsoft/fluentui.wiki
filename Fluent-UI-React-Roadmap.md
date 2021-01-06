@@ -45,6 +45,7 @@ As an open source project, features not tracked on this roadmap may be submitted
   - [ ] RadioGroup
   - [ ] Tabs
   - [ ] TextField (Form support)
+  - [ ] Dialog (stretch)
 - Looking for contribution on the following components 🙏
   - [ ] Checkbox
   - [ ] Tooltip
