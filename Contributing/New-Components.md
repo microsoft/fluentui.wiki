@@ -1,38 +1,40 @@
 # Contributing a new component to Fluent UI React
 
-**WARNING: As of Fluent UI React version 7/8, the general ideas on this page are still applicable, but the specific details may be out of date. Until we have a chance to fully update this page, please file a ["new component" issue](https://github.com/microsoft/fluentui/issues/new?template=new_component.md) or [feature request](https://github.com/microsoft/fluentui/issues/new?template=feature_request.md) with an overview of your idea or reach out to the team internally for current guidance.**
-
-Microsoft employees can contact us on Teams via [Fluent Community](https://teams.microsoft.com/l/team/19%3ab207e5bce1cf40f0bcfbc6a60b8a7682%40thread.skype/conversations?groupId=ffe264f2-14d0-48b5-9384-64f808b81294&tenantId=72f988bf-86f1-41af-91ab-2d7cd011db47) "Design" or "Fluent UI React (Web)" channels.
-
-## Components
 Our components are a collection of small, independent, general-purpose UI components intended to be reused throughout an application.
 
-### Contributing new components
-We have two main buckets for components, **Experimental** and **Fundamental**. These categories are created to notify Fluent UI users which components are expected to be fully supported and stable and which ones are likely to change drastically over a short period of time.
+## Questions to ask before starting to build a new component
 
-### Questions to ask before starting to build a new component
-
-#### Does the component already exist?
+### Does the component already exist?
 Before making the decision to design a new component, check to see if the pattern already exists within any current Microsoft design system including our Figma toolkit *(public link needed)*. Please feel free to open Github issues to clarify doubts.
 
 If you are a Microsoft employee please check the internal version of the Figma toolkit *(link needed)* or if you have more in depth questions regarding any Microsoft design system, please visit our internal Microsoft [Teams channel](https://teams.microsoft.com/l/channel/19%3ab743ef5589594c2e8a28b720003cb2ea%40thread.skype/Design?groupId=ffe264f2-14d0-48b5-9384-64f808b81294&tenantId=72f988bf-86f1-41af-91ab-2d7cd011db47).
 
-#### Is the proposed component a variant of an existing component?
+### Is the proposed component a variant of an existing component?
 If the new component pattern you are proposing already exists, but varies slightly, then please consider creating a variant of the component. For example, if you were to create a new button that does one new thing for our existing button then we would suggest creating a variant off the original button, but containing the one additional feature. The **Button** component is a good example of this. It has multiple variants like the **ActionButton**, **PrimaryButton**, **CommandBarButton** each of which is a very small component in itself. They all use the **BaseButton** for the core implementation but apply specific variations.
 
-#### Should it be a shared component?​
+### Should it be a shared component?​
 If it’s a new component request, does it add value at a broad level or is it a product-specific customization?​ Product-specific customizations should be stored in local product repos.
 
-#### Does this pattern contain Microsoft Intellectual Property?
+There are also certain components which should only be used in first-party Microsoft products and therefore are not appropriate to include in a public component library. A commonly requested example is the Microsoft 365 suite header/nav bar (containing the app switcher, settings, etc).
+
+### Does this pattern contain Microsoft Intellectual Property?
 If the new component contains Microsoft Intellectual Property, it should be considered Internal and therefore all discussions around the component should __only__ happen internally or within our [Fluent Design Teams channel](https://teams.microsoft.com/l/channel/19%3ab743ef5589594c2e8a28b720003cb2ea%40thread.skype/Design?groupId=ffe264f2-14d0-48b5-9384-64f808b81294&tenantId=72f988bf-86f1-41af-91ab-2d7cd011db47). If the component does not contain Microsoft Intellectual Property then this component can be discussed directly on GitHub in our [issues section](https://github.com/microsoft/fluentui/issues).
 
-### Create
-Create a new component pattern or leverage an existing component and create a variant. Use our Figma toolkit *(public link needed)* as a model for how we document component patterns in Fluent UI. ​We require that all components have detailed usage guidelines for developers and designers who want to integrate this pattern into their respective product/project. Component should be genericized before submission as much as possible leaving out product specific colors/customizations etc.
+---------------
 
-### Review and Socialize​
+## Component contribution process
+
+**WARNING: As of Fluent UI React version 7/8, the general ideas on the remainder of this page are still applicable, but the specific details may be out of date. Until we have a chance to fully update this page, please file a ["new component" issue](https://github.com/microsoft/fluentui/issues/new?template=new_component.md) or [feature request](https://github.com/microsoft/fluentui/issues/new?template=feature_request.md) with an overview of your idea or reach out to the team internally for current guidance.**
+
+Microsoft employees can contact us on Teams via [Fluent Community](https://teams.microsoft.com/l/team/19%3ab207e5bce1cf40f0bcfbc6a60b8a7682%40thread.skype/conversations?groupId=ffe264f2-14d0-48b5-9384-64f808b81294&tenantId=72f988bf-86f1-41af-91ab-2d7cd011db47) "Design" or "Fluent UI React (Web)" channels.
+
+### Create
+Create a new component pattern or leverage an existing component and create a variant. Use our Figma toolkit *(public link needed)* as a model for how we document component patterns in Fluent UI. ​We require that all components have detailed usage guidelines for developers and designers who want to integrate this pattern into their respective product/project. Component should be genericized before submission as much as possible leaving out product-specific colors/customizations/etc.
+
+### Review and socialize​
 Ask for design feedback within the Fluent UI community through our [FluentUI Design Teams channel](https://teams.microsoft.com/l/channel/19%3ab743ef5589594c2e8a28b720003cb2ea%40thread.skype/Design?groupId=ffe264f2-14d0-48b5-9384-64f808b81294&tenantId=72f988bf-86f1-41af-91ab-2d7cd011db47). Or, schedule review with the HVC product team for review. Socialize the component in Fluent UI community so other teams have visibility. ​You can also post an issue on GitHub outlining the component request as long as it doesn't contain any Microsoft Intellectual Property.
 
-### Design Implementation
+### Design implementation
 
 #### Request the component be added to our Fluent UI Figma toolkit.
 Submit Internal components to our [Fluent UI Design Teams channel](https://teams.microsoft.com/l/channel/19%3ab743ef5589594c2e8a28b720003cb2ea%40thread.skype/Design?groupId=ffe264f2-14d0-48b5-9384-64f808b81294&tenantId=72f988bf-86f1-41af-91ab-2d7cd011db47) so a designer on our team can update our toolkit. External components can be submitted via GitHub in our [issue tracking](https://github.com/microsoft/fluentui/issues) section.

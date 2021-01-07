@@ -6,12 +6,12 @@
 * [Contributing to the `7.0` branch](Contributing-to-the-7.0-branch)
 * [How to apply themes (version 7/8)](How-to-apply-theme-to-Fluent-UI-React-components)
 
-### Planning & Process
-* [Fluent UI React Roadmap](Fluent-UI-React-Roadmap)
+### Planning & process
+* [Fluent UI React roadmap](Fluent-UI-React-Roadmap)
 * [Quarterly OKRs](Fluent-UI-Objectives)
   * [Current - Q42020](Fluent-UI-React-OKRs-Q4-2020)
-* [Monthly Project Cycles](Fluent-UI-Project-Cycles)
-* [Development Process Overview](Fluent-UI-Dev-Process)
+* [Monthly project cycles](Fluent-UI-Project-Cycles)
+* [Planning and development process](Fluent-UI-Dev-Process) (for work by the core team)
 
 ### Usage
 * [Setup (configuring your environment)](Setup)
@@ -22,7 +22,7 @@
   * [Customizing fonts](Customizing-fonts)
   * [Server-side rendering and browserless testing](Server-side-rendering-and-browserless-testing)
 
-### Reporting Issues
+### Reporting issues
 * [Overview](Reporting-Issues)
 * [Accessibility Troubleshooting](Accessibility-Troubleshooting)
 
@@ -30,46 +30,48 @@
 * [CLA](CLA)
 * [Overview](Contributing)
 * [Repro Structure - Fluent UI React](Fluent-UI-React-Repo-Structure)
-* [Setup](Setup) (and development basics)
-* [Development workflow](Development-Workflow)
-* [Component Convergence Guide](Component-Convergence-Guide)
-* [Contributing to the `7.0` branch](Contributing-to-the-7.0-branch)
-* [Legacy branches (5.0, 6.0)](Legacy-Branches)
-  * [Cherry-picking to 6.0](Cherry-Picking-fixes-from-Fabric-7.0-to-6.0)
-* [Change files](Change-Files)
+* Development process
+  * [Setup](Setup) (and development basics)
+  * [Development workflow](Development-Workflow)
+  * [Build commands (master, 7.0)](Build-Commands)
+  * [Change files](Change-Files)
+* Contributing to previous versions
+  * [Contributing to the `7.0` branch](Contributing-to-the-7.0-branch)
+  * [Legacy branches (5.0, 6.0)](Legacy-Branches)
+    * [Cherry-picking to 6.0](Cherry-Picking-fixes-from-Fabric-7.0-to-6.0)
+  * [Build commands (5.0, 6.0 branches)](Build-Commands-(5.0,-6.0-Branches))
 * [API Extractor](API-Extractor)
-* [Build Commands (master, 7.0)](Build-Commands)
-  * [Build Command Changes](Build-Command-Changes) made in early 2020
-* [Build Commands (5.0, 6.0 Branches)](Build-Commands-(5.0,-6.0-Branches))
+* [Build command changes](Build-Command-Changes) made in early 2020
 
-### Coding Guidelines
-* [Coding Style](Coding-Style)
-* [React Guidelines](React-Guidelines)
-* [TypeScript Guidelines](TypeScript-Guidelines)
+### Coding guidelines
+* [Coding style](Coding-Style)
+* [React guidelines](React-Guidelines)
+* [TypeScript guidelines](TypeScript-Guidelines)
 
-### Creating New Components
-* [Creating a Component](New-Components)
-* [Styling](Component-Styling)
+### Component creation and convergence
+* [Component convergence guide](Component-Convergence-Guide)
+* [Creating a component](New-Components)
 * [Testing](Testing)
 * [Theming](Theming)
 * [Documenting](API-Documentation)
+* [Styling (old approach)](Component-Styling)
 
-### Best Practices
+### Best practices
 * [Performance](Performance)
 * [Accessibility](Accessibility)
-* [Advanced Usage](Advanced-Usage)
-* [Component Design](Component-Design)
-* [Component Usage](Component-Usage)
-* [Deprecation Guidelines](Deprecation-Guidelines)
+* [Advanced usage](Advanced-Usage)
+* [Component design](Component-Design)
+* [Component usage](Component-Usage)
+* [Deprecation guidelines](Deprecation-Guidelines)
 
 ### References
 * [FAQ](FAQ)
-* [Browser Support](Browser-Support)
+* [Browser support](Browser-Support)
 * [mergeStyles reference](https://github.com/microsoft/fluentui/blob/master/packages/merge-styles/README.md)
-* [Perf Testing](Perf-Testing)
-* [Layer & Portals](Layer-&-Portals)
+* [Perf testing](Perf-Testing)
+* [Layer & portals](Layer-&-Portals)
 * [Migration from 4.x to 5.x](Fabric5)
 * [Fabric 7.0 release notes](Fabric-7)
 
-### Useful Tools
+### Useful tools
 * [Advanced auto-merge commands](Advanced-auto-merge)
