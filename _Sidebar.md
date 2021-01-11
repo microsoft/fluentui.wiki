@@ -29,7 +29,7 @@
 ### Contributing
 * [CLA](CLA)
 * [Overview](Contributing)
-* [Repro Structure - Fluent UI React](Fluent-UI-React-Repo-Structure)
+* [Repo Structure - Fluent UI React](Fluent-UI-React-Repo-Structure)
 * Development process
   * [Setup](Setup) (and development basics)
   * [Development workflow](Development-Workflow)
