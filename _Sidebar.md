@@ -33,6 +33,7 @@
 * Development process
   * [Setup](Setup) (and development basics)
   * [Development workflow](Development-Workflow)
+  * [Using local (unpublished) version of the lib with a local React app](https://github.com/microsoft/fluentui/wiki/Using-local-(unpublished)-version-of-the-lib-with-a-local-React-app)
   * [Build commands (master, 7.0)](Build-Commands)
   * [Change files](Change-Files)
 * Contributing to previous versions
