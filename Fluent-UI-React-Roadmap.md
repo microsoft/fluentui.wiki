@@ -26,10 +26,8 @@ As an open source project, features not tracked on this roadmap may be submitted
   - [ ] Menu
   - [ ] Icon
   - [ ] FocusZone
-  - [ ] Dropdown
   - [ ] Image
   - [ ] Badge
-  - [ ] Card
   - [ ] OverflowSet (stretch)
   - [ ] Stack (stretch)
 
