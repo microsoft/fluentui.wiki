@@ -27,7 +27,7 @@ Converging is more than just combining the implementations of the Fabric and Nor
 ### GitHub Epic
 
 Create a GitHub Issue for your component, with the label `Type: Epic`. This will be used to track the convergence progress on this component. This should be the source of truth and most up to date information on convergence status **please keep this up to date as you make progress**.
-- Issue Template: [Create new Convergence Epic Issue](https://github.com/microsoft/fluentui/issues/new?title=%5BComponentName%5D%20Convergence&body=%23%20Preparation%3A%0A-%20%5B%20%5D%20Open%20UI%20Research%20complete%0A%20%20-%20%5Blink%20to%20https%3A%2F%2Fopen-ui.org%2F%5D%0A-%20%5B%20%5D%20Comparison%20on%20v7%20and%20v0%20complete%0A%20%20-%20%5Blink%20to%20issue%5D%0A-%20%5B%20%5D%20Gather%20open%20GitHub%20issues%20related%20to%20component%20in%20epic%20issue%0A%20%20-%20%5Blink%20to%20issue%5D%0A-%20%5B%20%5D%20react-%2A%20package%20scaffolded%0A%20%20-%20%5Blink%20to%20package%5D%0A-%20%5B%20%5D%20Component%20Spec%20authored%20and%20reviewed%0A%20%20-%20%5Blink%20to%20spec%20in%20component%20package%5D%0A-%20%5B%20%5D%20%2A%2ADeliverable%3A%2A%2A%20Reviewed%20component%20spec%20%0A%0A%23%20Implementation%0A%5Blink%20to%20react-%2A%20package%20folder%5D%0A-%20%5B%20%5D%20Implement%20component%0A-%20%5B%20%5D%20Add%20storybook%20stories%0A-%20%5B%20%5D%20Add%20tests%20-%20Conformance%2C%20Unit%2C%20and%20VR%0A-%20%5B%20%5D%20Write%20README.md%20covering%20basic%20usage%0A-%20%5B%20%5D%20Write%20initial%20MIGRATION.md%20guide%20%28include%20v7%20and%20v0%29%0A-%20%5B%20%5D%20%2A%2ADeliverable%3A%2A%2A%20Experimental%20component%20ready%20for%20partner%20use%0A%0A%23%20Validation%0A-%20%5B%20%5D%20Add%20and%20validate%20in%20UI%20Builder%0A-%20%5B%20%5D%20Add%20and%20validate%20in%20docs%20site%0A-%20%5B%20%5D%20Validate%20with%20token%20pipeline%0A-%20%5B%20%5D%20Validate%20in%20product%0A-%20%5B%20%5D%20Finalize%20migration%20guide%0A%20%20-%20%5B%20%5D%20Author%20codemods%20%0A-%20%5B%20%5D%20%2A%2ADeliverable%3A%2A%2A%20Preview%20component%20ready%20for%20broader%2F3rd%20party%20use&labels=Type:%20Epic)
+- Issue Template: [Create new Convergence Epic Issue](https://github.com/microsoft/fluentui/issues/new?title=%5BComponentName%5D%20Convergence&body=%23%20Preparation%3A%0A-%20%5B%20%5D%20Open%20UI%20Research%20complete%0A%20%20-%20%5Blink%20to%20https%3A%2F%2Fopen-ui.org%2F%5D%0A-%20%5B%20%5D%20Comparison%20on%20v8%20and%20v0%20complete%0A%20%20-%20%5Blink%20to%20issue%5D%0A-%20%5B%20%5D%20Gather%20open%20GitHub%20issues%20related%20to%20component%20in%20epic%20issue%0A%20%20-%20%5Blink%20to%20issue%5D%0A-%20%5B%20%5D%20react-%2A%20package%20scaffolded%0A%20%20-%20%5Blink%20to%20package%5D%0A-%20%5B%20%5D%20Component%20Spec%20authored%20and%20reviewed%0A%20%20-%20%5Blink%20to%20spec%20in%20component%20package%5D%0A-%20%5B%20%5D%20%2A%2ADeliverable%3A%2A%2A%20Reviewed%20component%20spec%20%0A%0A%23%20Implementation%0A%5Blink%20to%20react-%2A%20package%20folder%5D%0A-%20%5B%20%5D%20Implement%20component%0A-%20%5B%20%5D%20Add%20storybook%20stories%0A-%20%5B%20%5D%20Add%20tests%20-%20Conformance%2C%20Unit%2C%20and%20VR%0A-%20%5B%20%5D%20Write%20README.md%20covering%20basic%20usage%0A-%20%5B%20%5D%20Write%20initial%20MIGRATION.md%20guide%20%28include%20v8%20and%20v0%29%0A-%20%5B%20%5D%20%2A%2ADeliverable%3A%2A%2A%20Experimental%20component%20ready%20for%20partner%20use%0A%0A%23%20Validation%0A-%20%5B%20%5D%20Add%20and%20validate%20in%20UI%20Builder%0A-%20%5B%20%5D%20Add%20and%20validate%20in%20docs%20site%0A-%20%5B%20%5D%20Validate%20with%20token%20pipeline%0A-%20%5B%20%5D%20Validate%20in%20product%0A-%20%5B%20%5D%20Finalize%20migration%20guide%0A%20%20-%20%5B%20%5D%20Author%20codemods%20%0A-%20%5B%20%5D%20%2A%2ADeliverable%3A%2A%2A%20Preview%20component%20ready%20for%20broader%2F3rd%20party%20use&labels=Type:%20Epic)
 - Example Issue: [Separator Convergence #15759](https://github.com/microsoft/fluentui/issues/15759)
 
 ### Component package
@@ -79,13 +79,13 @@ The spec should include the following:
 
 - Link to the GitHub epic issue
 - Relevant background research
-  - Details about what exists today in Fabric/v7 and Northstar/v0
+  - Details about what exists today in Fabric/v8 and Northstar/v0
   - Link to the Open UI research
   - Any relevant customer asks based on the open issues
 - The proposed API: the set of props, slots, and tokens for the component.
   - Ideally you'd write the component's `.types.ts` file and use that directly as the API proposal.
 - A few examples of code using the component. These could take the form of what would eventually be in an example from the documentation.
-- A plan for migration from the v7 and v0 versions of the component.
+- A plan for migration from the v8 and v0 versions of the component.
 
 ### Spec Review
 
@@ -123,7 +123,7 @@ Once the first draft of the spec has been reviewed, you can get started on the i
   - Documentation comments in code for all public APIs
   - A `README.md` file in the component package
   - Documentation page on the docsite (\* once the docsite is available)
-  - Initial migration guide from v7 and v0
+  - Initial migration guide from v8 and v0
 
 # Phase 3: Integration
 
@@ -133,7 +133,7 @@ The converged component can't be considered fully complete until it is validated
 
 ### Migration guide
 
-Make sure the migration guide from v7 and v0 is complete. Also write codemods to automate the migration process whenever possible.
+Make sure the migration guide from v8 and v0 is complete. Also write codemods to automate the migration process whenever possible.
 
 ### UI Builder
 
