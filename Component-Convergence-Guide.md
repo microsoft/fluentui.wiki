@@ -73,6 +73,8 @@ For example, a query for Tooltip might be [`is:issue is:open tooltip`](https://g
 
 Write the spec in a file named `SPEC.md` in the component's folder. The spec should document your research above, and outline the proposed API, structure, and usage of the component.
 
+You can start with the [Spec Template](Spec-Template).
+
 The spec should include the following:
 
 - Link to the GitHub epic issue
@@ -84,9 +86,6 @@ The spec should include the following:
   - Ideally you'd write the component's `.types.ts` file and use that directly as the API proposal.
 - A few examples of code using the component. These could take the form of what would eventually be in an example from the documentation.
 - A plan for migration from the v7 and v0 versions of the component.
-
-You can follow the template here:
-_[TODO create/link template for spec]_
 
 ### Spec Review
 
