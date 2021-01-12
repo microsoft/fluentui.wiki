@@ -89,8 +89,18 @@ The spec should include the following:
 
 ### Spec Review
 
+The reviewers will help to double check the spec, and the API is consistent with other Fluent UI controls. The review is _not_ intended to check every aspect of the design to ensure that the control works for all use cases--you are still accountable to create a high quality design for the control.
+
+To get a review started:
 - Create a pull request that contains `SPEC.md` and `.types.ts` (if applicable).
+  - If you have any open questions, call them out with a comment on the PR.
+  - Assign all of the core spec reviewers. Your PR should get signed off by at least one of these reviewers to be considered complete:
+    - Levi (levithomason)
+    - Shift (layershifter)
+    - Ben (behowell)
+    - David (dzearing)
 - Create a spec review meeting to walk through the spec, and include a link to the PR in the meeting invite.
+  - If you have access to the Fluent UI Internal Teams channel, post a link to the spec in the Convergence channel so people know to look at the spec. At-mention the reviewers to ensure it's on their radar.
 - The spec does not have to be final with all issues or open questions resolved before merging the first draft.
   - If the open questions are large enough to warrant their own discussion, consider creating separate issues to track those open questions.
 
