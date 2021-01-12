@@ -98,10 +98,11 @@ To get a review started:
   - If you have any open questions, call them out with a comment on the PR.
   - Assign all of the core spec reviewers. Your PR should get signed off by at least one of these reviewers to be considered complete:
     - Levi (levithomason)
-    - Shift (layershifter)
+    - Miro (miroslavstastny)
     - Ben (behowell)
     - David (dzearing)
-- Create a spec review meeting to walk through the spec, and include a link to the PR in the meeting invite.
+  - Anyone can provide input or feedback on Specs
+- If needed, create a spec review meeting or use Spec Review - Office Hours to walk through the spec, and include a link to the PR in the meeting invite.
   - If you have access to the Fluent UI Internal Teams channel, post a link to the spec in the Convergence channel so people know to look at the spec. At-mention the reviewers to ensure it's on their radar.
 - The spec does not have to be final with all issues or open questions resolved before merging the first draft.
   - If the open questions are large enough to warrant their own discussion, consider creating separate issues to track those open questions.
