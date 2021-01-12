@@ -19,7 +19,7 @@ _Describe visual or functional variants of this control, if applicable. For exam
 _List the **Props** and **Slots** proposed for the component. Ideally this would just be a link to the component's `.types.ts` file_
 
 ## Structure
-  - _**Public**
+  - _**Public**_
   - _**Internal**_
   - _**DOM** - how the component will be rendered as HTML elements_
 
