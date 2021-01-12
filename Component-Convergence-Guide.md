@@ -69,6 +69,8 @@ Creating or updating an Open UI component research page is especially useful as 
 Create a query for open GitHub issues related to this component, and link it in the Epic issue for the component.
 For example, a query for Tooltip might be [`is:issue is:open tooltip`](https://github.com/microsoft/fluentui/issues?q=is%3Aissue+is%3Aopen+tooltip).
 
+- Here's an example issue: [☂ Tooltip: open issues to resolve in converged approach #15102](https://github.com/microsoft/fluentui/issues/15102)
+
 ## Component Spec
 
 Write the spec in a file named `SPEC.md` in the component's folder. The spec should document your research above, and outline the proposed API, structure, and usage of the component.
