@@ -38,6 +38,8 @@ _Explain how the component will behave in use, including:_
       - _Screen readers_
 
 ## Accessibility
+Base accessibility information is included in the design document. After the spec is filled and review, outcomes from it need to be communicated to design and incorporated in the design document.
+
 * Decide whether to use **native element** or folow **ARIA** and provide reasons
 * Identify the **[ARIA](https://www.w3.org/TR/wai-aria-practices-1.2/) pattern** and, if the component is listed there, follow its specification as possible.
 * Identify accessibility **variants**, the `role` ([ARIA roles](https://www.w3.org/TR/wai-aria-1.1/#role_definitions)) of the component, its `slots` and `aria-*` props.
