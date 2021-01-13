@@ -35,6 +35,7 @@ _Explain how the component will behave in use, including:_
       - _Keyboard_
       - _Cursor_
       - _Touch_
+      - _Screen readers_
 
 ## Accessibility
 * Decide whether to use **native element** or folow **ARIA** and provide reasons
