@@ -52,10 +52,20 @@ Make sure there's a specification for the visual and interaction design for this
 
 ### Existing Fabric and Northstar versions
 
-Compare the APIs of the Fabric/v8 and Northstar/v0 versions of the component, to see the list of features that the converged component needs to support.
+The Goal here is to identify important functionality/props that we should carry forward and record this comparison in an GitHub issue. It's also generally valuable as the component author that you take a deep look at what is already there are understand it.\
+We do this by looking at three areas:
 
+#### 1. Documentation
 - [Fabric/v8 documentation](https://developer.microsoft.com/en-us/fluentui#/controls/web)
 - [Northstar/v0 documentation](https://fluentsite.z22.web.core.windows.net/)
+
+#### 2. Implementations
+- [Fabric/v8 components /react-internal/src/components](https://github.com/microsoft/fluentui/tree/master/packages/react-internal/src/components) - Note there are some independent packages as well
+- [Northstar/v0 components /fluentui/react-northstar/src/components](https://github.com/microsoft/fluentui/tree/master/packages/fluentui/react-northstar/src/components)
+
+#### 3. Isssues
+Create a query for open GitHub issues related to this component, link notable ones that we should address in the converged component
+- Example search: [`is:issue is:open tooltip`](https://github.com/microsoft/fluentui/issues?q=is%3Aissue+is%3Aopen+tooltip)
 
 ### Open UI Research
 
