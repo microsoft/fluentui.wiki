@@ -39,26 +39,26 @@ Example usage of `componentRef` to access the `ITextField` interface:
 
 ```tsx
 const FooFunc: React.FunctionComponent = () => {
-  const textField = React.useRef<ITextField>();
+  const textField = React.useRef<ITextField>(null);
 
   React.useEffect(() => {
-    textField.current.focus();
-    console.log(textField.current.value);
+    textField.current?.focus();
+    console.log(textField.current?.value);
   }, []);
 
   return <TextField componentRef={textField} />;
 }
 
 class FooClass extends React.Component {
-  private _textField = React.createRef<ITextField>();
+  private _textField = React.createRef<ITextField>(null);
 
   public render() {
     return <TextField componentRef={this._textField} />;
   }
 
   public componentDidMount() {
-    this._textField.current.focus();
-    console.log(this._textField.current.value);
+    this._textField.current?.focus();
+    console.log(this._textField.current?.value);
   }
 }
 ```
