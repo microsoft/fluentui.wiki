@@ -1,6 +1,17 @@
-By default, the Fluent UI icons are not added to your bundle, in order to save bytes for scenarios where you don't care about icons, or you only care about a subset.
+- [Font-based icons](#font-based-icons)
+  - [Alternative CDN options](#alternative-cdn-options)
+  - [Creating an icon subset](#creating-an-icon-subset)
+  - [What does `initializeIcons` do?](#what-does-initializeicons-do)
+  - [Registering custom icons](#registering-custom-icons)
+  - [Disabling warnings](#disabling-warnings)
+    - [Test scenarios](#test-scenarios)
+    - [Library icon registration](#library-icon-registration)
 
-To make them available, you may initialize them as such:
+## Font-based icons
+
+By default, the font-based Fluent UI icons are not added to your bundle or loaded on the page, in order to save bytes for scenarios where you don't care about icons, or you only care about a subset.
+
+To make the icons available, you may initialize them as follows. Note that `initializeIcons()` should only be called **once per app** and must be called **before** rendering any components. This is typically done in the app's top-level file just before the main `ReactDOM.render()` call.
 
 ```tsx
 // Also available from @uifabric/icons (7 and earlier) and @fluentui/font-icons-mdl2 (8+)
@@ -70,11 +81,11 @@ registerIcons({
 });
 ```
 
-## Disabling generated warnings
+### Disabling warnings
 
 When icons are rendered using the `Icon` component, but have not yet been registered, you will see console errors indicating so. In most cases, this can be addressed by registering the icons. But there are 2 cases, where this isn't desirable:
 
-### Test scenarios
+#### Test scenarios
 
 In test scenarios, you may want to simply disable the warnings and avoid registering icons. To do this:
 
@@ -87,7 +98,7 @@ setIconOptions({
 });
 ```
 
-### Library icon registration
+#### Library icon registration
 
 If your code is running in an environment where icons may have already been registered, you may need to disable the warnings. (By default, registering the same icon twice will ignore subsequent registrations.) To initialize icons and avoid duplication warnings, pass options into `initializeIcons`:
 
