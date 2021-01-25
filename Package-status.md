@@ -1,0 +1,1 @@
+Placeholder page for explaining the status badges that will be added to our package readmes.
