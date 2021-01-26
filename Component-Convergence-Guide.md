@@ -63,7 +63,7 @@ We do this by looking at three areas:
 - [Fabric/v8 components /react-internal/src/components](https://github.com/microsoft/fluentui/tree/master/packages/react-internal/src/components) - Note there are some independent packages as well
 - [Northstar/v0 components /fluentui/react-northstar/src/components](https://github.com/microsoft/fluentui/tree/master/packages/fluentui/react-northstar/src/components)
 
-#### 3. Isssues
+#### 3. Issues
 Create a query for open GitHub issues related to this component, link notable ones that we should address in the converged component
 - Example search: [`is:issue is:open tooltip`](https://github.com/microsoft/fluentui/issues?q=is%3Aissue+is%3Aopen+tooltip)
 
