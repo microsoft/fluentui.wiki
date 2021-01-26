@@ -1,7 +1,7 @@
 
-## Need for Change files
+## Need for change files
 
-When we publish new releases, we need to know what major, minor or patch changes have gone into the build. For that reason, every developer should add a change file with their checkin using the `yarn change` (Fabric 6: `npm run change`) command.
+When we publish new releases, we need to know what major, minor or patch changes have gone into the build. For that reason, every developer should add a change file with their check-in using the `yarn change` command.
 
 ## Writing a change description
 
@@ -13,17 +13,23 @@ Our builds are qualified using the [Semver](https://semver.org/) notation. Pleas
 
 ### Patch
 
-Any change that is fully backward compatible and does not have an API change should qualify as a **patch** level change. Most code bug fixes qualify as a **patch**.
+Any change that is fully backward-compatible and does not have an API change should qualify as a **patch** level change. Most code bug fixes qualify as a **patch**.
 
 ### Minor
 
-Following changes should require a **minor** build number change
+Minor changes introduce new functionality or APIs, in such a way that using the newly added thing is entirely optional for consumers. The following are examples of **minor** changes:
 
-- Any API change should qualify as at least as a **minor** change. When you add a new API in a backward compatible manner. i.e. Use of the new API is optional.
+- Any API change which is backward-compatible, i.e. use of the new API is optional. (Common example: a new optional prop or parameter.)
 
-- When you add new functionality that is backward compatible.
+- Adding new functionality that is backward-compatible.
 
-- A new component should qualify as a **minor** change because it is fully backward compatible. In case, you made breaking changes to other generic APIs that are used by developers and can break them.
+- Adding a new component.
+
+### Prerelease (special case)
+
+When making changes to a package which is currently using a beta (or other prerelease) version number, you may see only **prerelease** and none as options for `yarn change`, instead of patch or minor.
+
+In this special case, choose **prerelease** for any change that would normally be **patch** or **minor**.
 
 ### None
 
@@ -31,10 +37,10 @@ If your change doesn't affect any files that will be published, choose **none**.
 
 ### Major
 
-Any changes that are not backward compatible should be qualified as **major** changes.
+Any changes that are not backward-compatible are **major** changes.
 
 - Any breaking API changes. i.e. API deletions, mandatory new APIs, API renames.
 
-- Addition or removal of functionality in a non backward compatible way.
+- Addition or removal of functionality in a non backward-compatible way.
 
 Major changes are **generally not allowed** except when preparing for a major release.
