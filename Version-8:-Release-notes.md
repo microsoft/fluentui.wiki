@@ -74,7 +74,7 @@ Main points:
 
 We know that the number of possible theming approaches and lack of clear guidance has been confusing to Fabric/Fluent UI React users in the past, so for version 8 we've added `ThemeProvider` as a unified approach to applying and accessing themes.
 
-Please see [this wiki page](How-to-apply-theme-to-Fluent-UI-React-components) and/or the [`@fluentui/react-theme-provider` package README](https://github.com/microsoft/fluentui/blob/master/packages/react-theme-provider/README.md) for details about usage and migration.
+Please see [this wiki page](How-to-apply-theme-to-Fluent-UI-React-components) and/or the [ThemeProvider README](https://github.com/microsoft/fluentui/blob/master/packages/react-internal/src/utilities/ThemeProvider/README.md) for details about usage and migration.
 
 The `Fabric` and `Customizer` components have been deprecated in favor of `ThemeProvider`. (If you're using `Customizer` for purposes besides theming, please let us know.)
 
