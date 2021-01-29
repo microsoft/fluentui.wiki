@@ -31,7 +31,7 @@ Then we have those packages that, while not having components in them, are suppo
 - `@fluentui/style-utilities`: This package includes a number of styling helpers required by most Fluent UI React components.
 - `@fluentui/utilities`: This package includes a number of basic utility functions required by most Fluent UI React components.
 - `@fluentui/theme`: This package includes all the building blocks to create a theme to be consumed by Fluent UI React components.
-- `@fluentui/react-theme-provider`: This package includes all the necessary blocks to consume a theme in Fluent UI React components.
+- `@fluentui/react-theme-provider`: This package includes utilities to apply/access theme for converged components (components in `@fluentui/react-{component}`).
 
 The below packages are worth knowing about but are mostly not actively worked on by our team:
 - `@fluentui/react-charting`: This package has ongoing work but is owned and developed by a separate team. It does not follow most of the patterns that exist in the rest of the repo and we should consider splitting it out in the future.
