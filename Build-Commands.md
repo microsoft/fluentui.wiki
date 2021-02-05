@@ -28,9 +28,7 @@ Many of the repo-wide commands internally use the Lage task runner and support i
 |[`yarn start`](#yarn-start-repo)|Start demo site and inner development loop for `@fluentui/react`|
 |[`yarn build`](#yarn-build)|Run a build on all packages *(supports `--to`)*|
 |[`yarn build:min`](#yarn-buildmin)|Build only up to `@fluentui/react` and `@fluentui/react-northstar`|
-|`yarn build:prod`|Runs a production build on all packages *(supports `--to`)*|
 |[`yarn buildci`](#yarn-buildci)|Runs build, lint, and test *(supports `--to`)*. To also bundle, run `yarn bundle` separately.<br/>**This command approximates CI build steps and is useful for validating your changes locally** |
-|`yarn buildci:prod`|Runs production versions of build, lint, test and bundle|
 |[`yarn buildto`](#yarn-build-and-yarn-buildto)|Run a build up to a certain package *(alias of `yarn build --to package-name`)*|
 |`yarn bundle`|Runs `yarn bundle` (builds webpack bundles) in all packages *(supports `--to`)*|
 |`yarn clean`|Cleans package build output *(supports `--to`)*|
