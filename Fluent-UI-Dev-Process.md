@@ -31,7 +31,7 @@ At the beginning of the month we:
 
 ## Weekly project updates
 Every week we:
-- Go through each project in the current Milestone
+- Go through each project in the current [Milestone](https://github.com/microsoft/fluentui/milestones)
 - Discuss updates for each open Project Proposal
    - Bonus points for entering your updates in the issue comment ahead of time!
 - Briefly cover bugs tracked in the Milestone
