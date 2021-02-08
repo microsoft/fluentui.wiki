@@ -20,6 +20,22 @@ Monthly, we execute on a project cycle.
         - Proposals for next cycle are written
 - Each week the whole team syncs on progress
 
+## Starting a project cycle:
+At the beginning of the month we:
+- Review proposals from the last month
+   - Close out the ones that are complete
+   - Review whether or not we hit our goals we set for the month
+- Determine the projects we'll work in upcoming month
+   - If the project will span months, set the goal for this month
+- Add any bugs that we plan to fix to the milestone
+
+## Weekly project updates
+Every week we:
+- Go through each project in the current Milestone
+- Discuss updates for each open Project Proposal
+   - Bonus points for entering your updates in the issue comment ahead of time!
+- Briefly cover bugs tracked in the Milestone
+
 ## What is a project proposal?
 Properties of well shaped projects:
 From: [Principles of Shaping](https://basecamp.com/shapeup/1.1-chapter-02#property-1-its-rough)
