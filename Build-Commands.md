@@ -137,7 +137,7 @@ Note that **you must build before running this command**. So some common workflo
 
     # Common specific example: update normal and example snapshots
     yarn buildto react-examples
-    yarn workspace @fluentui/react-internal update-snapshots
+    yarn workspace @fluentui/react update-snapshots
     yarn workspace @fluentui/react-examples update-snapshots
     ```
 

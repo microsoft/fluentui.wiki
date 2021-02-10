@@ -76,8 +76,8 @@ We do this by looking at three areas:
 
 #### 2. Implementations
 
-- [Fabric/v8 components /react-internal/src/components](https://github.com/microsoft/fluentui/tree/master/packages/react-internal/src/components) - Note there are some independent packages as well
-- [Northstar/v0 components /fluentui/react-northstar/src/components](https://github.com/microsoft/fluentui/tree/master/packages/fluentui/react-northstar/src/components)
+- [Fabric/v8 Fabric components: `packages/react/src/components`](https://github.com/microsoft/fluentui/tree/master/packages/react/src/components) - Note there are some independent packages as well
+- [Northstar/v0 components: `packages/fluentui/react-northstar/src/components`](https://github.com/microsoft/fluentui/tree/master/packages/fluentui/react-northstar/src/components)
 
 #### 3. Issues
 

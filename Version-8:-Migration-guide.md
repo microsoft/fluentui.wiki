@@ -51,11 +51,9 @@ As the Fabric brand has evolved to Fluent UI, we've renamed our main package fro
 
 As of version 8, the `office-ui-fabric-react` package has been discontinued in favor of `@fluentui/react`.
 
-In addition to this rename, most components have been moved to either a new **internal use only** package `@fluentui/react-internal`, or to individual component packages. This means **deep path imports will no longer work.** We've added root-level export files for most things that were intended to be part of the public API, but if anything is missing, please file an issue.
-
-Note that directly importing from the `@fluentui/react-internal` package (the root or any file within it) is **not supported**, and the structure of this package may change at any time. Importing from individual component packages or `@fluentui/react` top-level files is fine.
-
 #### Deep imports: what are they, why are they bad?
+
+> Update: Although deep imports won't create as much of an immediate issue now that we've reverted the `@fluentui/react-internal` addition from the original beta and moved most files back to their original locations ([details here](https://github.com/microsoft/fluentui/issues/12770#issuecomment-776389207)), we still **highly recommend** removing deep imports! This should be easier now since recent versions of 7 and 8-beta fixed the majority of exports that were missing from the package root.
 
 Some partners have deep imports into the current Fabric package; for example:
 
@@ -199,7 +197,7 @@ If you have components which use our converted function components, certain test
 
 We know that the number of possible theming approaches and lack of clear guidance has been confusing to Fabric/Fluent UI React users in the past, so for version 8 we've added `ThemeProvider` as a unified approach to applying and accessing themes.
 
-Please see [this wiki page](https://github.com/microsoft/fluentui/wiki/How-to-apply-theme-to-Fluent-UI-React-components) and the [ThemeProvider README](https://github.com/microsoft/fluentui/blob/master/packages/react-internal/src/utilities/ThemeProvider/README.md) for details about usage and migration.
+Please see [this wiki page](https://github.com/microsoft/fluentui/wiki/How-to-apply-theme-to-Fluent-UI-React-components) and the [ThemeProvider README](https://github.com/microsoft/fluentui/blob/master/packages/react/src/utilities/ThemeProvider/README.md) for details about usage and migration.
 
 The `Fabric` and `Customizer` components have been deprecated in favor of `ThemeProvider`. (If you're using `Customizer` for purposes besides theming, please let us know.)
 
