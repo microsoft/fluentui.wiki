@@ -18,7 +18,8 @@ This page provides a detailed list of changes and migration guide for Fluent UI 
 * [Keytips](#keytips)
 * [Child window support](#child-window-support)
 * [Other changes](#other-changes)
-  - [Removed experiments and internal paths](#removed-experiments-and-internal-paths)
+  - [Removed experimental components](#removed-experimental-components)
+  - [Removed internal paths](#removed-internal-paths)
 
 ----
 
@@ -97,7 +98,7 @@ The following table shows the new package names. For more details and history, [
 | `merge-styles`                 | same                         | `MergeStyles`               |
 | `monaco-editor`                | same                         | `FluentUIReactMonacoEditor` |
 | `office-ui-fabric-react`       | `@fluentui/react`            | `FluentUIReact`             |
-| `react-cards`                  | same                         | `FluentUIReactCards`        |
+| `react-cards`                  | same name; old Card implementation removed |               |
 | `react-hooks`                  | same                         | `FluentUIReactHooks`        |
 | `set-version`                  | same                         |                             |
 | `styling`                      | `style-utilities`            |                             |
@@ -207,11 +208,9 @@ The `Fabric` and `Customizer` components have been deprecated in favor of `Theme
 
 ## Individual components: new features
 
-#### `[IN PREVIEW]` Button
+#### ~~`[IN PREVIEW]` Button~~
 
-Rewritten versions of the button components are available as a **pre-release** from `@fluentui/react-button`. They're not exported from `@fluentui/react` in version 8 since we're not yet ready to update all old Button references to the new one, but customers are welcome to migrate to the new Button and provide feedback before we release.
-
-The new versions are faster, smaller, and easier to customize. By default, they have no opinion about icons, menuing, or split button behavior, which has led to large bundle and performance hits for the most common cases in the past. See the [`@fluentui/react-button` package README](https://github.com/microsoft/fluentui/blob/master/packages/react-button/README.md) for more details about improvements and a migration guide.
+This has moved back to dev status--see [this comment](https://github.com/microsoft/fluentui/issues/12770#issuecomment-776389207) for details.
 
 *(Note: when the beta was announced, we planned to officially release the new buttons with version 8 and export them by default from `@fluentui/react`. However, it became apparent that a bit more time was needed to ensure that we're using the right patterns to provide a good foundation for building components moving forward.)*
 
@@ -245,9 +244,7 @@ Also added support for the standard controlled/uncontrolled pattern: provide `se
 
 #### ~~Button~~
 
-Due to a change of plans, there are **no breaking changes** to Button in v8. The old version of Button remains exported by default from `@fluentui/react` for this release. The new version is available to **optionally** try out via `@fluentui/react-button`--see the [new package README](https://github.com/microsoft/fluentui/blob/master/packages/react-button/README.md) for details.
-
-The previously proposed "compat" import path for the old Button (`@fluentui/react/lib/compat/Button`) is still available, but updating it to this release is no longer necessary.
+Due to a change of plans, there are **no breaking changes** to Button in v8. The old version of Button remains exported by default from `@fluentui/react` for this release, and the previously proposed "compat" import path for the old Button (`@fluentui/react/lib/compat/Button`) has been removed.
 
 #### Calendar
 
@@ -431,14 +428,24 @@ You can find more code examples on the public documentation site [here](https://
 
 ## Other changes
 
-### Removed experiments and internal paths
+### Removed experimental components
 
-- `FluentStyles` is removed from `experiments` package (use `@fluentui/theme` instead).
+The following components have been removed or deprecated from `@fluentui/react-experiments` (formerly `@uifabric/experiments`):
+- Removed `Button`: didn't provide desired performance gains, and is superseded by convergence work.
+  - `MicroFeedback` now uses the button from `@fluentui/react`; this will affect valid slot prop overrides.
+- Deprecated `Slider`: we kept this one for now since it provides some functionality not currently implemented by the `@fluentui/react` `Slider`, but it will also be superseded by convergence work in the future.
+- Removed `Toggle`: superseded by convergence work.
+
+The previous implementation of `Card` (which was never officially released) has been entirely removed from `@fluentui/react-cards`, which now exports the work-in-progress converged `Card` instead. (If you were using the old `Card`, please [file an issue](https://github.com/microsoft/fluentui/issues/new) and we can discuss possible approaches.)
+
+### Removed internal paths
+
+- `FluentStyles` is removed from `@fluentui/react-experiments` (use `@fluentui/theme` instead).
 - Removed various files which were originally in `office-ui-fabric-react` and not intended to be part of the public API:
   - `office-ui-fabric-react/src/components/Theme/defaultTheme.ts` (use `@fluentui/theme`)
   - `office-ui-fabric-react/src/customizations/TeamsTheme.ts` (use `@fluentui/theme-samples`)
   - `office-ui-fabric-react/src/utilities/exampleData.ts` (use `@fluentui/example-data`)
-- (TODO: finish list)
+- *(list may be incomplete)*
 
 ### Something missing? Let us know!
 

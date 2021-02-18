@@ -58,7 +58,7 @@ In components exported by the main `@fluentui/react` suite package, we've remove
 
 There may still be some more subtle strict/concurrent mode issues with components which can't be found just in a search for deprecated APIs (such as unsafe side effects in render lifecycles). If you encounter one of these, please file an issue.
 
-(Exception: There are still a few components in `@fluentui/react-experiments` which use `UNSAFE_` methods, as well as the `@fluentui/react/lib/compat` Calendar and DatePicker. These were lower priority to fix due to their experimental or deprecated status. If you have a dependency on an experimental component and need strict/concurrent mode, please file an issue.)
+(Exception: There are still a few components in `@fluentui/react-experiments` which use `UNSAFE_` methods or other features not supported in strict mode. These were lower priority to fix due to their experimental or deprecated status. If you have a dependency on an experimental component and need strict/concurrent mode, please file an issue.)
 
 #### `[Breaking]` Function component conversion
 
