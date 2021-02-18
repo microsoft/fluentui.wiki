@@ -41,7 +41,7 @@ The minimum supported **TypeScript** version has increased to **3.7**. Later ver
 
 React 16.8 and TypeScript 3.7 will continue to be our minimum supported versions for the duration of `@fluentui/react` version 8.
 
-Currently our `tslib` dependency remains at `^1.10.0`, but we're investigating switching to or adding support for version 2. Please comment on [this issue](https://github.com/microsoft/fluentui/issues/15730) if you have any input here.
+Currently our `tslib` dependency remains at `^1.10.0`, but it will be changed to `^2.0.0` sometime soon after version 8 release since we'll be [*internally* upgrading](https://github.com/microsoft/fluentui/issues/16101) to TypeScript 4 (but we'll ensure that this *does not* affect our public APIs).
 
 ----
 
