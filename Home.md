@@ -14,4 +14,4 @@ For more detailed information, see the topics in the sidebar.
 
 ## Fluent UI React version 8 beta is now available!
 
-`@fluentui/react` version 8 is now in beta! See the [release notes](Version-8:-Release-notes) for more information.
+`@fluentui/react` version 8 is now in beta! See the [release notes](Version-8-release-notes) for more information.
