@@ -35,7 +35,7 @@ Rest of the documentation [here](https://github.com/microsoft/fluentui/wiki/Code
 
 ## Supported dependency versions
 
-The minimum supported **React** version remains at **16.8**. We also expect to support React 17 pending final investigation--see [this issue](https://github.com/microsoft/fluentui/issues/15732).
+The minimum supported **React** version remains at **16.8**. React 17 is also supported but has not yet been thoroughly tested due to tooling issues, so if you encounter any problems, please file an issue and we'll fix it.
 
 The minimum supported **TypeScript** version has increased to **3.7**. Later versions should also work.
 
@@ -436,7 +436,7 @@ The following components have been removed or deprecated from `@fluentui/react-e
 - Deprecated `Slider`: we kept this one for now since it provides some functionality not currently implemented by the `@fluentui/react` `Slider`, but it will also be superseded by convergence work in the future.
 - Removed `Toggle`: superseded by convergence work.
 
-The previous implementation of `Card` (which was never officially released) has been entirely removed from `@fluentui/react-cards`, which now exports the work-in-progress converged `Card` instead. (If you were using the old `Card`, please [file an issue](https://github.com/microsoft/fluentui/issues/new) and we can discuss possible approaches.)
+The previous implementation of `Card` (which was never officially released) has been entirely removed from `@fluentui/react-cards`, which now exports the work-in-progress converged `Card` instead. (If you were using the old `Card`, please file an issue and we can discuss possible approaches.)
 
 ### Removed internal paths
 
@@ -449,4 +449,4 @@ The previous implementation of `Card` (which was never officially released) has 
 
 ### Something missing? Let us know!
 
-If you encounter any breaking changes which were not mentioned here, feel free to [file an issue](https://github.com/microsoft/fluentui/issues/new) or let us know internally.
+If you encounter any breaking changes which were not mentioned here, feel free to file an issue or let us know internally.
