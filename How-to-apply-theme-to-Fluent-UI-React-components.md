@@ -57,7 +57,7 @@ export const App = () => (
 
 You can find more examples and supported props of `ThemeProvider` [here](https://fabricweb.z5.web.core.windows.net/oufr/8.0.0-beta.2/#/examples/themeprovider).
 
-`ThemeProvider` is supported with ~~both version 7 and~~ version 8 of Fluent UI React. Note that version 7 `@fluentui/react` does not export `ThemeProvider` at this moment. ~~It will be once version 8 is officially released.~~ If really needed, you can still use `ThemeProvider` on version 7 by importing it from `@fluentui/react-theme-provider@v0` package (see this example [here](https://codesandbox.io/s/themeprovider-for-v7-28ihm?file=/src/App.tsx)). However we recommend you starting to adopt `ThemeProvider` after your application is upgraded to version 8.
+`ThemeProvider` is supported with ~~both version 7 and~~ version 8 of Fluent UI React. Note that we don't plan to re-export `ThemeProvider` from version 7. If really needed, you can still use `ThemeProvider` on version 7 by importing it from `@fluentui/react-theme-provider@v0` package (see this example [here](https://codesandbox.io/s/themeprovider-for-v7-28ihm?file=/src/App.tsx)). However we recommend you starting to adopt `ThemeProvider` after your application is upgraded to version 8.
 
 
 ## loadTheme
