@@ -18,6 +18,7 @@ This page provides a detailed list of changes and migration guide for Fluent UI 
 * [Other changes](#other-changes)
   - [Removed experimental components](#removed-experimental-components)
   - [Removed internal paths](#removed-internal-paths)
+* [Known issues](#known-issues)
 
 ----
 
@@ -448,3 +449,11 @@ The previous implementation of `Card` (which was never officially released) has 
 ### Something missing? Let us know!
 
 If you encounter any breaking changes which were not mentioned here, feel free to file an issue or let us know internally.
+
+---
+
+## Known issues
+
+- Although we've added React 17 to our peer dependency range, the library has not been fully tested with React 17. Please file an issue if you encounter problems.
+
+- Azure theme styling for DatePicker and Calendar may not fully work - [#17156](https://github.com/microsoft/fluentui/issues/17156)
