@@ -29,7 +29,7 @@ We've provided a number of codemods to help make picking up name and API changes
 
 Run `npx @fluentui/codemods` to automatically upgrade your repo! This will result in changes being made to files so be sure to run it separate from an other active changes that you have.
 
-Rest of the documentation [here](https://github.com/microsoft/fluentui/wiki/Codemods)
+More documentation [here](https://github.com/microsoft/fluentui/wiki/Codemods).
 
 ----
 
@@ -48,7 +48,6 @@ Currently our `tslib` dependency remains at `^1.10.0`, but it will be changed to
 ## Package renames
 
 As the Fabric brand has evolved to Fluent UI, we've renamed our main package from `office-ui-fabric-react` to `@fluentui/react`. The `@uifabric` sub-packages have also been moved to the `@fluentui` scope and in some cases renamed.
-
 
 ### `office-ui-fabric-react` to `@fluentui/react`
 
@@ -127,7 +126,7 @@ While the function component conversions may require a bit of extra work to pick
 
 ### Converted components
 
-The following components have been converted:
+The following components have been converted. (Any component not on this list remains the same component type, class or function, as it was in version 7.)
 - Breadcrumb
 - Calendar
 - Callout
@@ -168,7 +167,7 @@ There are a few breaking behavior and API changes for the converted components. 
 
 The `ref` prop no longer refers to a component class instance; instead, the ref is forwarded to the underlying DOM. All our function components should correctly return a reference to the root DOM element.
 
-For components with an imperative API, you can still access that via `componentRef`.
+For components with an imperative API (example: `IDropdown.focus()`), you can still access that via `componentRef`.
 
 See React's docs for [`useRef`](https://reactjs.org/docs/hooks-reference.html#useref) and [`forwardRef`](https://reactjs.org/docs/react-api.html#reactforwardref) for more on using refs with function components.
 
