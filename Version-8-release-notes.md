@@ -1,5 +1,3 @@
-**These notes are a work in progress and will not be final until we approach release.**
-
 ## Summary
 
 > **NOTE: Some details of the release have changed since the original announcement.** For a summary of major changes, see [this comment](https://github.com/microsoft/fluentui/issues/12770#issuecomment-776389207). The overall impact is actually that **`@fluentui/react` version 8 is more similar to version 7.**
@@ -26,15 +24,7 @@ Highlights:
 
 *Note: "v8" here refers to "version 8," not the v8 JavaScript engine.*
 
-## Timeline
-
-The version 8 beta is available now. Try it out with `npm install @fluentui/react@beta`.
-
-Due to delays in working with partner teams to validate the new version (compounded by holidays), we're now hoping to release in January but don't have a set date yet.
-
 ## What's in v8
-
-Note that this is **still subject to change before the official release.** Related work is tracked [here](https://github.com/microsoft/fluentui/projects/36).
 
 ### Package restructuring
 

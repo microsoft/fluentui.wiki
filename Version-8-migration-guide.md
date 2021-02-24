@@ -1,7 +1,5 @@
 This page provides a detailed list of changes and migration guide for Fluent UI React version 8. [See the release notes for a higher-level overview.](Version-8-release-notes)
 
-**These notes are a work in progress and will not be final until we approach release.**
-
 <!-- UPDATING HEADINGS? Also update table of contents with doctoc or other tool (and be sure to test the new heading links). -->
 
 * [Using codemods](#using-codemods)
@@ -251,7 +249,7 @@ Due to a change of plans, there are **no breaking changes** to Button in v8. The
 
 - Converted styling from legacy SCSS to CSS-in-JS. Styling can now be customized using `ICalendarProps.styles` or sub-component props, such as `ICalendarProps.calendarDayProps.styles`.
   - [See here](https://github.com/microsoft/fluentui/issues/15646) for details of how to override sub-components' style props and related outstanding issues.
-- The DOM structure has changed, and most global classNames are no longer available. We plan to add some of the classNames back before release ([see details here](https://github.com/microsoft/fluentui/issues/15646)).
+- The DOM structure has changed, and most global classNames are no longer available. We may add some of the classNames back if needed ([see details here](https://github.com/microsoft/fluentui/issues/15646)) but haven't implemented this yet.
 - Removed the following props:
   - `autoNavigateOnSelection`: Now the default behavior.
   - `selectDateOnClick`: Now the default behavior.
@@ -259,6 +257,7 @@ Due to a change of plans, there are **no breaking changes** to Button in v8. The
   - `yearPickerHidden`: Moved to `ICalendarMonthProps` (settable via `ICalendarProps.calendarMonthProps`)
 
 #### Callout
+
 - Prop `onDismiss?: (ev?: any) => void;` is now `onDismiss?: (ev?: Event | React.MouseEvent<HTMLElement> | React.KeyboardEvent<HTMLElement>) => void;`
 
 #### ChoiceGroup
