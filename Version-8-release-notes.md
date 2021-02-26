@@ -1,7 +1,5 @@
 ## Summary
 
-> **NOTE: Some details of the release have changed since the original announcement.** For a summary of major changes, see [this comment](https://github.com/microsoft/fluentui/issues/12770#issuecomment-776389207). The overall impact is actually that **`@fluentui/react` version 8 is more similar to version 7.**
-
 Fluent UI React version 8 (v8) is a little different than previous releases: we view it as an incremental release that starts setting up customers, partners, and contributors for the team's collective vision of improving the baseline components used in all Microsoft 365 experiences.
 
 To install from npm: `npm install @fluentui/react@^8.0.0`
@@ -22,9 +20,13 @@ Highlights:
   * ~~Improved Button with smaller bundle size and better performance~~
   * ~~Composition utilities~~
 
-*Note: "v8" here refers to "version 8," not the v8 JavaScript engine.*
+> **NOTES**:
+> - Version 8 has not yet been added to the website. In the meantime, please see https://aka.ms/fluentdemo for component API docs.
+> - **Some details of the release have changed since the original announcement.** For a summary of major changes, see [this comment](https://github.com/microsoft/fluentui/issues/12770#issuecomment-776389207). The overall impact is actually that **`@fluentui/react` version 8 is more similar to version 7.**
 
 ## What's in v8
+
+*Note: "v8" here refers to "version 8," not the v8 JavaScript engine.*
 
 ### Package restructuring
 

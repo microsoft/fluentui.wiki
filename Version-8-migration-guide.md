@@ -206,6 +206,8 @@ The `Fabric` and `Customizer` components have been deprecated in favor of `Theme
 
 ## Individual components: new features
 
+*Since version 8 has not yet been added to the website, please refer to https://aka.ms/fluentdemo for the latest component API docs.*
+
 #### ~~`[IN PREVIEW]` Button~~
 
 This has moved back to dev status--see [this comment](https://github.com/microsoft/fluentui/issues/12770#issuecomment-776389207) for details.
@@ -239,6 +241,8 @@ Also added support for the standard controlled/uncontrolled pattern: provide `se
 ----
 
 ## Individual components: breaking changes
+
+*Since version 8 has not yet been added to the website, please refer to https://aka.ms/fluentdemo for the latest component API docs.*
 
 #### ~~Button~~
 
