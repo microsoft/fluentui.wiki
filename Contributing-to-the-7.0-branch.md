@@ -1,4 +1,4 @@
-As part of the [contribution process changes during `@fluentui/react` version 8 beta](https://github.com/microsoft/fluentui/issues/15222), some changes will need to be made in or cherry-picked to the `7.0` branch (it will also be used for fixes in version 7 once version 8 releases). This page explains how to make changes in `7.0`.
+If your app is still on version 7 and you need a bug fix to be released in version 7, you'll need to cherry-pick it to the `7.0` branch. This page explains how to make changes in `7.0`.
 
 ## Setting up for v7 branch development
 

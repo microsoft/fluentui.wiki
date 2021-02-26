@@ -86,4 +86,4 @@ This has moved back to dev status--see [this comment](https://github.com/microso
 
 ## Migration guide
 
-[See this page](Version-8-migration-guide#individual-components-new-features) for details on migrating to version 8, including a full list of breaking changes.
+[See this page](Version-8-migration-guide) for details on migrating to version 8, including a full list of breaking changes.
