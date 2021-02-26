@@ -261,6 +261,12 @@ Due to a change of plans, there are **no breaking changes** to Button in v8. The
 
 - Prop `onDismiss?: (ev?: any) => void;` is now `onDismiss?: (ev?: Event | React.MouseEvent<HTMLElement> | React.KeyboardEvent<HTMLElement>) => void;`
 
+#### Checkbox
+
+`Checkbox` no longer accepts arbitrary native props at the root (`ICheckboxProps` no longer extends `React.ButtonHTMLAttributes<HTMLElement | HTMLInputElement>`). This actually is *not a behavior change*: any native props or `data-*` props previously being passed through were ignored, and now the types accurately reflect the behavior.
+
+To apply arbitrary native props to the hidden checkbox input element (used for accessibility and forms), use `ICheckboxProps.inputProps` instead. Note that `data-*` props are supported in `ICheckboxProps.inputProps` but will require casting since TS < 4.1 doesn't provide a way to express this. This should be adequate for most scenarios, but please comment on [this issue](https://github.com/microsoft/fluentui/issues/16307) if you have a scenario where you need native props on the root element.
+
 #### ChoiceGroup
 
 - Setting `checked` on individual options to indicate their checked state is no longer supported. Instead, use `defaultSelectedKey` or `selectedKey`.
@@ -275,6 +281,10 @@ Due to a change of plans, there are **no breaking changes** to Button in v8. The
 #### Coachmark
 
 - Removed deprecated `isBeaconAnimating` and `isMeasured` style props
+
+#### ComboBox
+
+- The return type of `IComboBox.focus()` has changed from `boolean` to `void` to reflect its actual behavior (the implementation does not return a value and can't easily be modified to do so).
 
 #### DatePicker
 
@@ -385,6 +395,7 @@ If you're using a removed `ISpinButtonStyles` prop, you can instead pass a style
 
 - Added separate interfaces for `MaskedTextField`: `IMaskedTextFieldProps` and `IMaskedTextField`
 - Moved `MaskedTextField`-specific props `mask`, `maskChar`, and `maskCharData` from the general `ITextFieldProps` to `IMaskedTextFieldProps`
+- `onChange` is now called synchronously in the change event handler, *before* updating state (previously it was called asynchronously after the state update). This more closely matches other components and React itself, but may cause issues if anyone was depending on the old behavior.
 
 ----
 
