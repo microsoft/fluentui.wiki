@@ -2,9 +2,9 @@
 
 > **NOTE: Some details of the release have changed since the original announcement.** For a summary of major changes, see [this comment](https://github.com/microsoft/fluentui/issues/12770#issuecomment-776389207). The overall impact is actually that **`@fluentui/react` version 8 is more similar to version 7.**
 
-Fluent UI React version 8 (v8) is a little different than previous releases: we view it as an incremental release that will set up customers, partners, and contributors for the team's collective vision of improving the baseline components used in all Microsoft 365 experiences.
+Fluent UI React version 8 (v8) is a little different than previous releases: we view it as an incremental release that starts setting up customers, partners, and contributors for the team's collective vision of improving the baseline components used in all Microsoft 365 experiences.
 
-Prior to the official release, you can start testing version 8 by installing the `beta` npm tag: `npm install @fluentui/react@beta`.
+To install from npm: `npm install @fluentui/react@^8.0.0`
 
 For a more detailed list of changes and features included in this release, see the [migration guide](Version-8-migration-guide).
 
