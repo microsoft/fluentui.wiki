@@ -21,7 +21,7 @@ Highlights:
   * ~~Composition utilities~~
 
 > **NOTES**:
-> - Version 8 has not yet been added to the website. In the meantime, please see https://aka.ms/fluentdemo for component API docs.
+> - Version 8 has not yet been added to the website. In the meantime, please see [this page](http://fabricweb.z5.web.core.windows.net/pr-deploy-site/refs/heads/master/public-docsite-resources/demo/index.html) for component API docs.
 > - **Some details of the release have changed since the original announcement.** For a summary of major changes, see [this comment](https://github.com/microsoft/fluentui/issues/12770#issuecomment-776389207). The overall impact is actually that **`@fluentui/react` version 8 is more similar to version 7.**
 
 ## What's in v8

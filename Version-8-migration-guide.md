@@ -206,7 +206,7 @@ The `Fabric` and `Customizer` components have been deprecated in favor of `Theme
 
 ## Individual components: new features
 
-*Since version 8 has not yet been added to the website, please refer to https://aka.ms/fluentdemo for the latest component API docs.*
+*Since version 8 has not yet been added to the website, please refer to [this page](http://fabricweb.z5.web.core.windows.net/pr-deploy-site/refs/heads/master/public-docsite-resources/demo/index.html) for the latest component API docs.*
 
 #### ~~`[IN PREVIEW]` Button~~
 
@@ -242,7 +242,7 @@ Also added support for the standard controlled/uncontrolled pattern: provide `se
 
 ## Individual components: breaking changes
 
-*Since version 8 has not yet been added to the website, please refer to https://aka.ms/fluentdemo for the latest component API docs.*
+*Since version 8 has not yet been added to the website, please refer to [this page](http://fabricweb.z5.web.core.windows.net/pr-deploy-site/refs/heads/master/public-docsite-resources/demo/index.html) for the latest component API docs.*
 
 #### ~~Button~~
 
