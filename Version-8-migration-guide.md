@@ -206,7 +206,7 @@ The `Fabric` and `Customizer` components have been deprecated in favor of `Theme
 
 ## Individual components: new features
 
-*Since version 8 has not yet been added to the website, please refer to [this page](http://fabricweb.z5.web.core.windows.net/pr-deploy-site/refs/heads/master/public-docsite-resources/demo/index.html) for the latest component API docs.*
+*Since version 8 has not yet been added to the website, please refer to [this page](https://aka.ms/fluentdemo) for the latest component API docs.*
 
 #### ~~`[IN PREVIEW]` Button~~
 
@@ -242,7 +242,7 @@ Also added support for the standard controlled/uncontrolled pattern: provide `se
 
 ## Individual components: breaking changes
 
-*Since version 8 has not yet been added to the website, please refer to [this page](http://fabricweb.z5.web.core.windows.net/pr-deploy-site/refs/heads/master/public-docsite-resources/demo/index.html) for the latest component API docs.*
+*Since version 8 has not yet been added to the website, please refer to [this page](https://aka.ms/fluentdemo) for the latest component API docs.*
 
 #### ~~Button~~
 
@@ -394,6 +394,10 @@ If you're using a removed `ISpinButtonStyles` prop, you can instead pass a style
 #### TeachingBubble
 
 - Removed `rootElementRef` from public API.
+
+#### Text
+
+`Text` now uses either the selected font variant's color, or `theme.semanticColors.bodyText` as its color by default. This will only cause problems if you were previously relying on `Text` inheriting color from its parent.
 
 #### TextField/MaskedTextField
 
