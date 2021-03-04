@@ -1,1 +1,0 @@
-Please see [Version 8 release notes](Version-8-release-notes).
