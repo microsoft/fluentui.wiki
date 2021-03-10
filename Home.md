@@ -8,9 +8,13 @@ Fluent UI React is a collection of robust React-based components designed to mak
 
 ## Using Fluent UI React
 
-For information about basics of using, building, and contributing to Fluent UI React, see the [README](https://github.com/microsoft/fluentui/blob/master/README.md).
+For information about basics of using Fluent UI React, and details of the different projects located in this repo, see the [README](https://github.com/microsoft/fluentui/blob/master/README.md).
 
-For more detailed information, see the topics in the sidebar.
+## Building and contributing
+
+[Contributing to `@fluentui/react` and related packages](Contributing/Contributing)
+
+[Contributing to `@fluentui/react-northstar` and related packages](https://github.com/microsoft/fluentui/blob/master/packages/fluentui/CONTRIBUTING.md)
 
 ## `@fluentui/react` version 8 is now available!
 
