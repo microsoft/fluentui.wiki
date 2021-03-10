@@ -1,14 +1,8 @@
-## [Fluent UI React](https://www.microsoft.com/design/fluent/#/web)
+Fluent UI is a collection of robust components designed to make it simple for you to create consistent web experiences using the Fluent Design Language.
 
-**The React-based component framework for building experiences for Microsoft 365.**
+## Using Fluent UI
 
-[![npm version](https://badge.fury.io/js/%40fluentui%2Freact.svg)](https://badge.fury.io/js/%40fluentui%2Freact)
-
-Fluent UI React is a collection of robust React-based components designed to make it simple for you to create consistent web experiences using the Fluent Design Language.
-
-## Using Fluent UI React
-
-For information about basics of using Fluent UI React, and details of the different projects located in this repo, see the [README](https://github.com/microsoft/fluentui/blob/master/README.md).
+For information about basics of using Fluent UI, and details of the different projects located in this repo, see the [README](https://github.com/microsoft/fluentui/blob/master/README.md).
 
 ## Contributing
 
