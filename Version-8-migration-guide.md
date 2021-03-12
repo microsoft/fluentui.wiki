@@ -76,10 +76,9 @@ If you have deep imports in your product, please update them now to only use pac
 
 The `@uifabric` sub-packages have been moved to the `@fluentui` scope and in some cases renamed to reflect our current naming conventions.
 
+These renames can automatically be picked up in TypeScript code by [running codemods](#using-codemods), though references in `package.json` and other configuration files will need to be updated manually.
+
 The following table shows the new package names. For more details and history, [see this issue](https://github.com/microsoft/fluentui/issues/13384). (The UMD global name is probably only relevant for codepen examples or prototypes, not apps which use a bundler.)
-
-(Note: We plan to write a codemod to help pick up these renames before the release, but it isn't ready as of writing. [Tracked here.](https://github.com/microsoft/fluentui/issues/15661))
-
 
 | Old name (under `@uifabric`)   | New name (under `@fluentui`) | New UMD global name         |
 | ------------------------------ | ---------------------------- | --------------------------- |
