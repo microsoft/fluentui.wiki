@@ -77,5 +77,5 @@ This step is critical and what allows us to execute predictably
     - Used to kick off the project and explain it to the team that will build it
 
 ### Project template
-- [Project template](Fluent-UI-Project-Template)
+- Full [Project template](Fluent-UI-Project-Template) - with extra info
 - [Create a new Proposal](https://github.com/microsoft/fluentui/issues/new?body=%23%20Project%20Proposal%0A%0A%23%23%20Problem%0A%23%23%20Appetite%0A%23%23%20Solution%0A%23%23%20Risks%20%28Rabbit%20holes%29%0A%23%23%20Out%20of%20scope%20%28No-gos%29&labels=Type:%20Feature) - Don't forget to pick a Milestone!
