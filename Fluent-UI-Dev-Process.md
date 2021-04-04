@@ -56,5 +56,26 @@ From: [Principles of Shaping](https://basecamp.com/shapeup/1.1-chapter-02#proper
    - There is a specific amount of time to spend on the project
    - Scope has been limited to fit the appetite for investment
 
+>Taken together, the **roughness** leaves room for the team to resolve all the details, while the **solution** and **boundaries** act like guard rails. They reduce risk and channel the team’s efforts, making sure they don’t build too much, wander around, or get stuck.
+
+### Steps to shaping
+From: [Steps to shaping](https://basecamp.com/shapeup/1.1-chapter-02#steps-to-shaping)
+
+1. [Set boundaries](https://basecamp.com/shapeup/1.2-chapter-03)
+    - Figure out how much time the idea is worth (Appetite)
+    - Narrow down the the problem  
+2. Rough out the solution (or "elements")
+Iterate quickly, likely alone or with a partner to produce:
+    - An idea that solves the problem within the appetite, but without all the fine details worked out
+3. Address [risks and "rabbit holes"](https://basecamp.com/shapeup/1.4-chapter-05)
+This step is critical and what allows us to execute predictably
+    - Find holes and issues that could trip up the team implementing the solution
+    - Add details or reduce scope to prevent the team from getting stuck or wasting time
+4. [Write the pitch](https://basecamp.com/shapeup/1.4-chapter-05)
+    - Once we shaped the project enough to bet on it write it up
+    - The pitch summarizes the problem, constraints, solution, rabbit holes, and limitations
+    - Used to kick off the project and explain it to the team that will build it
+
 ### Project template
+- [Project template](Fluent-UI-Project-Template)
 - [Create a new Proposal](https://github.com/microsoft/fluentui/issues/new?body=%23%20Project%20Proposal%0A%0A%23%23%20Problem%0A%23%23%20Appetite%0A%23%23%20Solution%0A%23%23%20Risks%20%28Rabbit%20holes%29%0A%23%23%20Out%20of%20scope%20%28No-gos%29&labels=Type:%20Feature) - Don't forget to pick a Milestone!
