@@ -9,16 +9,18 @@ Quarterly, we plan using OKRs
 
 ## Project cycle
 Monthly, we execute on a project cycle. 
-- In the first week of the cycle we identify work to be done in the next cycle GitHub Issues (Projects or Bugs) are added to the [Milestone](https://github.com/microsoft/fluentui/milestones) corresponding to the cycle (example: [November Project Cycle]( https://github.com/microsoft/fluentui/milestone/19)).
+- In the leading up to the first week of the cycle we identify work to be done in the next cycle GitHub Issues (Projects or Bugs) are added to the [Milestone](https://github.com/microsoft/fluentui/milestones) corresponding to the cycle (example: [November Project Cycle]( https://github.com/microsoft/fluentui/milestone/19)).
 - We update project issues with project proposals for the work (example: [Consume ThemeProvider in TMP #15749](https://github.com/microsoft/fluentui/issues/15749)).
 - A project cycle by weeks
-    - **Week 1:** Proposals are reviewed and work starts
+    - **Week 1:** 
+        - Proposals are reviewed and work starts
     - **Weeks 2,3+:** Work proceeds according to proposal
     - **Last week:** 
-        - Work wraps up
+        - Work wraps up, close out issues
         - Work for next cycle identified
         - Proposals for next cycle are written
-- Each week the whole team syncs on progress
+        - In the rare case work should continue to the next milestone, move it
+- Each week the whole team syncs on high level progress
 
 ## Starting a project cycle:
 At the beginning of the month we:
