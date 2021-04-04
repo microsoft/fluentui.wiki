@@ -1,11 +1,7 @@
-## Roadmap
-6-12 month outlook of high level work planned
-- See the Fluent UI React [Roadmap here](Fluent-UI-React-Roadmap)
-
 ## Objectives and Key Results (OKRs)
 Quarterly, we plan using OKRs
 - Use [OKRs](Fluent-UI-Objectives) to set our goals and measurable results 
-- Identify a [high level breakdown](Fluent-UI-React-OKRs-Q4-2020#okr-work-breakdown) of the work tied up to our OKRs that we would like to get done for the quarter. 
+- Update our [Roadmap](Fluent-UI-React-Roadmap) with our goals for the quarter
 
 ## Project cycle
 Monthly, we execute on a project cycle. 
