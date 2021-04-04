@@ -39,21 +39,22 @@ Every week we:
 - Briefly cover bugs tracked in the Milestone
 
 ## What is a project proposal?
+
 Properties of well shaped projects:
 From: [Principles of Shaping](https://basecamp.com/shapeup/1.1-chapter-02#property-1-its-rough)
 1. Rough 
-        - Unfinished, not too much detail
-        - Room for real contributions from others
+   - Unfinished, not too much detail
+   - Room for real contributions from others
 3. Solved
-        - Despite unfinished, it is thought through
-        - All the pieces at the macro level are there and fit together
-        - Clear direction showing the approach
-        - Obvious holes and risks have been removed
-        - Call out how we expect to resolve anticipated problems
+   - Despite unfinished, it is thought through
+   - All the pieces at the macro level are there and fit together
+   - Clear direction showing the approach
+   - Obvious holes and risks have been removed
+   - Call out how we expect to resolve anticipated problems
 5. Bounded
-        - Also indicates what *not* to do
-        - There is a specific amount of time to spend on the project
-        - Scope has been limited to fit the appetite for investment
+   - Also indicates what *not* to do
+   - There is a specific amount of time to spend on the project
+   - Scope has been limited to fit the appetite for investment
 
 ### Project template
 - [Create a new Proposal](https://github.com/microsoft/fluentui/issues/new?body=%23%20Project%20Proposal%0A%0A%23%23%20Problem%0A%23%23%20Appetite%0A%23%23%20Solution%0A%23%23%20Risks%20%28Rabbit%20holes%29%0A%23%23%20Out%20of%20scope%20%28No-gos%29&labels=Type:%20Feature) - Don't forget to pick a Milestone!
