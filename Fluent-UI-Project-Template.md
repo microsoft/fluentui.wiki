@@ -1,4 +1,4 @@
-For instructions on shaping a project see here: [Shaping a Project](/kX02SXVbS6KzMOQd56i6Cg)
+For instructions on shaping a project see here: [Shaping a Project](Fluent-UI-Dev-Process#what-is-a-project-proposal)
 
 # Project template
 *Below are the key ingredients for a project (pitch in shape up terms). Feel free to use them as a template, or go free form. Like when baking a delcious cake :cake: make sure to include all 5 ingredients. If using this as a template, simply delete all the text in italics, and provide your own.*
