@@ -9,22 +9,21 @@ For basic instructions on getting Next.js set up, see https://nextjs.org/
 
 ```bash
 # Fluent UI React (Fabric) 7 or earlier
-yarn add @uifabric/utilities @uifabric/merge-styles @fluentui/react
+yarn add @uifabric/merge-styles @fluentui/react
 
 # Fluent UI React 8+
-yarn add @fluentui/utilities @fluentui/merge-styles @fluentui/react
+yarn add @fluentui/merge-styles @fluentui/react
 ```
 
 1. Create a `_document.js` file under your `pages` folder with the following content:
+
 ```tsx
 import * as React from 'react';
 import Document, { Head, Html, Main, NextScript } from 'next/document';
-// Fluent UI React (Fabric) 7 or earlier
-import { Stylesheet, InjectionMode } from "@uifabric/merge-styles";
-import { resetIds } from "@uifabric/utilities";
 // Fluent UI React 8+
-// import { Stylesheet, InjectionMode } from "@uifabric/merge-styles";
-// import { resetIds } from "@uifabric/utilities";
+import { Stylesheet, InjectionMode, resetIds } from '@fluentui/react/lib/Utilities';
+// Fluent UI React (Fabric) 7 or earlier
+// import { Stylesheet, InjectionMode, resetIds } from 'office-ui-fabric-react/lib/Utilities';
 
 // Do this in file scope to initialize the stylesheet before Fluent UI React components are imported.
 const stylesheet = Stylesheet.getInstance();
@@ -32,7 +31,7 @@ const stylesheet = Stylesheet.getInstance();
 // Set the config.
 stylesheet.setConfig({
   injectionMode: InjectionMode.none,
-  namespace: "server",
+  namespace: 'server'
 });
 
 // Now set up the document, and just reset the stylesheet.
@@ -41,7 +40,7 @@ export default class MyDocument extends Document {
     stylesheet.reset();
     resetIds();
 
-    const page = renderPage((App) => (props) => <App {...props} />);
+    const page = renderPage(App => props => <App {...props} />);
 
     return { ...page, styleTags: stylesheet.getRules(true) };
   }
@@ -50,7 +49,7 @@ export default class MyDocument extends Document {
     return (
       <Html>
         <Head>
-          <style type="text/css" dangerouslySetInnerHTML={{__html: this.props.styleTags}} />
+          <style type="text/css" dangerouslySetInnerHTML={{ __html: this.props.styleTags }} />
         </Head>
         <body>
           <Main />
@@ -65,24 +64,25 @@ export default class MyDocument extends Document {
 4. You should now be able to server render Fluent UI React components in any of your pages:
 
 ```js
-import * as React from "react";
+import * as React from 'react';
 import {
   Checkbox,
   ColorPicker,
   createTheme,
   Dropdown,
-  Fabric, // NOTE: Use ThemeProvider instead in version 8+
+  ThemeProvider, // NOTE: Use Fabric instead in version 7 or earlier
   initializeIcons,
   PrimaryButton,
   Slider,
   TextField,
-  Toggle,
-} from "@fluentui/react";
+  Toggle
+} from '@fluentui/react';
 
 initializeIcons();
 
 const Index = () => (
-  <Fabric> {/* NOTE: Use ThemeProvider instead in version 8+ */}
+  // NOTE: Use Fabric instead in version 7 or earlier
+  <ThemeProvider>
     <div>
       <PrimaryButton>Hello, world</PrimaryButton>
       <Toggle defaultChecked label="Hello" />
@@ -92,7 +92,7 @@ const Index = () => (
       <Slider defaultValue={50} max={100} />
       <ColorPicker />
     </div>
-  </Fabric>
+  </ThemeProvider>
 );
 export default Index;
 ```
@@ -116,29 +116,25 @@ See https://codesandbox.io/s/dazzling-montalcini-kv9bz for an example which uses
 Example:
 
 ```tsx
-import * as React from "react";
-import * as ReactDOM from "react-dom/server";
+import * as React from 'react';
+import * as ReactDOM from 'react-dom/server';
 
 import {
-  Fabric, // NOTE: Use ThemeProvider instead in version 8+
+  ThemeProvider // NOTE: Use Fabric instead in version 7 or earlier
   // ...
-} from "@fluentui/react";
-// Fluent UI React (Fabric) 7 or earlier
-import { renderStatic } from "@uifabric/merge-styles/lib/server";
+} from '@fluentui/react';
 // Fluent UI React 8+
-// import { renderStatic } from "@fluentui/merge-styles/lib/server";
+import { renderStatic } from '@fluentui/merge-styles/lib/server';
+// Fluent UI React (Fabric) 7 or earlier
+// import { renderStatic } from '@uifabric/merge-styles/lib/server';
 
-import "./styles.css";
+import './styles.css';
 
 initializeIcons();
 
 function App() {
-  // NOTE: Use ThemeProvider instead in version 8+
-  return (
-    <Fabric dir={rtl ? "rtl" : "ltr"}>
-      ...content goes here...
-    </Fabric>
-  );
+  // NOTE: Use Fabric instead in version 7 or earlier
+  return <ThemeProvider>...content goes here...</ThemeProvider>;
 }
 
 const serverRenderExample = () => {
@@ -150,7 +146,6 @@ const serverRenderExample = () => {
 serverRenderExample();
 ```
 
-
 ## Browserless testing
 
 In unit or end-to-end tests that run in an SSR-like (non-browser) environment such as Node, you'll need to disable style loading.
@@ -160,18 +155,18 @@ import { initializeIcons } from '@fluentui/react';
 initializeIcons('dist/');
 
 // Configure load-themed-styles to avoid registering styles.
-let themeLoader = require('@microsoft/load-themed-styles');
+const themeLoader = require('@microsoft/load-themed-styles');
 themeLoader.configureLoadStyles(styles => {
   // noop
 });
 
 // Set ssr mode to true, and rtl to false.
-let library = require('@fluentui/react/lib/Utilities');
+const library = require('@fluentui/react/lib/Utilities');
 library.setSSR(true);
 library.setRTL(false);
 
 // Assume a large screen.
-let responsiveLib = require('@fluentui/react/lib/utilities/decorators/withResponsiveMode');
+const responsiveLib = require('@fluentui/react/lib/ResponsiveMode');
 responsiveLib.setResponsiveMode(responsiveLib.ResponsiveMode.large);
 ```
 
