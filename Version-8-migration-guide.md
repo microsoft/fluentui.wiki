@@ -298,6 +298,11 @@ To apply arbitrary native props to the hidden checkbox input element (used for a
 - Contents of the `OverflowSet` are no longer wrapped in a `FocusZone`.
 - Removed deprecated `focusZoneProps` and `doNotContainWithinFocusZone` from types.
 
+#### Pickers
+
+- The picker input and selected tags are no longer wrapped in a `FocusZone`.
+- The text of selected tags is no longer focusable; only the remove button is in the tab order.
+
 #### Pivot
 
 - Removed deprecated and redundant props from v7, including `initialSelectedKey` and `defaultSelectedIndex`. Use `selectedKey` or `defaultSelectedKey` to define the selected tab, and provide `itemKey` on pivot item children.
