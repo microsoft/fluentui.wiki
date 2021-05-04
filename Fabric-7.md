@@ -1,6 +1,6 @@
 Fabric 7 introduces Microsoft's new Fluent design language by default. There are a variety of adjustments, described below. We've also taken a dependency on **React 16.8.1**, which will allow for future bundle size improvements as we can move much of our redundant state management over to hooks.
 
-We've also taken a minbar dependency on **TypeScript 3.3**, which includes improved type safety features we need to avoid breaking partners. While 3.3 works, we recommend using at least 3.5 or above.
+We've also taken a minbar dependency on **TypeScript 3.5**, which includes improved type safety features we need to avoid breaking partners.
 
 ## What about Fabric 6? (or 5?)
 
@@ -15,7 +15,7 @@ Fabric 7 is shipping the package `@uifabric/migration` which will ease the trans
 Before upgrading to Fabric 7 run the command below in your source code directory to identify changes that need to be made before upgrading. Run the command with the `-w` option to have the script automatically update your code with these suggestions. Beware that the `-w` option will modify files in-place, so ensure that files are committed to source control beforehand.
 
 ```bash
-# note to use 7.0.0, not the current release number 
+# note to use 7.0.0, not the current release number
 npx @uifabric/migration 7.0.0
 ```
 
@@ -27,7 +27,7 @@ To learn more about Microsoft's Fluent design language, visit our [Fluent design
 
 ### Font size and weight changes
 
-As part of the Fluent by default strategy, we have a new type ramp. The change will affect text content on a page that was styled using `FontSizes` from `@uifabric.styling` package or `theme.fonts` object provided by the default theme. All font sizes except the largest one will shift by at most a single pixel. Many font weights change as well, with the most significant changes in the larger half of the ramp, changing from `light` to `semibold`. These changes are backwards compatible. 
+As part of the Fluent by default strategy, we have a new type ramp. The change will affect text content on a page that was styled using `FontSizes` from `@uifabric.styling` package or `theme.fonts` object provided by the default theme. All font sizes except the largest one will shift by at most a single pixel. Many font weights change as well, with the most significant changes in the larger half of the ramp, changing from `light` to `semibold`. These changes are backwards compatible.
 
 Below is a comparison table between Fabric 6 and 7:
 
