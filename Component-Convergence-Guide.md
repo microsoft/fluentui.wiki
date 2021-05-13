@@ -42,7 +42,7 @@ There should be a package in the fluentui repo for the component, named like `re
 $ yarn create-package
 ```
 
-Within the package, you can create a sub folder for the component. (Note: this command is pending PR [#16197](https://github.com/microsoft/fluentui/pull/16197)):
+Within the package, you can create a sub folder for the component.
 ```bash
 $ yarn create-component
 ```
@@ -52,9 +52,9 @@ Each package should generally contain one component, and any variants. For examp
 Make sure that the the README.md file is accurate and up to date for the component you are working on. Indicate the status as:
 
 - WIP - Under active development not ready for use except in co-development situations
-- Experimental - Ready for close partners surface may undergo significant changes
-- Preview - Ready for public partners still a v0.x release surface may change between minors
-- Stable - Ready for production use. v1.0 release breaking changes will be part of major releases
+- Experimental - Ready for close partners; surface may undergo significant changes (alpha release)
+- Preview - Ready for public partners; surface may change (beta release)
+- Stable - Ready for production use; "1.0" (or in this case 9.0, non-alpha/beta) release. Any more breaking changes require a major release.
 
 ## Background Research
 
@@ -76,7 +76,7 @@ We do this by looking at three areas:
 
 #### 2. Implementations
 
-- [Fabric/v8 Fabric components: `packages/react/src/components`](https://github.com/microsoft/fluentui/tree/master/packages/react/src/components) - Note there are some independent packages as well
+- [Fabric/v8 `@fluentui/react` components: `packages/react/src/components`](https://github.com/microsoft/fluentui/tree/master/packages/react/src/components) - Note there are some independent packages as well
 - [Northstar/v0 components: `packages/fluentui/react-northstar/src/components`](https://github.com/microsoft/fluentui/tree/master/packages/fluentui/react-northstar/src/components)
 
 #### 3. Issues

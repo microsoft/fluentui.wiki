@@ -16,11 +16,11 @@ Give yourself enough time to review. The general wisdom is that it will take 1-2
 
 * Using `any` without comments. Make sure that opting out of typing is commented.
 
-* Using commenting formats other than JDoc for props/methods/classes. 
+* Using commenting formats other than JSDoc for props/methods/classes (or using JSDoc annotations which are unnecessary with typescript).
 
 * Poorly named variables/methods that don't describe purpose (e.g. `isFlag1`)
 
-* Inconsistent patterns (e.g. `onChange` vs `onChanged`.)
+* Inconsistent patterns, e.g. `onChange` (good) vs `onChanged` (bad)
 
 * Inefficient approaches. This might be runtime cost, but also concerning bundle size.
 
