@@ -18,7 +18,7 @@ Fabric has separate branches with the code from previous major releases, such as
 
 ### Node version setup
 
-The `5.0` and `6.0` branches **require using Node 8 or 10** to build. We recommend using `nvm` (Node Version Manager) to manage and switch Node versions.
+We recommend using `nvm` (Node Version Manager) to manage and switch Node versions. The `5.0` and `6.0` branches **require using Node 8 or 10** to build. (These steps are also useful if you're developing on `master` but need to use an older Node version in another repo.)
 
 First, **uninstall your globally-installed version of Node**.
 
