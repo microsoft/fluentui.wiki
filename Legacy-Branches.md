@@ -1,6 +1,6 @@
 **Note: This page is about *contributing changes* to legacy versions of the UI Fabric library, not using them in your app. If you're consuming Fabric/Fluent UI React, please use the latest version if possible!**
 
-(If you must use an old version, the process for consuming it is similar; just substitute the old version number when installing, e.g. `npm install --save office-ui-fabric@6`. Also, be sure to reference the correct version of the control documentation: [here for version 6](https://developer.microsoft.com/en-us/fabric#/controls/web?fabricVer=6) or [here for version 5](https://developer.microsoft.com/en-us/fabric#/components?fabricVer=5).)
+(If you must use an old version, the process for consuming it is similar; just substitute the old version number when installing, e.g. `npm install --save office-ui-fabric@6`. Also, be sure to reference the correct version of the control documentation: [here for version 6](https://developer.microsoft.com/en-us/fluentui#/controls/web?fabricVer=6) or [here for version 5](https://developer.microsoft.com/en-us/fluentui#/components?fabricVer=5).)
 
 -------
 
@@ -18,7 +18,7 @@ Fabric has separate branches with the code from previous major releases, such as
 
 ### Node version setup
 
-We recommend using `nvm` (Node Version Manager) to manage and switch Node versions. The `5.0` and `6.0` branches **require using Node 8 or 10** to build. (These steps are also useful if you're developing on `master` but need to use an older Node version in another repo.)
+We recommend using `nvm` (Node Version Manager) to manage and switch Node versions. The `5.0` and `6.0` branches **require using Node 8 or 10** to build. *(These steps are also useful if you're developing on `master` but need to use an older Node version in another repo.)*
 
 First, **uninstall your globally-installed version of Node**.
 
@@ -34,7 +34,7 @@ The next steps vary by platform.
         3. Install that version: `nvm install x.y.z`
     2. Reinstall yarn: `npm install -g yarn@1`
     3. Optional: reinstall any other npm packages you previously had globally installed
-3. Install an old Node version for legacy branch development:
+3. *(Only if developing on an old branch)* Install an old Node version for legacy branch development:
     1. Find the full 10.x or 8.x version number to install. One way is to look at the version number in the filenames on [this page for 10.x](https://nodejs.org/download/release/latest-v10.x/) or [this page for 8.x](https://nodejs.org/download/release/latest-v8.x/). For demo purposes we'll call it `x.y.z` (you'll need to use the real version number instead).
     2. Install that version: `nvm install x.y.z`
 4. To switch between the Node versions later, run `nvm use x.y.z` where `x.y.z` is the full version number.
@@ -49,7 +49,7 @@ The next steps vary by platform.
     2. Set that version as your default: `nvm alias default lts`
     3. Reinstall yarn: `npm install -g yarn@1`
     4. Optional: Reinstall any other packages you previously had globally installed
-3. Install an old Node version for legacy branch development: either `nvm install 10` or `nvm install 8`
+3. *(Only if developing on an old branch)* Install an old Node version for legacy branch development: either `nvm install 10` or `nvm install 8`
 4. When working in the old branch, run `nvm use 10` (or `nvm use 8`) *each time you open a new terminal* (or you can temporarily change the default by running `nvm alias default 10` then changing it back later)
 
 ### Working copy setup
