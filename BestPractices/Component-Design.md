@@ -274,9 +274,9 @@ Some components allow users to override the root DOM element that is rendered by
 When designing components you can choose to allow the user to do the same. The component should render a particular element by default but render the component passed through the `as` prop instead when it is provided. For example:
 
 ```tsx
-function MyLink({ as = 'a', text = 'Hello' }) {
+function MyLink({ as: Root = 'a', text = 'Hello' }) {
   return (
-    <props.a></props.a>
+    <Root>{text}</Root>
   );
 }
 ```
