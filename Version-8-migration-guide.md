@@ -454,7 +454,7 @@ The following components have been removed or deprecated from `@fluentui/react-e
 - Deprecated `Slider`: we kept this one for now since it provides some functionality not currently implemented by the `@fluentui/react` `Slider`, but it will also be superseded by convergence work in the future.
 - Removed `Toggle`: superseded by convergence work.
 
-The previous implementation of `Card` (which was never officially released) has been entirely removed from `@fluentui/react-cards`, which now exports the work-in-progress converged `Card` instead. (If you were using the old `Card`, please file an issue and we can discuss possible approaches.)
+~~The previous implementation of `Card` (which was never officially released) has been entirely removed from `@fluentui/react-cards`, which now exports the work-in-progress converged `Card` instead.~~ We've decided to re-introduce the Card (marked as deprecated) under `@fluentui/react-cards`, and rename the converged package to `@fluentui/react-card`. See [this issue](https://github.com/microsoft/fluentui/issues/18648) for progress.
 
 ### Removed internal paths
 
