@@ -39,11 +39,21 @@ Create a GitHub Issue for your component, with the label `Type: Epic`. This will
 There should be a package in the fluentui repo for the component, named like `react-componentname` (e.g. [`react-button`](https://github.com/microsoft/fluentui/tree/master/packages/react-button)). If the package doesn't exist yet, you can create a new one.
 
 ```bash
+# NOTE: execute this command from monorepo root
 $ yarn create-package
+```
+
+After the package was created, make sure to run our migration generator:
+> [learn more about the migration generator](https://github.com/microsoft/fluentui/blob/master/tools/generators/migrate-converged-pkg/README.md)
+
+```bash
+# NOTE: execute this command from monorepo root
+$ yarn nx workspace-generator migrate-converged-pkg --name='<your-package-name>'
 ```
 
 Within the package, you can create a sub folder for the component.
 ```bash
+# NOTE: execute this command from monorepo root
 $ yarn create-component
 ```
 
