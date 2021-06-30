@@ -334,6 +334,7 @@ To apply arbitrary native props to the hidden checkbox input element (used for a
 
 - Removed default values of `min` and `max` (formerly 0 and 100).
 - If `value` is provided, the `SpinButton` will now use strict controlled behavior (the displayed value won't update until the `value` prop changes). Use `defaultValue` for uncontrolled behavior.
+- `onChange` now has custom handling and is only called when the SpinButton's value is "committed" (blur, enter, or spin). If you were previously using the native `onChange` prop (applied to the component's root `div`) to be notified of every keystroke, use `onInput` instead.
 - Simplified props to `ISpinButtonStyles` to include only the parts of the component to bring in line with other components. As a result, the following props have been removed (see below for migration tips):
   - `arrowButtonsContainerDisabled`
   - `inputDisabled`
