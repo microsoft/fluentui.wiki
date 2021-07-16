@@ -8,6 +8,8 @@ Once you have defined the [`theme`](https://github.com/microsoft/fluentui/wiki/T
 
 Starting in `@fluentui/react@8`, we've introduced a new component called `ThemeProvider`. It's designed to provide a contextual theme down to its child components. By default, it provides the Fluent theme. You can pass a partial or full theme you have created using `theme` prop. `ThemeProvider` will then merge it with the default (Fluent) theme and provide down to its children.
 
+**NOTE:** `ThemeProvider` was previously published under `@fluentui/react-theme-provider`. For various reasons, it was moved from that package into `@fluentui/react` itself in version 8, so **do not use `@fluentui/react-theme-provider` in version 8.**
+
 Here is a basic example of using `ThemeProvider`:
 ```tsx
 import { ThemeProvider, PartialTheme } from '@fluentui/react';

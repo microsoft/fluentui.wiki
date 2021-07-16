@@ -95,7 +95,7 @@ The following table shows the new package names. For more details and history, [
 | `merge-styles`                 | same                         | `MergeStyles`               |
 | `monaco-editor`                | same                         | `FluentUIReactMonacoEditor` |
 | `office-ui-fabric-react`       | `@fluentui/react`            | `FluentUIReact`             |
-| `react-cards`                  | same name; old Card implementation removed |               |
+| `react-cards`                  | same ([reintroduced here](https://github.com/microsoft/fluentui/pull/18965)) | `FluentUIReactCards` |
 | `react-hooks`                  | same                         | `FluentUIReactHooks`        |
 | `set-version`                  | same                         |                             |
 | `styling`                      | `style-utilities`            |                             |
@@ -113,6 +113,10 @@ The following packages have been discontinued:
 
 - `@uifabric/fluent-theme`: Constants have been moved to `@fluentui/theme`. Styles are now the default.
 - `@uifabric/mdl2-theme`: This styling is deprecated (though you can continue to use version 7 of the package if needed).
+
+#### ThemeProvider location changes
+
+A preview of `ThemeProvider` was published with version 7 under `@fluentui/react-theme-provider`. For various reasons, it was moved from that package into `@fluentui/react` itself in version 8, so **do not use `@fluentui/react-theme-provider` in version 8.**
 
 ----
 
@@ -200,6 +204,8 @@ We know that the number of possible theming approaches and lack of clear guidanc
 Please see [this wiki page](https://github.com/microsoft/fluentui/wiki/How-to-apply-theme-to-Fluent-UI-React-components) and the [ThemeProvider README](https://github.com/microsoft/fluentui/blob/master/packages/react/src/utilities/ThemeProvider/README.md) for details about usage and migration.
 
 The `Fabric` and `Customizer` components have been deprecated in favor of `ThemeProvider`. (If you're using `Customizer` for purposes besides theming, please let us know.)
+
+**NOTE:** `ThemeProvider` was previously published under `@fluentui/react-theme-provider`. For various reasons, it was moved from that package into `@fluentui/react` itself in version 8, so **do not use `@fluentui/react-theme-provider` in version 8.**
 
 ----
 
@@ -455,7 +461,7 @@ The following components have been removed or deprecated from `@fluentui/react-e
 - Deprecated `Slider`: we kept this one for now since it provides some functionality not currently implemented by the `@fluentui/react` `Slider`, but it will also be superseded by convergence work in the future.
 - Removed `Toggle`: superseded by convergence work.
 
-~~The previous implementation of `Card` (which was never officially released) has been entirely removed from `@fluentui/react-cards`, which now exports the work-in-progress converged `Card` instead.~~ We've decided to re-introduce the Card (marked as deprecated) under `@fluentui/react-cards`, and rename the converged package to `@fluentui/react-card`. See [this issue](https://github.com/microsoft/fluentui/issues/18648) for progress.
+~~The previous implementation of `Card` (which was never officially released) has been entirely removed.~~ As of [this PR](https://github.com/microsoft/fluentui/pull/18965), the deprecated experimental Card has been re-introduced under `@fluentui/react-cards`. Please don't use it in new code.
 
 ### Removed internal paths
 
