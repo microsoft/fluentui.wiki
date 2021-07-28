@@ -5,14 +5,10 @@
 For basic instructions on getting Next.js set up, see https://nextjs.org/
 
 1. Get a basic next.js setup running, rendering a page from the `pages` folder, as guided by the tutorial.
-2. Add the Fluent UI dependencies: `@fluentui/react`, `@uifabric/utilities` and `@uifabric/merge-styles`.
+2. Add a dependency on `@fluentui/react`
 
 ```bash
-# Fluent UI React (Fabric) 7 or earlier
-yarn add @uifabric/merge-styles @fluentui/react
-
-# Fluent UI React 8+
-yarn add @fluentui/merge-styles @fluentui/react
+yarn add @fluentui/react
 ```
 
 1. Create a `_document.js` file under your `pages` folder with the following content:
@@ -20,10 +16,9 @@ yarn add @fluentui/merge-styles @fluentui/react
 ```tsx
 import * as React from 'react';
 import Document, { Head, Html, Main, NextScript } from 'next/document';
-// Fluent UI React 8+
-import { Stylesheet, InjectionMode, resetIds } from '@fluentui/react/lib/Utilities';
+import { Stylesheet, InjectionMode, resetIds } from '@fluentui/react';
 // Fluent UI React (Fabric) 7 or earlier
-// import { Stylesheet, InjectionMode, resetIds } from 'office-ui-fabric-react/lib/Utilities';
+// import { Stylesheet, InjectionMode, resetIds } from 'office-ui-fabric-react';
 
 // Do this in file scope to initialize the stylesheet before Fluent UI React components are imported.
 const stylesheet = Stylesheet.getInstance();
@@ -81,7 +76,6 @@ import {
 initializeIcons();
 
 const Index = () => (
-  // NOTE: Use Fabric instead in version 7 or earlier
   <ThemeProvider>
     <div>
       <PrimaryButton>Hello, world</PrimaryButton>
@@ -123,7 +117,6 @@ import {
   ThemeProvider // NOTE: Use Fabric instead in version 7 or earlier
   // ...
 } from '@fluentui/react';
-// Fluent UI React 8+
 import { renderStatic } from '@fluentui/merge-styles/lib/server';
 // Fluent UI React (Fabric) 7 or earlier
 // import { renderStatic } from '@uifabric/merge-styles/lib/server';
@@ -133,7 +126,6 @@ import './styles.css';
 initializeIcons();
 
 function App() {
-  // NOTE: Use Fabric instead in version 7 or earlier
   return <ThemeProvider>...content goes here...</ThemeProvider>;
 }
 
@@ -150,28 +142,26 @@ serverRenderExample();
 
 In unit or end-to-end tests that run in an SSR-like (non-browser) environment such as Node, you'll need to disable style loading.
 
-```typescript
-import { initializeIcons } from '@fluentui/react';
+```js
+const { initializeIcons, setSSR, setRTL, setResponsiveMode, ResponsiveMode } = require('@fluentui/react');
+const themeLoader = require('@microsoft/load-themed-styles');
+
 initializeIcons('dist/');
 
 // Configure load-themed-styles to avoid registering styles.
-const themeLoader = require('@microsoft/load-themed-styles');
 themeLoader.configureLoadStyles(styles => {
   // noop
 });
 
 // Set ssr mode to true, and rtl to false.
-const library = require('@fluentui/react/lib/Utilities');
-library.setSSR(true);
-library.setRTL(false);
+setSSR(true);
+setRTL(false);
 
 // Assume a large screen.
-const responsiveLib = require('@fluentui/react/lib/ResponsiveMode');
-responsiveLib.setResponsiveMode(responsiveLib.ResponsiveMode.large);
+setResponsiveMode(ResponsiveMode.large);
 ```
 
-You'll also want to mock out requiring `.scss` files.
-In Jest:
+You'll also want to mock out requiring `.scss` files. In Jest:
 
 ```js
   moduleNameMapper: {
@@ -199,7 +189,7 @@ configureLoadStyles((styles: string) => {
 
 import * as React from 'react';
 import * as ReactDOMServer from 'react-dom/server';
-import { Text } from '@fluentui/react/lib/Text';
+import { Text } from '@fluentui/react';
 
 let body = ReactDOMServer.renderToString(<Text>hello</Text>);
 
