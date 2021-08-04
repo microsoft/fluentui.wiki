@@ -34,7 +34,7 @@ To test local changes in IE 11, you must use the legacy demo app (`yarn start:le
 CodePen's main UI doesn't support IE 11, but you can view a pen in IE 11 using debug mode.
 1. Open the pen in another browser
 2. If it's not your pen, create a fork (you can only create debug mode links for your own pens)
-3. In the view menu, choose "Debug mode" and copy the URL of the tab that opens.
+3. In the view menu, choose "Debug mode", copy the URL of the tab that opens, and paste that into IE 11
 <!-- this image URL format won't display in editor previews but works properly on the actual page -->
 ![debug mode setting](images/debug-mode.png)
 
