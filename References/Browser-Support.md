@@ -1,21 +1,40 @@
 # Browser support
 
-Fluent UI React supports many commonly used web browsers such as Internet Explorer, Google Chrome, Mozilla Firefox, Apple Safari, and Microsoft Edge. For browsers outside of this  matrix, proper behavior of the components may be good but is not guaranteed.
+Fluent UI React supports many commonly used web browsers such as Google Chrome, Mozilla Firefox, Apple Safari, and Microsoft Edge. For browsers outside of this matrix, proper behavior of the components may be good but is not guaranteed.
 
-| Browser                                             | Supported | Not supported |
-|-----------------------------------------------------|:---------:|:-------------:|
-| Microsoft Edge Chromium                             |     X     |               |
-| Microsoft Edge Legacy                               |     X     |               |
-| Internet Explorer 11                                |     X     |               |
-| Internet Explorer 10                                |           |       X       |
-| Internet Explorer 9                                 |           |       X       |
-| Google Chrome (latest 2 versions)                   |     X     |               |
-| Mozilla Firefox (latest 2 versions)                 |     X     |               |
-| Apple Safari (latest 2 versions)                    |     X     |               |
+| Browser                             | `@fluentui/react` version 8 | `office-ui-fabric-react` version 7 | `@fluentui/react-northstar` | `@fluentui/react-components` version 9 |
+|-------------------------------------|---|---|---|---|
+| Microsoft Edge Chromium             | ✅ | ✅ | ✅ | ✅ |
+| Google Chrome (latest 2 versions)   | ✅ | ✅ | ✅ | ✅ |
+| Mozilla Firefox (latest 2 versions) | ✅ | ✅ | ✅ | ✅ |
+| Apple Safari (latest 2 versions)    | ✅ | ✅ | ✅ | ✅ |
+| Microsoft Edge Legacy               | See below | ✅ |   |   |
+| Internet Explorer 11                | See below | ✅ |   |   |
+| Internet Explorer 9, 10             |    |   |   |   |   |
 
 
-Between now and end of year 2020, we will only fix IE 11 and Edge Legacy bugs if:
+Between now and end of year 2020, we will only fix IE 11 and Edge Legacy bugs in `@fluentui/react` if:
 1. They block major functionality
 2. There is a major accessibility bug
 
 After the end of the year 2020, we will not be fixing these bugs unless there is a high priority partner escalation that will cause a legal problem.
+
+## Testing `@fluentui/react` version 8 in IE 11
+
+### Doc/demo sites
+
+The public doc site (https://developer.microsoft.com/fluentui) and legacy demo site (https://aka.ms/fluentdemo) should both work in IE 11.
+
+### Testing local changes
+
+To test local changes in IE 11, you must use the legacy demo app (`yarn start:legacy`) due to lack of IE 11 support in storybook. You'll also need to edit a registry setting [as detailed here](https://github.com/microsoft/fluentui/issues/19222#issuecomment-892886588).
+
+### CodePen
+
+CodePen's main UI doesn't support IE 11, but you can view a pen in IE 11 using debug mode.
+1. Open the pen in another browser
+2. If it's not your pen, create a fork (you can only open debug mode for your own pens)
+3. In the view menu, choose "Debug mode" and copy the URL of the tab that opens.
+![debug mode setting](../images/debug-mode.png)
+
+Once generated, a debug mode link can be viewed by anyone, but they expire after a certain period of time and have to be re-generated (so it's not very useful putting them in issue descriptions/comments).
