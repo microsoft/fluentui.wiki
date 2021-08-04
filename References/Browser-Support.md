@@ -35,6 +35,6 @@ CodePen's main UI doesn't support IE 11, but you can view a pen in IE 11 using d
 1. Open the pen in another browser
 2. If it's not your pen, create a fork (you can only open debug mode for your own pens)
 3. In the view menu, choose "Debug mode" and copy the URL of the tab that opens.
-![debug mode setting](../images/debug-mode.png)
+![debug mode setting](images/debug-mode.png)
 
 Once generated, a debug mode link can be viewed by anyone, but they expire after a certain period of time and have to be re-generated (so it's not very useful putting them in issue descriptions/comments).
