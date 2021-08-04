@@ -13,11 +13,11 @@ Fluent UI React supports many commonly used web browsers such as Google Chrome, 
 | Internet Explorer 9, 10             |    |   |   |   |   |
 
 
-Between now and end of year 2020, we will only fix IE 11 and Edge Legacy bugs in `@fluentui/react` if:
+Between now and end of Febuary 2022, we will only fix IE 11 and Edge Legacy bugs in `@fluentui/react` if:
 1. They block major functionality
 2. There is a major accessibility bug
 
-After the end of the year 2020, we will not be fixing these bugs unless there is a high priority partner escalation that will cause a legal problem.
+After the end of Febuary 2022, we will not be fixing these bugs unless there is a high priority partner escalation that will cause a legal problem.
 
 ## Testing `@fluentui/react` version 8 in IE 11
 
