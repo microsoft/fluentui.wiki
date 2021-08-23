@@ -16,6 +16,7 @@ _(Phase 1 & 2)_
 *  Tooltip
 
 **Additional to include in the BETA release if ready before release.**
+
 _(Phase 3 - Control candidates to be considered by the team as extra)_
 *  Label
 *  Checkbox
