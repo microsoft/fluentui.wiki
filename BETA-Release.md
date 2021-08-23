@@ -1,4 +1,4 @@
-# React Component - BETA
+# React Component for BETA
 
 ### Beta quality controls required (in @fluentui/react-components)
 _(Phase 1 & 2)_
@@ -21,7 +21,7 @@ _(Phase 3 - Control candidates to be considered by the team as extra)_
 *  Label
 *  Checkbox
 
-## Browser support matrix ### 
+## Browser support matrix for BETA ### 
 
 Fluent UI React supports many commonly used web browsers such as Internet Explorer, Google Chrome, Mozilla Firefox, Apple Safari, and Microsoft Edge. For browsers outside of this matrix, proper behavior of the components may be good but is not guaranteed.
 
