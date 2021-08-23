@@ -1,7 +1,7 @@
 # React Component - BETA
 
 ### Beta quality controls required (in @fluentui/react-components)
-(Phase 1 & 2)
+_(Phase 1 & 2)_
 *  Accordion
 *  Avatar
 *  Badge
@@ -15,8 +15,8 @@
 *  Text
 *  Tooltip
 
-### Additional to include in the BETA release if ready before release.
-(Phase 3 - Control candidates to be considered by the team as extra)
+**Additional to include in the BETA release if ready before release.**
+_(Phase 3 - Control candidates to be considered by the team as extra)_
 *  Label
 *  Checkbox
 
