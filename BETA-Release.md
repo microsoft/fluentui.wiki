@@ -20,7 +20,7 @@
 *  Label
 *  Checkbox
 
-## Browser support matrix for v9 ### 
+## Browser support matrix ### 
 
 Fluent UI React supports many commonly used web browsers such as Internet Explorer, Google Chrome, Mozilla Firefox, Apple Safari, and Microsoft Edge. For browsers outside of this matrix, proper behavior of the components may be good but is not guaranteed.
 
