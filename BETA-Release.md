@@ -1,4 +1,4 @@
-# React Component - BETA Release 2021
+# React Component - BETA
 
 ### Beta quality controls required (in @fluentui/react-components)
 (Phase 1 & 2)
@@ -16,10 +16,33 @@
 *  Tooltip
 
 ### Additional to include in the BETA release if ready before release.
-(Phase 3 - Control candidates to consider by the team)
+(Phase 3 - Control candidates to be considered by the team as extra)
 *  Label
 *  Checkbox
 
+## Browser support matrix for v9 ### 
+
+Fluent UI React supports many commonly used web browsers such as Internet Explorer, Google Chrome, Mozilla Firefox, Apple Safari, and Microsoft Edge. For browsers outside of this matrix, proper behavior of the components may be good but is not guaranteed.
+
+Browser | Supported | Not supported
+-- | -- | --
+Microsoft Edge Chromium | X |  
+Microsoft Edge Legacy |   | X
+Internet Explorer 11 |   | X
+Internet Explorer 10 |   | X
+Internet Explorer 9 |   | X
+Google Chrome (latest 2 versions) | X |  
+Mozilla Firefox (latest 2 versions) | X |  
+Apple Safari (latest 2 versions) | X |  
+**Mobile**|
+Edge Chromium on Mobile | X |  
+Google Chrome on Mobile | X |
+iOS Safari (latest 2 versions) | X |  
+Android Safari (latest 2 versions) | X |  
+
+BETA packages are the first official version available. This means that the API has not been examined beyond initial implementation. BETA packages may or may not have documentation, however they have had a basic level of testing across a number of different devices.
+
+We will not be fixing bugs in BETA unless there is a high priority partner escalation that will cause a legal problem. Follow-up work that include (fixes, tests) is scheduled After BETA. 
 
 
 ## Definition of Done for BETA
