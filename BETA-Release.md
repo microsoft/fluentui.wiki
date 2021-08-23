@@ -62,12 +62,12 @@ We will not be fixing bugs in BETA unless there is a high priority partner escal
 	- [X]  c) Output of the API - Should be easily done with the Control Add-in
 	- [X]  b) [Optional] A link that points to known issues or bugs with the component on GitHub.
 6. **Passes all conformance tests:** 
-	- [X]  a) Passes all the current/required testing: i.e. Regression, bundling, unit tests, ..
+	- [X]  a) Passes all the current/required testing: i.e. Regression, bundling, unit tests..
 7. Component has been tested. against our Browser Matrix: 
-	- [X]  a) See issue #19117
+	- [X]  a) See above
 8. **Supports a11y:** 
 	- [X]  a) High Contrast Mode 
-	- [X]  b) Narrator - As defined by our AT/Browser Matrix (#19117)
+	- [X]  b) Narrator - As defined by our AT/Browser Matrix (see above)
 	- [X]  c) Keyboarding
 9. **Supports Design Tokens/Theming:** 
 	- [X]  a) Light Mode
