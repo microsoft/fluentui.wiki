@@ -74,6 +74,6 @@ We will not be fixing bugs in BETA unless there is a high priority partner escal
 	- [X]  b) Dark Mode
 	- [X]  c) Supports all current out of the box Themes
 10. **Supports Build-time CSS optimizations:**
-	- [X] a) What re the current CSS optimizations we have in Fluent 
+	- [X] a) Supports the current CSS optimizations we have in place.
 11. **Supports SSR:** 
-	- [X] a)  Support the current SSR test we have in place.
+	- [X] a) Supports the current SSR test we have in place.
