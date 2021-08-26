@@ -38,8 +38,8 @@ Apple Safari (latest 2 versions) | X |  
 **Mobile**|
 Edge Chromium on Mobile | X |  
 Google Chrome on Mobile | X |
-iOS Safari (latest 2 versions) | X |  
-Android Safari (latest 2 versions) | X |  
+iOS Safari (latest version) | X |  
+Android Safari (latest version) | X |  
 
 BETA packages are the first official version available. This means that the API has not been examined beyond initial implementation. BETA packages may or may not have documentation, however they have had a basic level of testing across a number of different devices.
 
