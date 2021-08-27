@@ -5,7 +5,7 @@
   * [Migration guide](Version-8-migration-guide)
 * [Contributing to the `7.0` branch](Contributing-to-the-7.0-branch)
 * [How to apply themes (version 7/8)](How-to-apply-theme-to-Fluent-UI-React-components)
-* [FluentUI BETA Release](BETA-Release)
+* [Fluent UI v9 Beta Release](Beta-Release)
 
 ### Planning & process
 * [Fluent UI React roadmap](Fluent-UI-React-Roadmap)
