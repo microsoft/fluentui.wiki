@@ -9,8 +9,6 @@
 
 ### Planning & process
 * [Fluent UI React roadmap](Fluent-UI-React-Roadmap)
-* [Quarterly OKRs](Fluent-UI-Objectives)
-  * [Current - Q2 2021](Fluent-UI-React-OKRs-Q2-2021)
 * [Monthly project cycles](Fluent-UI-Project-Cycles)
 * [Planning and development process](Fluent-UI-Dev-Process) (for work by the core team)
    * [Project template](Fluent-UI-Project-Template)
