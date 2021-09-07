@@ -1,4 +1,4 @@
-This roadmap represents the currently planned work for Fluent UI React over the next 2 quarters. 
+This roadmap represents the currently planned work for Fluent UI React
 
 As an open source project, features not tracked on this roadmap may be submitted by the community. To make a request for a feature to be added to this roadmap, please submit an [issue on github](https://github.com/microsoft/fluentui/issues/new/choose). 
 
@@ -10,45 +10,22 @@ As an open source project, features not tracked on this roadmap may be submitted
 |:------------------|
 |Post any questions or feedback on our Roadmap over on the [Q&A Discussions](https://github.com/microsoft/fluentui/discussions/categories/q-a)
 
-## Q1 (Jan-Mar) 2021
-### Component Convergence
-- Write up component model, share broadly for feedback
-- Write up theming approach, share broadly for feedback
-- Write up styling approach, share broadly for feedback
-- Write up accessibility approach, share broadly for feedback
-- Initial round of Fluent UI baseline components in experimental phase
-  - [ ] Button
-  - [ ] Separator
-  - [ ] Link
-  - [ ] Avatar
-  - [ ] Callout
-  - [ ] Text
-  - [ ] Menu
-  - [ ] Icon
-  - [ ] FocusZone
-  - [ ] Image
-  - [ ] Badge
-  - [ ] OverflowSet (stretch)
-  - [ ] Stack (stretch)
+## Q3 (July-Sept) 2021
+### Baseline Components
+- Define Beta quality for components
+- Ship Phase 1 and 2 components at Beta Quality (in @fluentui/react-components)
+  - Avatar, Button (and variants), Icon, Link, Divider, FluentProvider, Menu, Popover, Text, Tooltip, Accordion, Badge
+- Deliver Phase 3 and 4 components converged and released at least Alpha Quality (in individual packages): 
+  - Input, Dropdown, Image, Checkbox, TextArea, Label, Loader, Radio, Slider, Toggle, Dialog
+### Deliver beta quality of @fluentui/react-components
+- Complete known breaking changes in foundation: make-styles, providers, theme
+- Deliver testing capabilities for:
+  - Accessibility test coverage for all components in @fluentui/react-components
+  - Perf test covergae for all components
+  - Bundle size
+- Author and publish a set of guides
+  - Theme compatibility guide
+  - Migration guide for library concepts
+  - Core documentation and getting started
 
-### Version 8 official release
-- [ ] Verify version 8 beta with partners
-- [ ] Release version 8.0.0
-- [ ] Help internal partners upgrade
-
-## Q2 (Apr-Jun) 2021
-### Component Convergence
-- Bring previously experimental components to preview phase
-- Next round of Fluent UI baseline components in experimental phase
-  - [ ] RadioGroup
-  - [ ] Tabs
-  - [ ] TextField (Form support)
-  - [ ] Dialog (stretch)
-- Looking for contribution on the following components 🙏
-  - [ ] Checkbox
-  - [ ] Tooltip
-  - [ ] Toggle
-  - [ ] Spinner
-  - [ ] Slider
-  - [ ] Label
 
