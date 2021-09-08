@@ -44,3 +44,7 @@ Examples of what to say (illustrative, not prescriptive nor exhaustive):
 Note that the examples above of what to say are only meant to be illustrative and not definitive.
 
 Additionally, if the bot has misinterpreted you or you have changed your mind, you can express such an intent with a phrase like "nevermind" or "forget what I just told you".
+
+### Enforcement of policies
+
+Enforcement of auto-merge comments is handled by the `auto-merge.config.enforce` status check. It's intended to run for each PR and automatically succeed if no AutoMerge policies apply. If this stops working, contact the bot team (check internal wiki for contact info).
