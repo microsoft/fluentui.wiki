@@ -16,6 +16,17 @@ Types and interfaces can often be used [interchangeably](https://www.typescriptl
 
   Discriminated unions are helpful when using components through TSX/JSX from a component library. The various attributes on the element that control the component are strings that need to be one-of from a set of values. `position: 'before' | 'after'` for example.
 
+## Use discriminated union over boolean for mutually exclusive props
+Boolean properties are convenient to set in TSX and are appropriate for flag values.
+
+For example, a Tooltip component may have an option to show an arrow pointing at the target. `withArrow: boolean`. Callers can easily set this in TSX `<Tooltip withArrow />`.
+
+If there are properties that are mutually exclusive, then a discriminated union is a better choice. The caller cannot accidentally specify multiple values which could lead to unpredictable behavior. 
+
+Going back to the Tooltip component, it might have different options for position relative to the target.  If these were boolean values like `before?: boolean`, `after?: boolean`, or `cover?: boolean`, the caller could write `<Tooltip before after cover />`.  It is much clearer to specify `<Tooltip position="before" />`.
+
+If you have only a single optional value today, but think there could be multiple values in the future, have a discriminated union with one value.  For example: `border?: 'rounded'`.
+
 ## Prefer to inline small & independent discriminated unions
 When a property type is a discriminated union, it is tempting to declare and export a type for it.
 
