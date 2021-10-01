@@ -51,7 +51,8 @@ If there are properties that are mutually exclusive, then a discriminated union 
 
 Going back to the Tooltip component, it might have different options for position relative to the target.  If these were boolean values like `before?: boolean`, `after?: boolean`, or `cover?: boolean`, the caller could write `<Tooltip before after cover />`.  It is much clearer to specify `<Tooltip position="before" />`.
 
-If you have only a single optional value today and think there could be multiple values in the future, prefer a discriminated union with one value.  For example: `border?: 'rounded'`.
+## Consider a discriminated union for future additional
+If you have only a single optional value today and think there could be multiple values in the future, prefer a discriminated union with one value.  For example: `border: boolean` would have to be changed to a discriminated union later to support both square, rounded, and circular borders.
 
 ## Prefer to inline small & independent discriminated unions
 When a property type is a discriminated union, it is tempting to declare and export a type for it.
