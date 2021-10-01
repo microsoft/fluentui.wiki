@@ -27,6 +27,13 @@ Going back to the Tooltip component, it might have different options for positio
 
 If you have only a single optional value today, but think there could be multiple values in the future, have a discriminated union with one value.  For example: `border?: 'rounded'`.
 
+## Prefer property names and named values consistent with other components
+Consistent property names across the component library help developers understand how to use your component more quickly because the names are familiar. When there aren't good examples, check out [open-ui.org](https://open-ui.org/) to see what names are commonly used across UI component libraries and frameworks.
+
+For example, a property that controls the overall layout and style of a component is most commonly named `appearance`.  Avoid naming your property display, look, etc.
+
+For example, a discriminated union of sizes is most commonly `'extra-small' | 'small' | 'medium' | 'large' | 'extra-large'`. There are two common outlier sizes `tiny` and `jumbo`. Avoid naming sizes 'ex-s' or 'hugely'.
+
 ## Prefer to inline small & independent discriminated unions
 When a property type is a discriminated union, it is tempting to declare and export a type for it.
 
