@@ -16,7 +16,7 @@ Types and interfaces can often be used [interchangeably](https://www.typescriptl
 
   Discriminated unions are helpful when using components through TSX/JSX from a component library. The various attributes on the element that control the component are strings that need to be one-of from a set of values. `position: 'before' | 'after'` for example.
 
-## Prefer to inline small and independent discriminated unions
+## Prefer to inline small & independent discriminated unions
 When a property type is a discriminated union, it is tempting to declare and export a type for it.
 
 For example a size, `'small' | 'medium' | 'large'` would be easy to define as `export type Size = 'small' | 'medium' | 'large'` and declare `size: Size;`.
