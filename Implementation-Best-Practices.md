@@ -17,6 +17,14 @@ Avoid any hungarian notation of properties. While they can appear helpful when w
 ## List properties in alphabetical order
 Trying to logically group properties is too sensitive to each developers preferences. Listing alphabetically allows developers to easily scan for a property. It also matches with how the API and storybook documentation will list properties.
 
+## Avoid re-declaring properties from native element attributes
+If your component provides a forwardRef to a native element (e.g. Button => <button>) and you intersect React.HTMLAttributes<>, avoid re-declaring those attributes within your component props. Doing so can lead to type mismatch problems.
+
+Avoid names that are commonly used in other HTML elements or attributes. They won't cause a compile or runtime error, but they may be confusing to callers.
+
+## Always use the design names for properties representing parts (a.k.a. slots)
+Part of the design specification process for a component is to identify and name the parts that make up a component visually. When defining properties representing slots for these parts, use the name as specified.
+
 ## Prefer types over interfaces
 Converged components are built using React Hooks and Typescript. Hooks is a functional programming approach that replaces the the object-oriented approach of React component classes. While Typescript supports object-oriented programming through interfaces and classes, it also fully supports functional programming through type declarations, type intersections, and discriminated unions. Because Typescript transpiles to JavaScript, a prototype based language, it provide type inference and [duck typing](https://en.wikipedia.org/wiki/Duck_typing).
 
@@ -43,7 +51,7 @@ If there are properties that are mutually exclusive, then a discriminated union 
 
 Going back to the Tooltip component, it might have different options for position relative to the target.  If these were boolean values like `before?: boolean`, `after?: boolean`, or `cover?: boolean`, the caller could write `<Tooltip before after cover />`.  It is much clearer to specify `<Tooltip position="before" />`.
 
-If you have only a single optional value today, but think there could be multiple values in the future, have a discriminated union with one value.  For example: `border?: 'rounded'`.
+If you have only a single optional value today and think there could be multiple values in the future, prefer a discriminated union with one value.  For example: `border?: 'rounded'`.
 
 ## Prefer to inline small & independent discriminated unions
 When a property type is a discriminated union, it is tempting to declare and export a type for it.
