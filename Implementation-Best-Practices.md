@@ -10,7 +10,9 @@ For example, a discriminated union of sizes is most commonly `'extra-small' | 's
 ## Prefer to minimally distinguish property names
 If a property applies to the component or to the logical element of the component choose an unadorned name. Avoid prefixing the component name (e.g. prefer `icon` over `buttonIcon`) or unnecessary adjectives (e.g. prefer 'shape' over 'overallShape').
 
-If a property applies to a part or slot of a component, prefix/suffix with the part name (e.g. prefer `iconPosition` over 'position'). Prefer to prefix the part name except where the property is acting as a verb (e.g. 'alignContent' over 'contentAlign').  
+If a property applies to a part or slot of a component, prefix/suffix with the part name (e.g. prefer `iconPosition` over 'position'). Prefer to prefix the part name except where the property is acting as a verb (e.g. 'alignContent' over 'contentAlign').
+
+Avoid any hungarian notation of properties. While they can appear helpful when writing the props in Typescript, they are not idomatic when calling from TSX. 
 
 ## List properties in alphabetical order
 Trying to logically group properties is too sensitive to each developers preferences. Listing alphabetically allows developers to easily scan for a property. It also matches with how the API and storybook documentation will list properties.
