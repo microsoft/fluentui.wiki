@@ -27,6 +27,11 @@ Going back to the Tooltip component, it might have different options for positio
 
 If you have only a single optional value today, but think there could be multiple values in the future, have a discriminated union with one value.  For example: `border?: 'rounded'`.
 
+## Prefer an optional property to including 'default', 'none', or 'normal' discriminated union value
+The props for a component should be minimal and complete. Everything necessary to using the component is there (complete) and there aren't two ways of doing that same thing (minimal).
+
+If you have an optional property and have 'default' property, then callers can write `<Component appearance="default">` or <Component /> and get the same result.
+
 ## Prefer to inline small & independent discriminated unions
 When a property type is a discriminated union, it is tempting to declare and export a type for it.
 
