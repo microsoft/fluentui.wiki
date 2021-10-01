@@ -21,18 +21,15 @@ When a property type is a discriminated union, it is tempting to declare and exp
 
 There are few pitfalls with defining and exporting types for every discriminated union:
 - Tightly bound cross-component dependencies. 
+
   If a component A uses the Size type from component B and then component B adds a value to the union, it could break component A. Component A is also less portable. 
+
 - Extra F12 navigation
+
   Developers inspecting the props have to follow the union to understand it rather than seeing the unsion right next to the property. This can lead to duplicate documentation comments on property and type declarations.
+
 - Type explosion/collision in the type declaration files (d.ts). 
+
   While types are compiled away, having many types with potentially conflicting names increases declaration file size without much benefit. 
   Component authors have to be careful to distinguish their type from other component types (e.g. ButtonSize vs. ImageSize).  Otherwise tooling might auto-import the incorrect type.
   Since the practice is to place types in separate .types.ts files, these get exported for the component to use and can be inadvertently exported by index.ts `export * from ...`
-
-
-
-
-
-
-## Avoid property names that conflict with native properties
-
