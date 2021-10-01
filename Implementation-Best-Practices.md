@@ -1,11 +1,11 @@
 # Component Props
 
-## Prefer property names and named values consistent with other components
+## Prefer property names consistent with other components
 Consistent property names across the component library help developers understand how to use your component more quickly because the names are familiar. When there aren't good examples, check out [open-ui.org](https://open-ui.org/) to see what names are commonly used across UI component libraries and frameworks.
 
 For example, a property that controls the overall layout and style of a component is most commonly named `appearance`.  Avoid naming your property display, look, etc.
 
-For example, a discriminated union of sizes is most commonly `'extra-small' | 'small' | 'medium' | 'large' | 'extra-large'`. There are two common outlier sizes `tiny` and `jumbo`. Avoid naming sizes 'ex-s' or 'hugely'.
+This is true for discriminated union values too.  For example, sizes is most commonly `'extra-small' | 'small' | 'medium' | 'large' | 'extra-large'`. There are two common outlier sizes `tiny` and `jumbo`. Avoid naming sizes 'ex-s' or 'hugely'.
 
 ## Prefer to minimally distinguish property names
 If a property applies to the component or to the logical element of the component choose an unadorned name. Avoid prefixing the component name (e.g. prefer `icon` over `buttonIcon`) or unnecessary adjectives (e.g. prefer 'shape' over 'overallShape').
