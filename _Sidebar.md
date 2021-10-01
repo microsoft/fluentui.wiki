@@ -52,7 +52,7 @@
 ### Component creation and convergence
 * [Component convergence guide](Component-Convergence-Guide)
 * [Creating a component](New-Components)
-* [Implementation](https://github.com/microsoft/fluentui/wiki/Implementation-Best-Practices)
+* [Implementation Best Practices](https://github.com/microsoft/fluentui/wiki/Implementation-Best-Practices)
 * [Testing](Testing)
 * [Theming](Theming)
 * [Documenting](API-Documentation)
