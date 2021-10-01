@@ -17,7 +17,9 @@ Types and interfaces can often be used [interchangeably](https://www.typescriptl
   Discriminated unions are helpful when using components through TSX/JSX from a component library. The various attributes on the element that control the component are strings that need to be one-of from a set of values. `position: 'before' | 'after'` for example.
 
 ## Prefer to inline small and independent discriminated unions
-When a property type is a discriminated union, it is tempting to declare and export a type for it.  For example a size, `'small' | 'medium' | 'large'` would be easy to define as `export type Size = 'small' | 'medium' | 'large'` and have `size: Size;`.
+When a property type is a discriminated union, it is tempting to declare and export a type for it.
+
+For example a size, `'small' | 'medium' | 'large'` would be easy to define as `export type Size = 'small' | 'medium' | 'large'` and declare `size: Size;`.
 
 There are few pitfalls with defining and exporting types for every discriminated union:
 - Tightly bound cross-component dependencies. 
@@ -30,6 +32,15 @@ There are few pitfalls with defining and exporting types for every discriminated
 
 - Type explosion/collision in the type declaration files (d.ts). 
 
-  While types are compiled away, having many types with potentially conflicting names increases declaration file size without much benefit. 
+  While types are compiled away, having many types used only in one place increases declaration file size without much benefit. 
+
   Component authors have to be careful to distinguish their type from other component types (e.g. ButtonSize vs. ImageSize).  Otherwise tooling might auto-import the incorrect type.
+
   Since the practice is to place types in separate .types.ts files, these get exported for the component to use and can be inadvertently exported by index.ts `export * from ...`
+
+There are scenarios when you should consider defining a type for a discriminated union:
+- It is used across multiple components within the same package, or multiple times in the same props declaration.
+- There are many union values that it clutters the props declaration.
+- The type is a union of unions (e.g. color: 'brand' | 'neutral' | StatusColor)
+- Callers will need to use the type in TS/JS rather than in just TSX/JSX. 
+- Developers authoring variants of your component will need that type in their component props.
