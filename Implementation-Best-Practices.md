@@ -1,4 +1,4 @@
-**These best practices apply specifically to converged components (v9, `@fluentui/react-components`).**
+**These best practices apply primarily to converged components (v9, `@fluentui/react-components`).**
 
 ## Component Props
 
