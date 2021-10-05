@@ -16,28 +16,20 @@ yarn add @fluentui/react
 ```tsx
 import * as React from 'react';
 import Document, { Head, Html, Main, NextScript } from 'next/document';
-import { Stylesheet, InjectionMode, resetIds } from '@fluentui/react';
+import { Stylesheet, resetIds } from '@fluentui/react';
 // Fluent UI React (Fabric) 7 or earlier
-// import { Stylesheet, InjectionMode, resetIds } from 'office-ui-fabric-react';
+// import { Stylesheet, resetIds } from 'office-ui-fabric-react';
 
-// Do this in file scope to initialize the stylesheet before Fluent UI React components are imported.
 const stylesheet = Stylesheet.getInstance();
-
-// Set the config.
-stylesheet.setConfig({
-  injectionMode: InjectionMode.none,
-  namespace: 'server'
-});
 
 // Now set up the document, and just reset the stylesheet.
 export default class MyDocument extends Document {
   static getInitialProps({ renderPage }) {
-    stylesheet.reset();
     resetIds();
 
     const page = renderPage(App => props => <App {...props} />);
 
-    return { ...page, styleTags: stylesheet.getRules(true) };
+    return { ...page, styleTags: stylesheet.getRules(true), serializedStylesheet: stylesheet.serialize() };
   }
 
   render() {
@@ -45,6 +37,15 @@ export default class MyDocument extends Document {
       <Html>
         <Head>
           <style type="text/css" dangerouslySetInnerHTML={{ __html: this.props.styleTags }} />
+          <!--
+            This is one example on how to pass the data.
+            The main purpose is to set the config before the Stylesheet gets initialised on the client.
+            Use whatever method works best for your setup to achieve that.
+          -->
+          <script type="text/javascript" dangerouslySetInnerHTML={{ __html: `
+            window.FabricConfig = window.FabricConfig || {};
+            window.FabricConfig.serializedStylesheet = ${this.props.serializedStylesheet};
+          ` }} />
         </Head>
         <body>
           <Main />
@@ -90,14 +91,6 @@ const Index = () => (
 );
 export default Index;
 ```
-
-NOTE: You will probably see a warning:
-
-```bash
-index.js:1 Warning: Prop `className` did not match. Server: "ms-Button-label server-label-4" Client: "ms-Button-label label-53"
-```
-
-This is a known warning, and we are investigating ways to solve this.
 
 ## node.js setup
 
