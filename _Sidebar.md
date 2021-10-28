@@ -12,6 +12,7 @@
 * [Monthly project cycles](Fluent-UI-Project-Cycles)
 * [Planning and development process](Fluent-UI-Dev-Process) (for work by the core team)
    * [Project template](Fluent-UI-Project-Template)
+   * [Project retrospective template](Fluent-UI-Project-Retrospective-Template)
 
 ### Usage
 * [Setup (configuring your environment)](Setup)
