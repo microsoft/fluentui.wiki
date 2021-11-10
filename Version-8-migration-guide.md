@@ -465,8 +465,7 @@ The following components have been removed or deprecated from `@fluentui/react-e
 
 ### Removed internal paths
 
-- The `@uifabric/fluent-theme` package has been removed.
-- `FluentStyles` is removed from `@fluentui/react-experiments` since it re-exported `FluentStyles` from `@uifabric/fluent-theme`. Leverage `@fluentui/theme` if you want to replicate the original behavior inside your project.
+- `FluentStyles` is removed from `@fluentui/react-experiments` since it re-exported `FluentStyles` from `@uifabric/fluent-theme`. Leverage `@fluentui/theme` if you want to replicate the original behavior inside your project, although this should not be needed since the `FluentStyles` are the default ones.
 - Removed various files which were originally in `office-ui-fabric-react` and not intended to be part of the public API:
   - `office-ui-fabric-react/src/components/Theme/defaultTheme.ts` (use `@fluentui/theme`)
   - `office-ui-fabric-react/src/customizations/TeamsTheme.ts` (use `@fluentui/theme-samples`)
