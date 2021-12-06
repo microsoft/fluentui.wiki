@@ -12,7 +12,7 @@ As an open source project, features not tracked on this roadmap may be submitted
 
 ## Q4 (Oct-Dec) 2021
 ### Deliver a public preview of @fluentui/react-components
-- Ship a stable component architecture and theme shape
+- Ship a RC component architecture and theme shape
    - Progress: [@fluentui/react-components v9.0.0 Project](https://github.com/orgs/microsoft/projects/182/views/4)
    - Deliverable: @fluentui/react-components@RC
 - Ship Phase 1 and 2 components at Stable Quality (in @fluentui/react-components) 
@@ -29,3 +29,10 @@ As an open source project, features not tracked on this roadmap may be submitted
    - Getting started guide
 - 100% coverage of @fluentui/react-components with docs /examples
 
+## Q1 (Jan-Mar) 2022
+### Deliver an initial release of @fluentui/react-components
+- Ship a stable (v9.0) component architecture and theme shape
+   - Progress: [@fluentui/react-components v9.0.0 Project](https://github.com/orgs/microsoft/projects/182/views/4)
+   - Deliverable: @fluentui/react-components@9.0
+- Phase 1 - 5 components at Stable Quality (in @fluentui/react-components) 
+   - Progress: [Fluent UI React vNext Component Roadmap](vNext-Component-Roadmap)
