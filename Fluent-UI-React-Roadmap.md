@@ -17,6 +17,7 @@ As an open source project, features not tracked on this roadmap may be submitted
    - Deliverable: @fluentui/react-components@RC
 - Ship Phase 1 and 2 components at Stable Quality (in @fluentui/react-components) 
    - Avatar Button (and variants), Icon, Link, Divider, FluentProvider, Menu, Popover, Text, Tooltip, Accordion, Badge
+   - Progress: [Fluent UI React vNext Component Roadmap](vNext-Component-Roadmap)
 - Deliver Phase 3 and 4 components converged and released as Alpha & Beta Quality:
    - Alpha: Input, Dropdown
    - Beta: Image, Checkbox, Label, Radio, Slider, Switch
