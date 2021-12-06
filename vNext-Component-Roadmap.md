@@ -1,3 +1,7 @@
+Below you will find the last updated roadmap for the build out of Fluent UI React vNext components.
+
+for our overall roadmap see the [Fluent UI React Roadmap](Fluent-UI-React-Roadmap)
+
 | Component         | Status                             | ETA          |
 |-------------------|------------------------------------|--------------|
 | Checkbox          | Alpha: react-checkbox              | Alpha - Oct  |
