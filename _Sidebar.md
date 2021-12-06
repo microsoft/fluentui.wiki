@@ -9,7 +9,7 @@
 
 ### Planning & process
 * [Fluent UI React roadmap](Fluent-UI-React-Roadmap)
-* [vNext Component Roadmap](vNext-Component-Roadmap)
+* [Fluent UI React vNext Component Roadmap](vNext-Component-Roadmap)
 * [Monthly project cycles](Fluent-UI-Project-Cycles)
 * [Planning and development process](Fluent-UI-Dev-Process) (for work by the core team)
    * [Project template](Fluent-UI-Project-Template)
