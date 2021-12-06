@@ -28,6 +28,8 @@ As an open source project, features not tracked on this roadmap may be submitted
    - Migration guide for library concepts
    - Getting started guide
 - 100% coverage of @fluentui/react-components with docs /examples
+### Initial partners are excited and enthusiastic to integrate vNext components
+- Working primarily with internal partners at this point for tight feedback loops
 
 ## Q1 (Jan-Mar) 2022
 ### Deliver an initial release of @fluentui/react-components
