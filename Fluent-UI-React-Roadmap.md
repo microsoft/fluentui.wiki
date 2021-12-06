@@ -10,22 +10,20 @@ As an open source project, features not tracked on this roadmap may be submitted
 |:------------------|
 |Post any questions or feedback on our Roadmap over on the [Q&A Discussions](https://github.com/microsoft/fluentui/discussions/categories/q-a)
 
-## Q3 (July-Sept) 2021
-### Baseline Components
-- Define Beta quality for components
-- Ship Phase 1 and 2 components at Beta Quality (in @fluentui/react-components)
-  - Avatar, Button (and variants), Icon, Link, Divider, FluentProvider, Menu, Popover, Text, Tooltip, Accordion, Badge
-- Deliver Phase 3 and 4 components converged and released at least Alpha Quality (in individual packages): 
-  - Input, Dropdown, Image, Checkbox, TextArea, Label, Loader, Radio, Slider, Toggle, Dialog
-### Deliver beta quality of @fluentui/react-components
-- Complete known breaking changes in foundation: make-styles, providers, theme
-- Deliver testing capabilities for:
-  - Accessibility test coverage for all components in @fluentui/react-components
-  - Perf test covergae for all components
-  - Bundle size
+## Q4 (Oct-Dec) 2021
+### Deliver a public preview of @fluentui/react-components
+- Ship a stable component architecture and theme shape
+   - Progress: [@fluentui/react-components v9.0.0 Project](https://github.com/orgs/microsoft/projects/182/views/4)
+   - Deliverable: @fluentui/react-components@RC
+- Ship Phase 1 and 2 components at Stable Quality (in @fluentui/react-components) 
+   - Avatar Button (and variants), Icon, Link, Divider, FluentProvider, Menu, Popover, Text, Tooltip, Accordion, Badge
+- Deliver Phase 3 and 4 components converged and released as Alpha & Beta Quality:
+   - Alpha: Input, Dropdown
+   - Beta: Image, Checkbox, Label, Radio, Slider, Switch
+### Deliver beta quality developer documentation 
 - Author and publish a set of guides
-  - Theme compatibility guide
-  - Migration guide for library concepts
-  - Core documentation and getting started
-
+   - Theme compatibility guide
+   - Migration guide for library concepts
+   - Getting started guide
+- 100% coverage of @fluentui/react-components with docs /examples
 
