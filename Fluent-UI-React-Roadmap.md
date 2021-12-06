@@ -21,6 +21,7 @@ As an open source project, features not tracked on this roadmap may be submitted
 - Deliver Phase 3 and 4 components converged and released as Alpha & Beta Quality:
    - Alpha: Input, Dropdown
    - Beta: Image, Checkbox, Label, Radio, Slider, Switch
+   - Progress: [Fluent UI React vNext Component Roadmap](vNext-Component-Roadmap)
 ### Deliver beta quality developer documentation 
 - Author and publish a set of guides
    - Theme compatibility guide
