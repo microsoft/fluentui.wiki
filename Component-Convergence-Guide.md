@@ -43,14 +43,6 @@ There should be a package in the fluentui repo for the component, named like `re
 $ yarn create-package
 ```
 
-After the package was created, make sure to run our migration generator:
-> [learn more about the migration generator](https://github.com/microsoft/fluentui/blob/master/tools/generators/migrate-converged-pkg/README.md)
-
-```bash
-# NOTE: execute this command from monorepo root and include the @fluentui prefix
-$ yarn nx workspace-generator migrate-converged-pkg --name='<your-package-name>'
-```
-
 Within the package, you can create a sub folder for the component.
 ```bash
 # NOTE: execute this command from monorepo root
