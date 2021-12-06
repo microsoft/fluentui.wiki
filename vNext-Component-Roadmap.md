@@ -2,55 +2,46 @@ Below you will find the last updated roadmap for the build out of Fluent UI Reac
 
 for our overall roadmap see the [Fluent UI React Roadmap](Fluent-UI-React-Roadmap)
 
-| Component         | Status                             | ETA          |
-|-------------------|------------------------------------|--------------|
-| Checkbox          | Alpha: react-checkbox              | Beta - Jan   |
-| Slider            | Alpha: react-slider                | Beta - Mar   |
-| Switch            | Alpha: react-switch                | Beta - Mar   |
-| ArrowKeys         | Alpha: react-tabster               | TBD          |
-| Avatar            | Beta                               | RC - Jan     |
-| Button            | Beta                               | RC - Jan     |
-| ToggleButton      | Beta                               | RC - Jan     |
-| Icon              | Beta                               | RC - Jan     |
-| Link              | Beta                               | RC - Jan     |
-| Divider           | Beta                               | RC - Jan     |
-| FluentProvider    | Beta                               | RC - Jan     |
-| Badge             | Beta                               | RC - Jan     |
-| Text              | Beta                               | RC - Jan     |
-| MenuButton        | Beta                               | RC - Jan     |
-| Menu              | Beta                               | RC - Jan     |
-| Accordion         | Beta                               | RC - Jan     |
-| Popover           | Beta                               | RC - Jan     |
-| Tooltip           | Beta                               | RC - Jan     |
-| Image             | Beta                               | RC - Jan     |
-| CompoundButton    | Beta                               | RC - Jan     |
-| SplitButton       | Beta                               | RC - Jan     |
-| Label             | Beta                               | RC - Jan     |
-| Portal            | Beta                               | Stable - Mar |
-| Card              | Beta                               | Stable - Mar |
-| FocusZone         | Beta: react-tabster                | Stable - TBD |
-| Header            | cut                                | TBD          |
-| Input             | In Progress                        | Alpha - Jan  |
-| Dropdown          | In Progress                        | Alpha - Jan  |
-| Tabs              | In Progress                        | Alpha - Jan  |
-| TextArea          | Not Started                        | Alpha - Mar  |
-| Radio             | Not Started                        | Alpha - Mar  |
-| Dialog            | Not Started                        | Alpha - Jan  |
-| SpinButton        | Not Started                        | Alpha - Jan  |
-| Loader            | Not Started                        | Alpha - Jan  |
-| Shimmer           | Not Started                        | TBD          |
-| ListItem          | Not Started                        | TBD          |
-| OverflowSet       | Not Started                        |              |
-| Pill              | Not Started                        | TBD          |
-| ScrollView        | Not Started                        | TBD          |
-| List (simple)     | Proposed                           | TBD          |
-| Toolbar           | Proposed                           | TBD          |
-| Form              | Proposed                           | TBD          |
-| Field             | Proposed                           | TBD          |
-| Message           | Proposed                           | TBD          |
-| ProgressIndicator | Proposed                           | TBD          |
-| Drawer            | Proposed                           | TBD          |
-| Tree              | Proposed                           | TBD          |
-| Table             | Proposed                           | TBD          |
-| FocusTrapZone     | Use: Components like Popover, etc. | Stable - TBD |
-| Flex              | Use: CSS Flex                      | Stable - TBD |
+| Component         | Phase | Status                | ETA         |
+|-------------------|-------|-----------------------|-------------|
+| Avatar            | 1     | Beta                  | RC - Jan    |
+| Button            | 1     | Beta                  | RC - Jan    |
+| ToggleButton      | 1     | Beta                  | RC - Jan    |
+| Icon              | 1     | Beta                  | RC - Jan    |
+| Link              | 1     | Beta                  | RC - Jan    |
+| Divider           | 1     | Beta                  | RC - Jan    |
+| FluentProvider    | 1     | Beta                  | RC - Jan    |
+| Badge             | 2     | Beta                  | RC - Jan    |
+| Text              | 2     | Beta                  | RC - Jan    |
+| MenuButton        | 2     | Beta                  | RC - Jan    |
+| Menu              | 2     | Beta                  | RC - Jan    |
+| Accordion         | 2     | Beta                  | RC - Jan    |
+| Popover           | 2     | Beta                  | RC - Jan    |
+| Tooltip           | 2     | Beta                  | RC - Jan    |
+| Image             | 3     | Beta                  | RC - Jan    |
+| CompoundButton    | 3     | Beta                  | RC - Jan    |
+| SplitButton       | 3     | Beta                  | RC - Jan    |
+| Label             | 3     | Beta                  | RC - Jan    |
+| Input             | 3     | In Progress           | Alpha - Nov |
+| Checkbox          | 3     | Alpha: react-checkbox | Alpha - Oct |
+| Dropdown          | 3     | In Progress           | Alpha - Nov |
+| TextArea          | 4     | Not Started           | Alpha - Nov |
+| Slider            | 4     | Alpha: react-slider   | Alpha - Oct |
+| Switch            | 4     | Alpha: react-switch   | Alpha - Oct |
+| Radio             | 4     | Not Started           | Alpha - Nov |
+| Dialog            | 4     | Not Started           | Alpha - Nov |
+| Portal            | 4     | Beta                  | RC - Jan    |
+| SpinButton        | 5     | Not Started           | TBD         |
+| Tabs              | 5     | In Progress           | TBD         |
+| Loader            | 5     | Not Started           | TBD         |
+| Card              | 5     | Beta                  | RC - Jan    |
+| List (simple)     | 6     | Proposed              | TBD         |
+| Tree              | 6     | Proposed              | TBD         |
+| Table             | 6     | Proposed              | TBD         |
+| Toolbar           | 6     | Proposed              | TBD         |
+| Form              | 7     | Proposed              | TBD         |
+| Field             | 7     | Proposed              | TBD         |
+| Message           | 7     | Proposed              | TBD         |
+| Shimmer           | 8     | Proposed              | TBD         |
+| ProgressIndicator | 8     | Proposed              | TBD         |
+| Panel             | 8     | Proposed              | TBD         |
