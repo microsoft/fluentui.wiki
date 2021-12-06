@@ -7,7 +7,7 @@ for our overall roadmap see the [Fluent UI React Roadmap](Fluent-UI-React-Roadma
 | Checkbox          | Alpha: react-checkbox              | Beta - Jan   |
 | Slider            | Alpha: react-slider                | Beta - Mar   |
 | Switch            | Alpha: react-switch                | Beta - Mar   |
-| ArrowKeys         | Alpha: react-tabster               |              |
+| ArrowKeys         | Alpha: react-tabster               | TBD          |
 | Avatar            | Beta                               | RC - Jan     |
 | Button            | Beta                               | RC - Jan     |
 | ToggleButton      | Beta                               | RC - Jan     |
