@@ -22,17 +22,17 @@ for our overall roadmap see the [Fluent UI React Roadmap](Fluent-UI-React-Roadma
 | CompoundButton    | 3     | Beta                  | RC - Jan    |
 | SplitButton       | 3     | Beta                  | RC - Jan    |
 | Label             | 3     | Beta                  | RC - Jan    |
-| Input             | 3     | In Progress           | Alpha - Nov |
-| Checkbox          | 3     | Alpha: react-checkbox | Alpha - Oct |
-| Dropdown          | 3     | In Progress           | Alpha - Nov |
-| TextArea          | 4     | Not Started           | Alpha - Nov |
-| Slider            | 4     | Alpha: react-slider   | Alpha - Oct |
-| Switch            | 4     | Alpha: react-switch   | Alpha - Oct |
-| Radio             | 4     | Not Started           | Alpha - Nov |
-| Dialog            | 4     | Not Started           | Alpha - Nov |
+| Input             | 3     | In Progress           | Alpha - Jan |
+| Checkbox          | 3     | Alpha: react-checkbox | Beta - Jan  |
+| Dropdown          | 3     | In Progress           | Alpha - Dec |
+| TextArea          | 4     | Not Started           | Alpha - Jan |
+| Slider            | 4     | Alpha: react-slider   | Beta - Jan  |
+| Switch            | 4     | Alpha: react-switch   | Beta - Jan  |
+| Radio             | 4     | Not Started           | Alpha - Jan |
+| Dialog            | 4     | Not Started           | Alpha - Jan |
 | Portal            | 4     | Beta                  | RC - Jan    |
 | SpinButton        | 5     | Not Started           | TBD         |
-| Tabs              | 5     | In Progress           | TBD         |
+| Tabs              | 5     | In Progress           | Alpha - Dec |
 | Loader            | 5     | Not Started           | TBD         |
 | Card              | 5     | Beta                  | RC - Jan    |
 | List (simple)     | 6     | Proposed              | TBD         |
