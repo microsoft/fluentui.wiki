@@ -2,6 +2,8 @@ Below you will find the last updated roadmap for the build out of Fluent UI Reac
 
 for our overall roadmap see the [Fluent UI React Roadmap](Fluent-UI-React-Roadmap)
 
+Note: These dates are approximate targets for a component and are subject to change as we iterate through the development process. 
+
 | Component         | Phase | Status                | ETA         |
 |-------------------|-------|-----------------------|-------------|
 | Avatar            | 1     | Beta                  | RC - Jan    |
