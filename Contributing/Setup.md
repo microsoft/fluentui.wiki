@@ -17,7 +17,7 @@ This document describes how to set up your development environment and contribut
 - If you don't have a **GitHub account**, [create one](https://github.com/join)
   - Microsoft employees: please [link your GitHub account](https://repos.opensource.microsoft.com) (new or existing) to your MS account
 - Install **[Node.js LTS](https://nodejs.org/en/)** (14 or 16 as of writing)
-  - Optional: If you're developing across multiple repos with varying Node version requirements, you may want to use [`nvm-windows`](https://github.com/coreybutler/nvm-windows) (Windows) or [`nvm`](https://github.com/nvm-sh/nvm) (Mac/Linux) to install and manage Node versions. [More details here.](Legacy-Branches#node-version-setup)
+  - Optional: If you're developing across multiple repos with varying Node version requirements, you may want to use `nvm` to install and manage Node versions. [More details here.](nvm-setup)
 - Install **[Yarn 1](https://classic.yarnpkg.com/) (we do not support Yarn 2)**
   - easiest way: run `npm install -g yarn@1`
 - Install **[Git](https://git-scm.com/)**

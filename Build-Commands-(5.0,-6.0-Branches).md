@@ -2,7 +2,7 @@ This page outlines the major commands used for development in the Fluent UI (Fab
 
 For the **master** or **7.0** branches, [see this page](Build-Commands).
 
-🚨🚨🚨&nbsp; **WARNING** 🚨🚨🚨&nbsp; You **MUST** use **Node 8 or 10** for development in the `5.0` and `6.0` branches. It's recommended to set this up using `nvm`--see instructions on the [Legacy Branches page](Legacy-Branches#node-version-setup).
+🚨🚨🚨&nbsp; **WARNING** 🚨🚨🚨&nbsp; You **MUST** use **Node 8 or 10** for development in the `5.0` and `6.0` branches. It's recommended to set this up using `nvm`--see instructions on the [nvm setup page](nvm-setup).
 
 - Quick references
   - [Repo-wide commands](#quick-reference-repo-wide-commands)
