@@ -11,7 +11,7 @@ As an open source project, features not tracked on this roadmap may be submitted
 |Post any questions or feedback on our Roadmap over on the [Q&A Discussions](https://github.com/microsoft/fluentui/discussions/categories/q-a)
 
 ## Q4 (Oct-Dec) 2021
-### Deliver a public preview of @fluentui/react-components
+### Deliver a ~public~ preview of @fluentui/react-components
 This quarter our goal is to finish all known breaking changes for the core component architecture and release an RC. We also will deliver more components for close internal partners to pick up and use in their applications. We will continue to gather internal partner feedback and validate the architecture and components in large scale web applications. 
 - Ship a RC component architecture and theme shape
    - Progress: [@fluentui/react-components v9.0.0 Project](https://github.com/orgs/microsoft/projects/182/views/4)
