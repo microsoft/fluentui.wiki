@@ -20,23 +20,23 @@ Note: These dates are approximate targets for a component and are subject to cha
 | Accordion         | Nav           | 2     | Beta                  | RC - Jan    | https://www.npmjs.com/package/@fluentui/react-components |
 | Popover           | Surfaces      | 2     | Beta                  | RC - Jan    | https://www.npmjs.com/package/@fluentui/react-components |
 | Tooltip           | Surfaces?     | 2     | Beta                  | RC - Jan    | https://www.npmjs.com/package/@fluentui/react-components |
+| Dropdown          | Pickers       | 3     | In Progress           | Alpha - Feb | N/A                                                      |
+| Input             | FormControls  | 3     | Alpha: react-input    | Alpha - Jan | https://www.npmjs.com/package/@fluentui/react-input      |
+| Checkbox          | FormControls  | 3     | Alpha: react-checkbox | Beta - Feb  | https://www.npmjs.com/package/@fluentui/react-checkbox   |
 | Image             | Basic         | 3     | Beta                  | RC - Jan    | https://www.npmjs.com/package/@fluentui/react-components |
 | CompoundButton    | Button        | 3     | Beta                  | RC - Jan    | https://www.npmjs.com/package/@fluentui/react-components |
 | SplitButton       | Button        | 3     | Beta                  | RC - Jan    | https://www.npmjs.com/package/@fluentui/react-components |
 | Label             | FormControls  | 3     | Beta                  | RC - Jan    | https://www.npmjs.com/package/@fluentui/react-components |
-| Input             | FormControls  | 3     | Alpha: react-input    | Alpha - Jan | https://www.npmjs.com/package/@fluentui/react-input      |
-| Checkbox          | FormControls  | 3     | Alpha: react-checkbox | Beta - Jan  | https://www.npmjs.com/package/@fluentui/react-checkbox   |
-| Dropdown          | Pickers       | 3     | In Progress           | Alpha - Jan | N/A                                                      |
-| TextArea          | FormControls  | 4     | Not Started           | Alpha - Jan | N/A                                                      |
+| Radio             | FormControls  | 4     | In Progress           | Alpha - Feb | N/A                                                      |
+| Dialog            | Surfaces      | 4     | In Progress           | Alpha - Feb | N/A                                                      |
 | Slider            | FormControls  | 4     | Alpha: react-slider   | Beta - Jan  | https://www.npmjs.com/package/@fluentui/react-slider     |
 | Switch            | FormControls  | 4     | Alpha: react-switch   | Beta - Jan  | https://www.npmjs.com/package/@fluentui/react-switch     |
-| Radio             | FormControls  | 4     | Not Started           | Alpha - Jan | N/A                                                      |
-| Dialog            | Surfaces      | 4     | In Progress           | Alpha - Jan | N/A                                                      |
 | Portal            | Surfaces      | 4     | Beta                  | RC - Jan    | https://www.npmjs.com/package/@fluentui/react-components |
-| SpinButton        | FormControls  | 5     | Not Started           | TBD         | N/A                                                      |
-| Tabs              | Surfaces?     | 5     | In Progress           | Alpha - Dec | N/A                                                      |
-| Spinner           | Progress      | 5     | Not Started           | TBD         | N/A                                                      |
+| TextArea          | FormControls  | 4     | Not Started           | TBD         | N/A                                                      |
+| Spinner           | Progress      | 5     | In Progress           | Alpha - Feb | N/A                                                      |
+| Tabs              | Surfaces?     | 5     | In Progress           | Alpha - Jan | N/A                                                      |
 | Card              | Surfaces      | 5     | Beta                  | RC - Jan    | https://www.npmjs.com/package/@fluentui/react-components |
+| SpinButton        | FormControls  | 5     | Not Started           | TBD         | N/A                                                      |
 | List (simple)     | Lists         | 6     | Proposed              | TBD         | N/A                                                      |
 | Tree              | Lists         | 6     | Proposed              | TBD         | N/A                                                      |
 | Table             | Lists         | 6     | Proposed              | TBD         | N/A                                                      |
