@@ -4,7 +4,7 @@ for our overall roadmap see the [Fluent UI React Roadmap](Fluent-UI-React-Roadma
 
 Note: These dates are approximate targets for a component and are subject to change as we iterate through the development process. 
 
-| Component         | Area          | Phase | Status                | --ETA--         | Package                                                  |
+| Component         | Area          | Phase | Status                | __ETA__         | Package                                                  |
 |-------------------|---------------|-------|-----------------------|-------------|----------------------------------------------------------|
 | Avatar            | Avatar        | 1     | Beta                  | RC - Jan    | https://www.npmjs.com/package/@fluentui/react-components |
 | Button            | Button        | 1     | Beta                  | RC - Jan    | https://www.npmjs.com/package/@fluentui/react-components |
