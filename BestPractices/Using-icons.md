@@ -44,16 +44,19 @@ The `@uifabric/icons` package (or `@fluentui/font-icons-mdl2` in version 8+) can
 
 ### Registering custom icons
 
-If you want to use a different icon font or SVG icons, such as [Font Awesome](https://fontawesome.com/), you can use `registerIcons` to add custom icons.
+If you want to use a different icon font or SVG icons, you can use `registerIcons` to add custom icons.
+
+#### Custom SVG icons
+
+SVG icons, such as the ones from `@fluentui/react-icons-mdl2`, can be registered as follows:
 
 ```tsx
 import { registerIcons } from '@fluentui/react/lib/Styling';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faFilter } from '@fortawesome/free-solid-svg-icons';
+import { ChevronDownIcon } from '@fluentui/react-icons-mdl2';
 
 registerIcons({
   icons: {
-    Filter: <FontAwesomeIcon icon={faFilter} />
+    ChevronDown: <ChevronDownIcon />,
   }
 });
 ```
@@ -63,8 +66,10 @@ You can then use those icons anywhere you'd normally use icons, such as the `Ico
 ```tsx
 import { Icon } from '@fluentui/react/lib/Icon';
 
-const IconTest = () => <Icon iconName="Home" />
+const IconTest = () => <Icon iconName="ChevronDown" />
 ```
+
+#### Custom font family
 
 You can also use this with custom font families:
 ```tsx
@@ -72,11 +77,11 @@ import { registerIcons } from '@fluentui/react/lib/Styling';
 
 registerIcons({
   fontFace: {
-      fontFamily: `"CustomFontFamily"`
+    fontFamily: `"CustomFontFamily"`
   },
   icons: {
-      'Up': '\uE417',
-      'Down': '\uE416'
+    Up: '\uE417',
+    Down: '\uE416'
   }
 });
 ```
