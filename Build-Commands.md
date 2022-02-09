@@ -126,8 +126,7 @@ This command can either be run at the repo root to update all packages' snapshot
 Note that **you must build before running this command**. So some common workflows would be (from the repo root):
 - Update snapshots in all packages (may be slow): `yarn build && yarn update-snapshots`
 - Update snapshots up to a certain package (medium speed): `yarn build --to package-name && yarn update-snapshots --to package-name`
-  - Common case: use `react-examples` as `package-name` to update snapshots for the component's main tests as well as any examples using the component.
-- Only do targeted snapshot updates, where `package-name` (commonly `react-examples`) is the last package requiring snapshot updates (fastest, requires more knowledge of repo internals):
+- Only do targeted snapshot updates, where `package-name` is the last package requiring snapshot updates (fastest, requires more knowledge of repo internals):
     ```bash
     # Generic example
     yarn buildto package-name
@@ -135,10 +134,9 @@ Note that **you must build before running this command**. So some common workflo
     yarn workspace @scope/package-name update-snapshots
     # and repeat as needed (can also cd to package paths rather than using yarn workspace)
 
-    # Common specific example: update normal and example snapshots
-    yarn buildto react-examples
+    # Common specific example
+    yarn buildto react
     yarn workspace @fluentui/react update-snapshots
-    yarn workspace @fluentui/react-examples update-snapshots
     ```
 
 ## Troubleshooting
