@@ -66,13 +66,19 @@ Filters for current teams
   * [microsoft/cxe-coastal](https://github.com/pulls?q=is%3Aopen+is%3Apr+team-review-requested%3Amicrosoft%2Fcxe-coastal)
   * [microsoft/fluentui-react-build](https://github.com/pulls?q=is%3Aopen+is%3Apr+team-review-requested%3Amicrosoft%2Ffluentui-react-build)
 
-#### Specific user review requests:
+#### Specific user review requests
 
 **user-review-requested:\<USERNAME\>**
 
 e.g. [user-review-requested:@me](https://github.com/pulls?q=is%3Aopen+is%3Apr+user-review-requested%3A%40me)
 
 Read more about filtering queries here: https://docs.github.com/en/search-github/searching-on-github/searching-issues-and-pull-requests
+
+### Custom queries
+
+GitHub notifications allows you to create custom queries to filter your notifications. Simply access your notification inbox and click on the gear icon on the Filters section in the sidebar and paste in your custom query.
+
+![list of filters in the GitHub notifications](https://user-images.githubusercontent.com/39736248/154156528-2b4981b8-b263-48cd-b61a-df50cce90599.png)
 
 ## Teams bot
 
