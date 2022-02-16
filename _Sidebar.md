@@ -16,6 +16,7 @@
 * [Planning and development process](Fluent-UI-Dev-Process) (for work by the core team)
    * [Project template](Fluent-UI-Project-Template)
    * [Project retrospective template](Fluent-UI-Project-Retrospective-Template)
+* [Conducting meetings Style guide](Conducting-Meetings-Style-Guide)
 
 ### Usage
 * [Setup (configuring your environment)](Setup)
