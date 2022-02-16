@@ -3,15 +3,16 @@
 > Authors: [@hotell](https://github.com/Hotell)
 
 <!-- to update toc, copy this file to local machine and run `npx markdown-toc -i file-name.md` -->
+
 <!-- toc -->
 
 - [Style Guide](#style-guide)
-  - [Agenda 📝](#agenda-%F0%9F%93%9D)
-  - [Recording 🎥](#recording-%F0%9F%8E%A5)
-  - [Communication during meeting 🗣](#communication-during-meeting-%F0%9F%97%A3)
-  - [Meeting roles 💂🏼‍♀️](#meeting-roles-%F0%9F%92%82%F0%9F%8F%BC%E2%80%8D%E2%99%80%EF%B8%8F)
-    - [Meeting lead/Moderator](#meeting-leadmoderator)
-    - [Scribe](#scribe)
+  * [Agenda](#agenda)
+  * [Recording](#recording)
+  * [Communication during meeting](#communication-during-meeting)
+  * [Meeting roles](#meeting-roles)
+    + [Meeting lead/Moderator](#meeting-leadmoderator)
+    + [Scribe](#scribe)
 
 <!-- tocstop -->
 
@@ -28,7 +29,7 @@ Based on these identified issues here is a simple guidance how to conduct meetin
 
 ## Style Guide
 
-### Agenda 📝
+### Agenda
 
 Agenda should be provided in advance via Loop Meeting Notes functionality.
 
@@ -44,11 +45,11 @@ or
 
 `<Topic> / [<Author>]` --- translates to --> `Write a style guide for drinking beer / [Martin]`
 
-### Recording 🎥
+### Recording
 
 Meeting should be recorded, so it can be viewed by anyone that wasn't able to attend or in generale to have information being transparently shared.
 
-### Communication during meeting 🗣
+### Communication during meeting
 
 1. use Teams meeting “raise hand” feature if one wants to contribute to a topic
 2. use meeting notes
@@ -60,7 +61,7 @@ Meeting should be recorded, so it can be viewed by anyone that wasn't able to at
 
 3. use Teams chat as last resort of communication on particular topic. Feel free to use it for memes, pictures, making jokes/fun comments.
 
-### Meeting roles 💂🏼‍♀️
+### Meeting roles
 
 Every meeting should have 2 roles:
 
