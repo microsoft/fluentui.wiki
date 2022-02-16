@@ -7,10 +7,12 @@
 * [How to apply themes (version 7/8)](How-to-apply-theme-to-Fluent-UI-React-components)
 * [Fluent UI v9 Beta Release](Beta-Release)
 
-### Planning & process
+### Planning
 * [Fluent UI React roadmap](Fluent-UI-React-Roadmap)
 * [Fluent UI React v9 Component Roadmap](Fluent-UI-React-v9-Component-Roadmap)
 * [Monthly project cycles](Fluent-UI-Project-Cycles)
+
+### Process
 * [Planning and development process](Fluent-UI-Dev-Process) (for work by the core team)
    * [Project template](Fluent-UI-Project-Template)
    * [Project retrospective template](Fluent-UI-Project-Retrospective-Template)
