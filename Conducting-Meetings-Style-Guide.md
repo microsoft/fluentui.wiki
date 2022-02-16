@@ -2,6 +2,19 @@
 
 > Authors: [@hotell](https://github.com/Hotell)
 
+<!-- to update toc, copy this file to local machine and run `npx markdown-toc -i file-name.md` -->
+<!-- toc -->
+
+- [Style Guide](#style-guide)
+  - [Agenda 📝](#agenda-%F0%9F%93%9D)
+  - [Recording 🎥](#recording-%F0%9F%8E%A5)
+  - [Communication during meeting 🗣](#communication-during-meeting-%F0%9F%97%A3)
+  - [Meeting roles 💂🏼‍♀️](#meeting-roles-%F0%9F%92%82%F0%9F%8F%BC%E2%80%8D%E2%99%80%EF%B8%8F)
+    - [Meeting lead/Moderator](#meeting-leadmoderator)
+    - [Scribe](#scribe)
+
+<!-- tocstop -->
+
 This document describes best practices on how to conduct meetings within FluentUI Web organization.
 
 **Why:**
@@ -23,7 +36,6 @@ Agenda should be provided in advance via Loop Meeting Notes functionality.
 
 - Every Agenda topic ends with name of author
 
-
 _Example of Agenda item:_
 
 `//@alias / <Topic>` --- translates to --> `💬 @Martin / Write a style guide for drinking beer`
@@ -31,7 +43,6 @@ _Example of Agenda item:_
 or
 
 `<Topic> / [<Author>]` --- translates to --> `Write a style guide for drinking beer / [Martin]`
-
 
 ### Recording 🎥
 
