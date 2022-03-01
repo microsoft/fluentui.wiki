@@ -53,12 +53,15 @@
 * [Coding style](Coding-Style)
 * [React guidelines](React-Guidelines)
 * [TypeScript guidelines](TypeScript-Guidelines)
+* [Testing](Testing)
+  * [Testing with Jest](Testing-with-Jest)
+  * [E2E testing (Cypress)](E2E-testing-with-Cypress)
+  * [Visual testing (Screener)](Visual-regression-testing-with-Screener)
 
 ### Component creation and convergence
 * [Component convergence guide](Component-Convergence-Guide)
 * [Creating a component](New-Components)
 * [Implementation Best Practices](https://github.com/microsoft/fluentui/wiki/Implementation-Best-Practices)
-* [Testing](Testing)
 * [Theming](Theming)
 * [Documenting](API-Documentation)
 * [Styling (old approach)](Component-Styling)
