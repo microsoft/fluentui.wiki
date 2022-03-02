@@ -44,6 +44,7 @@ $ yarn create-package
 ```
 
 Within the package, you can create a sub folder for the component.
+
 ```bash
 # NOTE: execute this command from monorepo root
 $ yarn create-component
@@ -133,7 +134,6 @@ To get a review started:
     - Levi (levithomason)
     - Miro (miroslavstastny)
     - Ben (behowell)
-    - David (dzearing)
   - Anyone can provide input or feedback on Specs
 - If needed, create a spec review meeting or use Spec Review - Office Hours to walk through the spec, and include a link to the PR in the meeting invite.
   - If you have access to the Fluent UI Internal Teams channel, post a link to the spec in the Convergence channel so people know to look at the spec. At-mention the reviewers to ensure it's on their radar.

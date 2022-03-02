@@ -81,7 +81,7 @@ describe('Button', () => {
 
 #### Tips
 
-- When testing interactions, use [`@testing-library/user-event`](https://www.npmjs.com/package/@testing-library/user-event) to more realistically the sequence of events triggered by user interaction in the browser.
+- When testing interactions, use [`@testing-library/user-event`](https://testing-library.com/docs/ecosystem-user-event/) to more realistically the sequence of events triggered by user interaction in the browser.
 - In some cases, jsdom does not provide realistic event simulation (this is especially an issue for tests involving focus), so it's better to [test the scenario with Cypress](E2E-testing-with-Cypress) instead.
 
 ### Snapshot testing
