@@ -49,22 +49,25 @@
 * [API Extractor](API-Extractor)
 * [Build command changes](Build-Command-Changes) made in early 2020
 
+### Component creation and convergence
+* [Component convergence guide](Component-Convergence-Guide)
+* [Creating a component](New-Components)
+* [Implementation Best Practices](Implementation-Best-Practices)
+* [Theming](Theming)
+* [Documenting](API-Documentation)
+* [Styling (old approach)](Component-Styling)
+
+### Testing
+
+* [Overview](Testing)
+* [Testing with Jest](Testing-with-Jest)
+* [E2E testing (Cypress)](E2E-testing-with-Cypress)
+* [Visual testing (Screener)](Visual-regression-testing-with-Screener)
+
 ### Coding guidelines
 * [Coding style](Coding-Style)
 * [React guidelines](React-Guidelines)
 * [TypeScript guidelines](TypeScript-Guidelines)
-* [Testing](Testing)
-  * [Testing with Jest](Testing-with-Jest)
-  * [E2E testing (Cypress)](E2E-testing-with-Cypress)
-  * [Visual testing (Screener)](Visual-regression-testing-with-Screener)
-
-### Component creation and convergence
-* [Component convergence guide](Component-Convergence-Guide)
-* [Creating a component](New-Components)
-* [Implementation Best Practices](https://github.com/microsoft/fluentui/wiki/Implementation-Best-Practices)
-* [Theming](Theming)
-* [Documenting](API-Documentation)
-* [Styling (old approach)](Component-Styling)
 
 ### Best practices
 * [Performance](Performance)
