@@ -1,10 +1,10 @@
 Fluent UI's React-based packages use various frameworks for different types of testing:
 
-- [Jest](https://jestjs.io/) (with [React Testing Library](https://testing-library.com/docs/react-testing-library/intro)) for unit, functional, and snapshot tests
+- [Jest](https://jestjs.io/) (with [React Testing Library](https://testing-library.com/docs/react-testing-library/intro)) for unit and functional tests
 - [Cypress](https://docs.cypress.io/) for end-to-end (in-browser) testing
 - [Screener](https://screener.io/) with [Storybook](https://storybook.js.org/basics/introduction/) for visual regression tests
 
-## Unit, functional, and snapshot tests
+## Unit and functional tests
 
 Most of Fluent UI's tests are built using [Jest](https://jestjs.io/). This allows us to run tests in a Node environment but simulates the browser using [jsdom](https://github.com/jsdom/jsdom).
 
@@ -13,7 +13,7 @@ We use various libraries on top of Jest for rendering and interacting with React
 - New tests should use [React Testing Library](https://testing-library.com/docs/react-testing-library/intro)
 - Legacy tests may also use:
   - [Enzyme](https://enzymejs.github.io/enzyme/)
-  - [react-test-renderer](https://reactjs.org/docs/test-renderer.html), primarily for snapshot testing
+  - [react-test-renderer](https://reactjs.org/docs/test-renderer.html), primarily for snapshot testing (Note: snapshot testing for new tests is discouraged)
 
 For more details:
 
