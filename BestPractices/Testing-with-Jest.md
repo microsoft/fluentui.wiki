@@ -81,7 +81,8 @@ describe('Button', () => {
 
 #### Tips
 
-- When testing interactions, use [`@testing-library/user-event`](https://testing-library.com/docs/ecosystem-user-event/) to more realistically the sequence of events triggered by user interaction in the browser.
+- When testing interactions, generally prefer [`@testing-library/user-event`](https://testing-library.com/docs/ecosystem-user-event/) to more realistically the sequence of events triggered by user interaction in the browser.
+  - For tests that type in an element, you can provide the option `skipClick: true` to skip clicking on the element (which may throw an error if the element doesn't have `getBoundingClientRect` mocked).
 - In some cases, jsdom does not provide realistic event simulation (this is especially an issue for tests involving focus), so it's better to [test the scenario with Cypress](E2E-testing-with-Cypress) instead.
 
 ### Snapshot testing
