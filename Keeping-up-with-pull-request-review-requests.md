@@ -8,6 +8,7 @@ There are many ways to keep up with your PR review requests but this guide aims 
   * Pull request review requests
   * Notifications
 * Teams bot
+* Email notifications
 * Extending functionality
 
 # github.com
@@ -44,6 +45,14 @@ Open the app in Teams through [this link](https://teams.microsoft.com/l/app/ca9e
 
 After this, a direct message should be opened with the bot. You can then type “subscribe microsoft/fluentui reviews” to subscribe to updates on our repo.
 You’ll be prompted to connect your GitHub account and after that, notifications will be successfully set up.
+
+# Email notifications
+
+Another option for people who prefer managing their work through emails, is to create some rules to organize their GitHub email notifications.
+
+## Configuration
+
+For this, you'll have to head over to https://github.com/settings/emails and set up an email address, to receive your notification, and configure which notifications you want to receive via email, over at https://github.com/settings/notifications.
 
 # Extending functionality
 
@@ -106,3 +115,21 @@ GitHub's team is continuously adding new functionality to this integration, but,
 * It’s also possible to set this up on a channel but, unfortunately, an admin is required to set it up. That would imply contacting an admin and adding them to the team to set it up, as well as depending on them to config it further should anything arise, which makes it impractical in a big organization.
 
 Have a look at the integration's repository to keep up to date with current functionality: https://github.com/integrations/microsoft-teams
+
+## Email notifications
+
+Below you can find some rule logic to better organize your email notifications:
+
+### Filtering review requests
+```
+From fluentui@noreply.github.com
+with "requested your review" in the body
+move it to the "GitHub Reviews" folder
+```
+
+### Filtering @mentions
+```
+From fluentui@noreply.github.com
+  and with [your username] in the body
+move it to the "GitHub Mentions" folder
+```
