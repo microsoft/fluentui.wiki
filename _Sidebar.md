@@ -17,7 +17,7 @@
    * [Project template](Fluent-UI-Project-Template)
    * [Project retrospective template](Fluent-UI-Project-Retrospective-Template)
 * [Conducting meetings Style guide](Conducting-Meetings-Style-Guide)
-* [Keeping up with review requests](Keeping-up-with-pull-request-review-requests)
+* [Keeping up with review requests](Keeping-up-with-review-requests)
 
 ### Usage
 * [Setup (configuring your environment)](Setup)
