@@ -4,46 +4,54 @@ for our overall roadmap see the [Fluent UI React Roadmap](Fluent-UI-React-Roadma
 
 Note: These dates are approximate targets for a component and are subject to change as we iterate through the development process. 
 
-| Component         | Area          | Phase | Status                | &nbsp;&nbsp;&nbsp;&nbsp;ETA&nbsp;&nbsp;&nbsp;&nbsp; | Package                                                  |
-|-------------------|---------------|-------|-----------------------|-------------|----------------------------------------------------------|
-| Avatar            | Avatar        | 1     | Beta                  | RC - Jan    | https://www.npmjs.com/package/@fluentui/react-components |
-| Button            | Button        | 1     | Beta                  | RC - Jan    | https://www.npmjs.com/package/@fluentui/react-components |
-| ToggleButton      | Button        | 1     | Beta                  | RC - Jan    | https://www.npmjs.com/package/@fluentui/react-components |
-| Icon              | Icon          | 1     | Beta                  | RC - Jan    | https://www.npmjs.com/package/@fluentui/react-components |
-| Link              | Nav           | 1     | Beta                  | RC - Jan    | https://www.npmjs.com/package/@fluentui/react-components |
-| Divider           | Menu          | 1     | Beta                  | RC - Jan    | https://www.npmjs.com/package/@fluentui/react-components |
-| FluentProvider    | Utility       | 1     | Beta                  | RC - Jan    | https://www.npmjs.com/package/@fluentui/react-components |
-| Badge             | Avatar        | 2     | Beta                  | RC - Jan    | https://www.npmjs.com/package/@fluentui/react-components |
-| Text              | Basic         | 2     | Beta                  | RC - Jan    | https://www.npmjs.com/package/@fluentui/react-components |
-| MenuButton        | Button        | 2     | Beta                  | RC - Jan    | https://www.npmjs.com/package/@fluentui/react-components |
-| Menu              | Menu          | 2     | Beta                  | RC - Jan    | https://www.npmjs.com/package/@fluentui/react-components |
-| Accordion         | Nav           | 2     | Beta                  | RC - Jan    | https://www.npmjs.com/package/@fluentui/react-components |
-| Popover           | Surfaces      | 2     | Beta                  | RC - Jan    | https://www.npmjs.com/package/@fluentui/react-components |
-| Tooltip           | Surfaces?     | 2     | Beta                  | RC - Jan    | https://www.npmjs.com/package/@fluentui/react-components |
-| Dropdown          | Pickers       | 3     | In Progress           | Alpha - Feb | N/A                                                      |
-| Input             | FormControls  | 3     | Alpha: react-input    | Alpha - Jan | https://www.npmjs.com/package/@fluentui/react-input      |
-| Checkbox          | FormControls  | 3     | Alpha: react-checkbox | Beta - Feb  | https://www.npmjs.com/package/@fluentui/react-checkbox   |
-| Image             | Basic         | 3     | Beta                  | RC - Jan    | https://www.npmjs.com/package/@fluentui/react-components |
-| CompoundButton    | Button        | 3     | Beta                  | RC - Jan    | https://www.npmjs.com/package/@fluentui/react-components |
-| SplitButton       | Button        | 3     | Beta                  | RC - Jan    | https://www.npmjs.com/package/@fluentui/react-components |
-| Label             | FormControls  | 3     | Beta                  | RC - Jan    | https://www.npmjs.com/package/@fluentui/react-components |
-| Radio             | FormControls  | 4     | In Progress           | Alpha - Feb | N/A                                                      |
-| Dialog            | Surfaces      | 4     | In Progress           | Alpha - Feb | N/A                                                      |
-| Slider            | FormControls  | 4     | Alpha: react-slider   | Beta - Jan  | https://www.npmjs.com/package/@fluentui/react-slider     |
-| Switch            | FormControls  | 4     | Alpha: react-switch   | Beta - Jan  | https://www.npmjs.com/package/@fluentui/react-switch     |
-| Portal            | Surfaces      | 4     | Beta                  | RC - Jan    | https://www.npmjs.com/package/@fluentui/react-components |
-| TextArea          | FormControls  | 4     | Not Started           | TBD         | N/A                                                      |
-| Spinner           | Progress      | 5     | In Progress           | Alpha - Feb | N/A                                                      |
-| Tabs              | Surfaces?     | 5     | In Progress           | Alpha - Jan | N/A                                                      |
-| Card              | Surfaces      | 5     | Beta                  | RC - Jan    | https://www.npmjs.com/package/@fluentui/react-components |
-| SpinButton        | FormControls  | 5     | Not Started           | TBD         | N/A                                                      |
-| List (simple)     | Lists         | 6     | Proposed              | TBD         | N/A                                                      |
-| Tree              | Lists         | 6     | Proposed              | TBD         | N/A                                                      |
-| Table             | Lists         | 6     | Proposed              | TBD         | N/A                                                      |
-| Toolbar           | Menu          | 6     | Proposed              | TBD         | N/A                                                      |
-| Form              | FormControls  | 7     | Proposed              | TBD         | N/A                                                      |
-| Field             | FormControls  | 7     | Proposed              | TBD         | N/A                                                      |
-| Message           | Notifications | 7     | Proposed              | TBD         | N/A                                                      |
-| Shimmer           | Progress      | 8     | Proposed              | TBD         | N/A                                                      |
-| ProgressIndicator | Progress      | 8     | Proposed              | TBD         | N/A                                                      |
-| Drawer            | Surfaces      | 8     | Proposed              | TBD         | N/A                                                      |
+For components that are in RC status they are exported out of the main package:
+```
+import { Avatar, Button } from "@fluentui/react-components";
+```
+
+For components that are in Alpha or Beta status they are exported out of the unstable deep import:
+```
+import { Tablist, Input } from "@fluentui/react-components/unstable";
+```
+
+| Component      | Area          | Phase | Status      | ETA                  |
+|----------------|---------------|-------|-------------|----------------------|
+| Avatar         | Avatar        | 1     | RC          | Stable - May         |
+| Button         | Button        | 1     | RC          | Stable - May         |
+| ToggleButton   | Button        | 1     | RC          | Stable - May         |
+| Icon           | Icon          | 1     | RC          | Stable - May         |
+| Link           | Nav           | 1     | RC          | Stable - May         |
+| Divider        | Menu          | 1     | RC          | Stable - May         |
+| FluentProvider | Utility       | 1     | RC          | Stable - May         |
+| Badge          | Avatar        | 2     | RC          | Stable - May         |
+| Text           | Basic         | 2     | RC          | Stable - May         |
+| MenuButton     | Button        | 2     | RC          | Stable - May         |
+| Menu           | Menu          | 2     | RC          | Stable - May         |
+| Accordion      | Nav           | 2     | RC          | Stable - May         |
+| Popover        | Surfaces      | 2     | RC          | Stable - May         |
+| Tooltip        | Surfaces?     | 2     | RC          | Stable - May         |
+| Image          | Basic         | 3     | RC          | Stable - May         |
+| CompoundButton | Button        | 3     | RC          | Stable - May         |
+| SplitButton    | Button        | 3     | RC          | Stable - May         |
+| Label          | FormControls  | 3     | Beta        | RC - March           |
+| Input          | FormControls  | 3     | Beta        | RC - March           |
+| Checkbox       | FormControls  | 3     | Beta        | RC - March           |
+| Dropdown       | Pickers       | 3     | In Progress | Alpha - March        |
+| TextArea       | FormControls  | 4     | Not Started | Alpha - March        |
+| Slider         | FormControls  | 4     | Beta        | RC - March           |
+| Switch         | FormControls  | 4     | Beta        | RC - March           |
+| Radio          | FormControls  | 4     | Beta        | RC - April           |
+| Dialog         | Surfaces      | 4     | In Progress | Alpha - April        |
+| Portal         | Surfaces      | 4     | RC          | Stable - May         |
+| SpinButton     | FormControls  | 5     | In Progress | Alpha - March        |
+| Tabs           | Surfaces?     | 5     | Beta        | RC - April           |
+| Spinner        | Progress      | 5     | In Progress | Alpha - March        |
+| Card           | Surfaces      | 5     | Beta        | RC - May             |
+| List (simple)  | Lists         | 6     | Proposed    | TBD                  |
+| Tree           | Lists         | 6     | Proposed    | TBD                  |
+| Table          | Lists         | 6     | Proposed    | TBD                  |
+| Toolbar        | Menu          | 6     | Proposed    | TBD                  |
+| Drawer         | Surfaces      | 6     | Proposed    | Alpha/Beta - June    |
+| AvatarGroup    | Avatar        | 6     | Proposed    | Alpha/Beta - June    |
+| DatePicker     | DateTime      | 6     | Proposed    | TBD                  |
+| Toast          | Notifications | 7     | Not Started | Alpha - TBD          |
