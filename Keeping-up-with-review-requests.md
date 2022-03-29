@@ -66,7 +66,7 @@ To refine the information shown on the pull request review page, we can use the 
 
 **team-review-requested:\<TEAM NAME\>**
 
-e.g [user-review-requested:microsoft/cxe-prg](https://github.com/pulls?q=is%3Aopen+is%3Apr+team-review-requested%3Amicrosoft%2Fcxe-prg)
+e.g [team-review-requested:microsoft/cxe-prg](https://github.com/pulls?q=is%3Aopen+is%3Apr+team-review-requested%3Amicrosoft%2Fcxe-prg)
 
 Filters for current teams
   * [microsoft/cxe-prg](https://github.com/pulls?q=is%3Aopen+is%3Apr+team-review-requested%3Amicrosoft%2Fcxe-prg)
