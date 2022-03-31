@@ -64,6 +64,7 @@
 * [Testing with Jest](Testing-with-Jest)
 * [E2E testing (Cypress)](E2E-testing-with-Cypress)
 * [Visual testing (Screener)](Visual-regression-testing-with-Screener)
+* [Accessibility review checklist](Manual-Accessibility-Review-Checklist)
 
 ### Coding guidelines
 * [Coding style](Coding-Style)
