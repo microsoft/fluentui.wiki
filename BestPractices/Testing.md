@@ -13,7 +13,8 @@ We use various libraries on top of Jest for rendering and interacting with React
 - New tests should use [React Testing Library](https://testing-library.com/docs/react-testing-library/intro)
 - Legacy tests may also use:
   - [Enzyme](https://enzymejs.github.io/enzyme/)
-  - [react-test-renderer](https://reactjs.org/docs/test-renderer.html), primarily for snapshot testing (Note: snapshot testing for new tests is discouraged)
+  - [react-test-renderer](https://reactjs.org/docs/test-renderer.html)
+    - Adding new snapshot tests for components is discouraged (consider how to test the desired output directly instead)
 
 For more details:
 
