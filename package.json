@@ -1,0 +1,8 @@
+{
+  "name": "fluentui.wiki",
+  "private": true,
+  "version": "1.0.0",
+  "devDependencies": {
+    "prettier": "2.6.2"
+  }
+}

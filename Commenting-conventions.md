@@ -14,13 +14,13 @@ When referring to other types in comments, use cross-linking:
 
 > Defines the {@link #Foo | \`Foo\`} component to use in the slot.
 
-> Defines the uncontrolled default value to use. See {@link #value | \`value\`} for providing a controlled value. 
+> Defines the uncontrolled default value to use. See {@link #value | \`value\`} for providing a controlled value.
 
 When cross-linking isn't available but you are still referencing a code construct, use backticks to format the construct using monospace formatting, which helps communicate the differentiation.
 
 # Input prop comments
 
-Props should start with a verb of what they do. Typically props "define" a value, but they can also "disable" a feature or 
+Props should start with a verb of what they do. Typically props "define" a value, but they can also "disable" a feature or
 
 Good:
 
@@ -55,5 +55,3 @@ Examples:
 > Scrolls content by one logical unit to the left.
 
 > Defines the parent-child relationship between two visuals.
-
-

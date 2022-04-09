@@ -2,7 +2,7 @@
 
 **The content below is preserved for reference purposes for those still on earlier versions.**
 
-----
+---
 
 Consumers using Fabric components should be wrapping their content within the `Fabric` component.
 
@@ -11,15 +11,15 @@ import { Fabric } from 'office-ui-fabric-react/lib/Fabric';
 import * as React from 'react';
 import * as ReactDOM from 'react-dom';
 
-
 ReactDOM.render(
   <Fabric>
-    <App/>
+    <App />
   </Fabric>,
-  element);
+  element
+);
 ```
 
-* Note: The `Fabric` component will render a div, and will mix in div properties. You may use it as a replacement for a root div.
+- Note: The `Fabric` component will render a div, and will mix in div properties. You may use it as a replacement for a root div.
 
 The `Fabric` component is a root wrapper component which solves 2 problems:
 
@@ -32,4 +32,3 @@ The `Fabric` component is a root wrapper component which solves 2 problems:
 Focus rectangles around components should only be shown when the user presses tab or directional keys. When they press mouse buttons, focus rectangles should not be shown. The `Fabric` component that will conditionally add/remove an `is-focusVisible` class, and components rendering focus rectangles should conditionalize their visibility based on the `.ms-Fabric.is-focusVisible` parent selector.
 
 This is abstracted in the scss include `focus-border()`.
-

@@ -136,7 +136,13 @@ serverRenderExample();
 In unit or end-to-end tests that run in an SSR-like (non-browser) environment such as Node, you'll need to disable style loading.
 
 ```js
-const { initializeIcons, setSSR, setRTL, setResponsiveMode, ResponsiveMode } = require('@fluentui/react');
+const {
+  initializeIcons,
+  setSSR,
+  setRTL,
+  setResponsiveMode,
+  ResponsiveMode
+} = require('@fluentui/react');
 const themeLoader = require('@microsoft/load-themed-styles');
 
 initializeIcons('dist/');

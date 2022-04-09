@@ -1,6 +1,6 @@
 This page outlines the major commands used for development in the Fluent UI repo **master and 7.0 branches**.
 
-(For the **5.0** and **6.0** branches, [see this page](Build-Commands-(5.0,-6.0-Branches)).)
+(For the **5.0** and **6.0** branches, [see this page](<Build-Commands-(5.0,-6.0-Branches)>).)
 
 - Quick references
   - [Repo-wide commands](#quick-reference-repo-wide-commands)
@@ -19,9 +19,11 @@ These commands should be run from the root of the Fluent UI Git repo.
 You can see all the available commands by looking at the `scripts` section of the [root `package.json`](https://github.com/microsoft/fluentui/blob/master/package.json).
 
 Many of the repo-wide commands internally use the Lage task runner and support its [CLI options](https://microsoft.github.io/lage/guide/cli.html), including:
+
 - `--to package-name`: build only packages matching `package-name`, and their dependencies. `package-name` can be a substring of the name, such as `react-examples` instead of `@fluentui/react-examples`.
 - `--concurrency N`: use max of N processes to build
 
+<!-- prettier-ignore-start -->
 | Command | Explanation |
 |------------|------------|
 |[`yarn`](#yarn-install)|Install dependencies and build most code|
@@ -40,9 +42,7 @@ Many of the repo-wide commands internally use the Lage task runner and support i
 |[`yarn scrub`](#yarn-scrub)|Revert the repo to a clean state *(commit or stash your changes first)*|
 |[`yarn create-package`](#yarn-create-package)|Create a new package|
 |`yarn lage run`|(advanced) Run any package.json script name repo-wide using Lage. This is usually unnecessary. *(supports `--to`)*|
-|~~[`yarn update-api`](#yarn-update-api-repo)~~|API files are now updated automatically when building|
-|~~[`yarn update-a11y`](#yarn-update-a11y-repo)~~|~~Update accessibility snapshots for `@fluentui/react`~~ (these tests are disabled)|
-
+<!-- prettier-ignore-end -->
 
 ### Quick reference: package-specific commands
 
@@ -52,6 +52,7 @@ Most packages support the commands outlined below. You can see all the available
 
 (**Do not run plain `yarn` (install) in an individual package.** This should only be run at the repo root.)
 
+<!-- prettier-ignore-start -->
 | Command | Explanation |
 |------------|------------|
 |[`yarn start`](#yarn-start-package)|Start inner development loop for current package|
@@ -61,9 +62,9 @@ Most packages support the commands outlined below. You can see all the available
 |`yarn lint`|Run lint for current package (if supported)|
 |`yarn test`|Run tests for current package (if supported)|
 |[`yarn update-snapshots`](#yarn-update-snapshots-package)|Update Jest snapshots for current package **(must build first)**|
-|[`yarn update-api`](#yarn-update-api-package)|Update API review file for current package|
 |[`yarn start-test`](#yarn-start-test)|Start inner development loop for Jest tests|
 |[`yarn just <taskname>`](#yarn-just)|Run an individual task|
+<!-- prettier-ignore-end -->
 
 # Repo-wide commands
 
@@ -77,7 +78,7 @@ You can see all the available commands by looking at the `scripts` section of th
 
 `yarn` installs dependencies. It should be run immediately after each `git pull` or `git merge` to get your repo back into a consistent state that allows for development.
 
-If you've added/updated any dependencies, running `yarn` will automatically install those and add them to `yarn.lock`. Updates to this file *must* be checked in with your other changes.
+If you've added/updated any dependencies, running `yarn` will automatically install those and add them to `yarn.lock`. Updates to this file _must_ be checked in with your other changes.
 
 ### `yarn start` (repo)
 
@@ -124,20 +125,22 @@ We use Jest snapshots of rendered DOM heavily in our repository, including for i
 This command can either be run at the repo root to update all packages' snapshots, or in an individual package to update that package's snapshots.
 
 Note that **you must build before running this command**. So some common workflows would be (from the repo root):
+
 - Update snapshots in all packages (may be slow): `yarn build && yarn update-snapshots`
 - Update snapshots up to a certain package (medium speed): `yarn build --to package-name && yarn update-snapshots --to package-name`
 - Only do targeted snapshot updates, where `package-name` is the last package requiring snapshot updates (fastest, requires more knowledge of repo internals):
-    ```bash
-    # Generic example
-    yarn buildto package-name
-    yarn workspace @scope/some-package update-snapshots
-    yarn workspace @scope/package-name update-snapshots
-    # and repeat as needed (can also cd to package paths rather than using yarn workspace)
 
-    # Common specific example
-    yarn buildto react
-    yarn workspace @fluentui/react update-snapshots
-    ```
+  ```bash
+  # Generic example
+  yarn buildto package-name
+  yarn workspace @scope/some-package update-snapshots
+  yarn workspace @scope/package-name update-snapshots
+  # and repeat as needed (can also cd to package paths rather than using yarn workspace)
+
+  # Common specific example
+  yarn buildto react
+  yarn workspace @fluentui/react update-snapshots
+  ```
 
 ## Troubleshooting
 
@@ -200,6 +203,7 @@ To focus on a single file, you can include a filename pattern in the command to 
 Fluent UI uses the [`just`](https://github.com/kenotron/just-task) build system. All build, test, and lint tasks are defined as `just` tasks. These tasks are sequenced in parallel and series in a deterministic way according to the definition inside the project's `just.config.ts`.
 
 To run only an individual task, you can use `yarn just`. Some (non-comprehensive) examples:
+
 - `yarn just ts`
 - `yarn just ts:commonjs`
 - `yarn just lint`

@@ -21,7 +21,8 @@ Options:
 $ npx @uifabric/migration@7.0.0 7
 ```
 
-*outputs:*
+_outputs:_
+
 ```
 Apply migration steps:
 - warn ColorPicker-related onChanged props removed
@@ -60,31 +61,39 @@ The migration package currently supports migrations to the following versions:
 
 ## 7.0.0
 
-### ColorPicker - onChanged props removed *(Notify only)*
+### ColorPicker - onChanged props removed _(Notify only)_
+
 `TODO`
 
-### ComboBox - onChanged removed *(Notify only)*
+### ComboBox - onChanged removed _(Notify only)_
+
 `TODO`
 
 ### ComboBox - remove use of deprecated props
+
 `TODO`
 
 ### DetailsRowCheck - isSelected has been removed. Use DetailsRowCheck.selected instead.
+
 `TODO`
 
 ### React - createRef should come from React.createRef, not from office-ui-fabric-react
+
 React's implementation of `createRef` has improved to the degree where the office-ui-fabric-react version does not provide additional value. As a result, Fabric 7 no longer provides `createRef`. This migration will import `createRef` from `react` while removing it from `office-ui-fabric-react`'s import statements.
 
 ### React - rename componentWillReceiveProps with UNSAFE_componentWillReceiveProps
+
 React is removing support for `componentWillReceiveProps` and will only be supporting the method as `UNSAFE_componentWillReceiveProps` in future versions (before removing support entirely). See https://reactjs.org/docs/react-component.html#the-component-lifecycle for more information. This migration renames all instances of this function in a codebase.
 
-###  SearchBox - onChange args changed  *(Notify only)*
+### SearchBox - onChange args changed _(Notify only)_
+
 `TODO`
 
-### Slider - ValuePosition removed  *(Notify only)*
+### Slider - ValuePosition removed _(Notify only)_
+
 `TODO`
 
-### Util - autobind decorator removed  *(Notify only)*
+### Util - autobind decorator removed _(Notify only)_
 
 Fabric 6 and earlier versions shipped a decorator called `autobind`. Autobind takes a function definition and binds it to `this` on class instantiation, such that all calls to the method would have a predicable `this` value regardless of their invocation.
 
@@ -103,9 +112,9 @@ class Foo {
   }
 
   // recommended
-  const bar = (): void => {
+  bar = (): void => {
     console.log(this._val); // this is always bound correctly
-  }
+  };
 }
 ```
 

@@ -8,25 +8,26 @@ For a more detailed list of changes and features included in this release, see t
 
 Highlights:
 
-* **No major visual changes**
-* **[Package restructuring](#package-restructuring)** paves the way for smoother updates in the future
-* **[React strict mode support](#react-strict-mode-support)**
-  * Most components converted to function components with hooks
-  * Unblocks use of [React strict mode](https://reactjs.org/docs/strict-mode.html) while developing applications
-  * Unblocks adoption of [React concurrent mode](https://reactjs.org/docs/concurrent-mode-intro.html) once it's released
-* **[Theming improvements](#theming-changes)**: providing a unified way to apply and access themes
-* Enhancements and smaller breaking changes to individual components, including deprecated API surface removal -- see [migration guide](Version-8-migration-guide#individual-components-new-features) for details
-* ~~**Previews** of what's up next~~: (moved back to dev status--see [this comment](https://github.com/microsoft/fluentui/issues/12770#issuecomment-776389207))
-  * ~~Improved Button with smaller bundle size and better performance~~
-  * ~~Composition utilities~~
+- **No major visual changes**
+- **[Package restructuring](#package-restructuring)** paves the way for smoother updates in the future
+- **[React strict mode support](#react-strict-mode-support)**
+  - Most components converted to function components with hooks
+  - Unblocks use of [React strict mode](https://reactjs.org/docs/strict-mode.html) while developing applications
+  - Unblocks adoption of [React concurrent mode](https://reactjs.org/docs/concurrent-mode-intro.html) once it's released
+- **[Theming improvements](#theming-changes)**: providing a unified way to apply and access themes
+- Enhancements and smaller breaking changes to individual components, including deprecated API surface removal -- see [migration guide](Version-8-migration-guide#individual-components-new-features) for details
+- ~~**Previews** of what's up next~~: (moved back to dev status--see [this comment](https://github.com/microsoft/fluentui/issues/12770#issuecomment-776389207))
+  - ~~Improved Button with smaller bundle size and better performance~~
+  - ~~Composition utilities~~
 
 > **NOTES**:
+>
 > - Version 8 docs are now live on https://developer.microsoft.com/fluentui
 > - **Some details of the release have changed since the original announcement.** For a summary of major changes, see [this comment](https://github.com/microsoft/fluentui/issues/12770#issuecomment-776389207). The overall impact is actually that **`@fluentui/react` version 8 is more similar to version 7.**
 
 ## What's in v8
 
-*Note: "v8" here refers to "version 8," not the v8 JavaScript engine.*
+_Note: "v8" here refers to "version 8," not the v8 JavaScript engine._
 
 ### Package restructuring
 
@@ -54,7 +55,7 @@ There may still be some more subtle strict/concurrent mode issues with component
 
 #### `[Breaking]` Function component conversion
 
-Some components have been converted from class components to function components (and the remaining components may be converted in a minor version).  In general this will not result in a significant change to the component API surface. However, there are a few important implications, [outlined in detail here](Version-8-migration-guide#function-component-conversions).
+Some components have been converted from class components to function components (and the remaining components may be converted in a minor version). In general this will not result in a significant change to the component API surface. However, there are a few important implications, [outlined in detail here](Version-8-migration-guide#function-component-conversions).
 
 Main points:
 

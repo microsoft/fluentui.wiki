@@ -14,11 +14,11 @@ For the **master** or **7.0** branches, [see this page](Build-Commands).
   - [Advanced: modifying dependencies, adding packages/components](#advanced-modifying-dependencies-adding-packagescomponents)
 - [Package-specific commands](#package-specific-commands)
 
-
 ### Quick reference: repo-wide commands
 
 These commands should be run from the root of the Fluent UI (Fabric) Git repo.
 
+<!-- prettier-ignore-start -->
 | Command | Explanation |
 |------------|------------|
 |[`npm install`](#npm-install)|Install dependencies and build most code|
@@ -34,11 +34,13 @@ These commands should be run from the root of the Fluent UI (Fabric) Git repo.
 |[`npm run rush-update`](#npm-run-rush-update)|Use when adding/modifying dependencies|
 |[`npm run create-component`](#npm-run-create-component)|Create a new experimental component|
 |[`npm run create-package`](#npm-run-create-package)|Create a new package|
+<!-- prettier-ignore-end -->
 
 ### Quick reference: package-specific commands
 
 These commands can be used in an individual package during development. You must `cd` to the package's folder before running the commands.
 
+<!-- prettier-ignore-start -->
 | Command | Explanation |
 |------------|------------|
 |[`npm start`](#npm-start-package)|Start inner development loop for current package|
@@ -48,6 +50,7 @@ These commands can be used in an individual package during development. You must
 |[`npm run update-api`](#npm-run-update-api-package)|Update API review file for current package|
 |[`npm run start-test`](#npm-run-start-test)|Start inner development loop for Jest tests|
 |[`npm run just <taskname>`](#npm-run-just)|Run an individual task|
+<!-- prettier-ignore-end -->
 
 # Repo-wide commands
 
@@ -65,7 +68,7 @@ If `npm install` reports that your Node version is too new (or fails with an err
 
 ### `npm start` (repo)
 
-To see a demo app with the OUFR components and  Much of our development happens inside the OUFR package, we make it very easy to begin developing there. Simply run `npm start`. Note this starts  `webpack-dev-server` only on OUFR. This command relies on certain other projects having been built. If it fails to find some files, stop the command, run `npm install`, and try `npm start` again.
+To see a demo app with the OUFR components, simply run `npm start`. Note this starts `webpack-dev-server` only on OUFR. This command relies on certain other projects having been built. If it fails to find some files, stop the command, run `npm install`, and try `npm start` again.
 
 Note that `npm` recognizes `start` as a command, so `npm start` means the same as `npm run start`.
 
@@ -127,7 +130,7 @@ This command **permanently removes** all `node_modules`, build output, and other
 
 ### `npm run rush-update`
 
-If you modify npm package dependencies in a `package.json` file, use `npm run rush-update` to install these new dependencies and update the dependency version lock file (`shrinkwrap.yaml`). The updated shrinkwrap *must* be checked in along with the `package.json` file.
+If you modify npm package dependencies in a `package.json` file, use `npm run rush-update` to install these new dependencies and update the dependency version lock file (`shrinkwrap.yaml`). The updated shrinkwrap _must_ be checked in along with the `package.json` file.
 
 `npm run generate` is an alias to this command.
 
@@ -178,6 +181,7 @@ To focus on a single file, you can include a filename pattern in the command to 
 Fabric uses the [`just`](https://github.com/kenotron/just-task) build system. All build, test, and lint tasks are defined as `just` tasks. These tasks are sequenced in parallel and series in a deterministic way according to the definition inside the project's `just-task.js`.
 
 To run only an individual task, you can use `npm run just`. Some (non-comprehensive) examples:
+
 - `npm run just ts`
 - `npm run just ts:commonjs`
 - `npm run just lint`

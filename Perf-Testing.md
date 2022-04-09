@@ -5,6 +5,7 @@ Performance testing with flamegraphs is a feature that runs on all PRs opened ag
 Linked from [#9516](https://github.com/microsoft/fluentui/pull/9516#issuecomment-503795745), which made perf improvements to "New" Button components in `packages/experiments`, is a sample perf test comment:
 
 Component Perf Analysis:
+
   <table>
   <tr>
     <th>Scenario</th>
@@ -102,6 +103,7 @@ Each sample number entry links to a flamegraph, which looks like the following:
 Since this PR improves perf for new Button components, we expect to see improvements in corresponding components:
 
 Component Perf Analysis:
+
   <table>
   <tr>
     <th>Scenario</th>
@@ -149,8 +151,9 @@ If we look at [`Master Ticks` for `SplitButtonNew`](http://fabricweb.z5.web.core
 The perf test app and some of its dependencies may not get built with default build commands. Make sure you do a [build to perf-test](https://github.com/microsoft/fluentui/wiki/Build-Commands) before running any perf tests.
 
 After building to perf-test and its dependencies you can run perf-test from the `apps/perf-test` directory:
-* `yarn just perf-test`: Builds perf-test package and runs perf-test scenarios.
-* `yarn just run-perf-test`: Only runs perf-test scenarios. Assumes perf-test has been built previously.
+
+- `yarn just perf-test`: Builds perf-test package and runs perf-test scenarios.
+- `yarn just run-perf-test`: Only runs perf-test scenarios. Assumes perf-test has been built previously.
 
 > ⚠️
 > If you modify Fluent UI React source, you must do another build to perf-test to pick up those changes.
@@ -162,10 +165,10 @@ After building to perf-test and its dependencies you can run perf-test from the 
 
 The perf test script also supports the following optional arguments:
 
-| Argument | Description |
-|----------|-------------|
-| `--scenarios` | Comma separated list of scenario names to test. |
-| `--iterations` | Number of iterations to run for each scenario. |
+| Argument       | Description                                     |
+| -------------- | ----------------------------------------------- |
+| `--scenarios`  | Comma separated list of scenario names to test. |
+| `--iterations` | Number of iterations to run for each scenario.  |
 
 Here is an example of their use:
 
@@ -206,8 +209,7 @@ Please note that each scenario will add 5-60 seconds to build time (assuming the
 
 # Future improvements
 
-* Improve flamegraph readability.
-* Expand scenario testing to measure dynamic performance, such as scrolling and resizing the browser window.
-* Find methods or alternatives for mitigating or filtering out variance for automated regression analysis.
-* Modularize performance test for use in projects outside of Fabric.
-
+- Improve flamegraph readability.
+- Expand scenario testing to measure dynamic performance, such as scrolling and resizing the browser window.
+- Find methods or alternatives for mitigating or filtering out variance for automated regression analysis.
+- Modularize performance test for use in projects outside of Fabric.

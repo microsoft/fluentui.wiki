@@ -53,7 +53,7 @@ To contribute changes, start by creating your own fork of the repository. (We de
 
 (For demo purposes, let's assume your username is **johndoe**.)
 
-Change to an appropriate directory *(the path should not include spaces)* and clone your fork. Notice how your GitHub username is in the repository location.
+Change to an appropriate directory _(the path should not include spaces)_ and clone your fork. Notice how your GitHub username is in the repository location.
 
 ```
 git clone https://github.com/johndoe/fluentui.git
@@ -61,11 +61,13 @@ cd fluentui
 ```
 
 Now set your `upstream` remote to the primary **fluentui** repository:
+
 ```
 git remote add upstream https://github.com/microsoft/fluentui.git
 ```
 
 To check that this is set up correctly, you can run `git remote -v`:
+
 ```
 git remote -v
 
@@ -93,6 +95,7 @@ For a more detailed walkthrough of this process, see the [Development Workflow](
 ### Creating a branch
 
 Create a branch from your fork for your code changes:
+
 ```
 git checkout -b my-branch-name
 ```
@@ -104,18 +107,22 @@ If you prefer not to use Git on the command line, we recommend using [SourceTree
 The inner development loop usually involves these steps:
 
 First, `cd` to the root folder of the repo (usually `fluentui`) and run `yarn` to install dependencies and link packages.
+
 ```
 cd fluentui
 yarn
 ```
 
 At this point, for basic component development, you should be able to just run (without building):
+
 ```
 yarn start
 ```
+
 Choose the appropriate package to demo (usually `@fluentui/react` or `@fluentui/react-northstar`). Then as you make changes to component code and save files, the demo app should update to reflect your changes.
 
 In other cases, such as before checking in or running tests, you may need to run a full build (or build up to a certain package):
+
 - `yarn build` - build everything.
 - `yarn build --to package-name` - build up to a package.
   - `yarn build --to @fluentui/react`
@@ -123,6 +130,7 @@ In other cases, such as before checking in or running tests, you may need to run
 You can also `cd` to any package under `packages/*` and run `yarn build` to build individual things, though keep in mind that this may require dependencies to be built first (using `build --to`).
 
 For more details:
+
 - [Full development workflow walkthrough](Development-Workflow)
 - [List of build commands](Build-Commands)
 
@@ -135,7 +143,7 @@ The repo has a few important top-level folders:
 `/packages/fluentui/` - Currently contains packages specific to `@fluentui/react-northstar`
 `/apps/` - Contains app projects which aren't intended to be published packages (website, test apps, etc)
 
-*Note that in the future, we'll be doing housecleaning under `/packages/` to separate frameworks (React, web components) and make things easier to find.*
+_Note that in the future, we'll be doing housecleaning under `/packages/` to separate frameworks (React, web components) and make things easier to find._
 
 For more details, see the [Repo structure page](Repo-structure).
 
@@ -161,7 +169,7 @@ git push
 
 ### Merging upstream master into your current branch
 
-Use these commands instead if you would like to update your *current* branch in your fork from `microsoft/fluentui`'s `master` branch.
+Use these commands instead if you would like to update your _current_ branch in your fork from `microsoft/fluentui`'s `master` branch.
 
 ```
 git pull upstream master

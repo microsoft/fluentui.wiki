@@ -5,19 +5,19 @@ Fluent UI React's recommended styling approach uses CSS-in-JS and revolves aroun
 If you'd like to customize colors and more for the whole app in one place, take a look at the [Theming](Theming) article instead.
 
 - [Using a styleable component](#using-a-styleable-component)
-  * [`styles` prop](#-styles--prop)
-  * [Styling best practices](#styling-best-practices)
+  - [`styles` prop](#-styles--prop)
+  - [Styling best practices](#styling-best-practices)
 - [Creating a styleable component](#creating-a-styleable-component)
-  * [Component.types.ts](#componenttypests)
-  * [Component.base.ts](#componentbasets)
-  * [Component.ts](#componentts)
+  - [Component.types.ts](#componenttypests)
+  - [Component.base.ts](#componentbasets)
+  - [Component.ts](#componentts)
 - [Moving styles from scss to ts](#moving-styles-from-scss-to-ts)
-  * [ClassNames logic](#classnames-logic)
-  * [mixins and includes](#mixins-and-includes)
+  - [ClassNames logic](#classnames-logic)
+  - [mixins and includes](#mixins-and-includes)
 - [Common roadblocks](#common-roadblocks)
-  * [Applying a style set to a sub-component that already has a root style set](#applying-a-style-set-to-a-sub-component-that-already-has-a-root-style-set)
+  - [Applying a style set to a sub-component that already has a root style set](#applying-a-style-set-to-a-sub-component-that-already-has-a-root-style-set)
 - [Footnotes](#footnotes)
-  * [Motivations for moving away from SCSS](#motivations-for-moving-away-from-scss)
+  - [Motivations for moving away from SCSS](#motivations-for-moving-away-from-scss)
 
 # Using a styleable component
 
@@ -49,7 +49,7 @@ const styles: IComponentStyles {
 return <Component styles={styles} ... />;
 ```
 
-__Example__
+**Example**
 
 ```tsx
 const theme = getTheme();
@@ -105,7 +105,7 @@ const styles = (props: IComponentStyleProps): IComponentStyles => {
 return <Component styles={styles} ... />;
 ```
 
-__Example__
+**Example**
 
 ```tsx
 const styles = props => ({
@@ -176,15 +176,15 @@ Use type-safe enums instead of the sass variables:
 ```ts
 import { FontSizes, FontWeights } from '@fluentui/react/lib/Styling';
 
-return ({
+return {
   root: [
     'ms-ComponentName',
     {
       fontSize: FontSizes.small,
-      fontWeight: FontWeights.medium,
+      fontWeight: FontWeights.medium
     }
   ]
-})
+};
 ```
 
 Or, use the fonts from the `theme` so theme overrides work on fonts as well:
@@ -194,16 +194,16 @@ const { theme } = this.props;
 const { palette, semanticColors, fonts } = theme;
 const font = fonts.large;
 
-return ({
+return {
   root: [
     'ms-ComponentName',
     {
       fontFamily: font.fontFamily,
       fontSize: font.fontSize,
-      fontWeight: font.fontWeight,
+      fontWeight: font.fontWeight
     }
   ]
-})
+};
 ```
 
 ### Focus rectangles
@@ -213,26 +213,21 @@ The `styling` package has a helper to provide consistent focus rectangles.
 ```ts
 import { getFocusStyle } from '../../Styling';
 
-return ({
-  root: [
-    getFocusStyle(/* theme, inset, position, highContrastStyle */),
-    {}
-  ]
-})
+return {
+  root: [getFocusStyle(/* theme, inset, position, highContrastStyle */), {}]
+};
 ```
-
-
 
 # Creating a styleable component
 
 ## Component.types.ts
+
 Our CSS-in-JS approach introduces two new types of interfaces to your types file, and adds a couple of props to IComponentProps:
 
 - IComponentStyleProps: Props passed into your styling function are used to determine the returned styles such as theme, disabled, required, etc.
 - IComponentStyles: An object defining the styles for the component, broken up into specific areas such as header and footer.
 - `styles` prop is added to IComponentProps. It accepts either an object or function that returns an object of IComponentStyles. The props passed into the function are IComponentStyleProps.
 - `theme` prop needs to be added to your interface so that it can be passed through as a style prop.
-
 
 ### IComponentProps
 
@@ -244,6 +239,7 @@ interface IComponentProps {
 ```
 
 ### IComponentStyleProps
+
 ```ts
 interface IComponentStyleProps {
   theme: ITheme; // note that this is required
@@ -254,13 +250,14 @@ interface IComponentStyleProps {
 ```
 
 Props that are common with the IComponentProps interface can also be Picked from the interface
+
 ```
 Pick<IComponentProps, 'className' | 'disabled' | 'required'>
 ```
 
 ### IComponentStyles
 
-* All IComponentStyles are required, but when using `styles` prop you will be able to pass a partial
+- All IComponentStyles are required, but when using `styles` prop you will be able to pass a partial
 
 ```ts
 interface IComponentStyles {
@@ -271,7 +268,7 @@ interface IComponentStyles {
     // these any's will go away once we're able to start using TS2.9.2 features
     label: IStyleFunctionOrObject<any, any>;
     button: IStyleFunctionOrObject<any, any>;
-  }
+  };
 }
 ```
 
@@ -285,11 +282,11 @@ const getClassNames = classNamesFunction<IComponentStyleProps, IComponentStyles>
 class Comp extends React.Component {
   public render(): JSX.Element {
     const { styles, theme } = this.props;
-    const classNames = getClassNames(styles, theme, { /* style props */ });
+    const classNames = getClassNames(styles, theme, {
+      /* style props */
+    });
 
-    return (
-      <div className={ classNames.root }>...</div>
-    );
+    return <div className={classNames.root}>...</div>;
   }
 }
 ```
@@ -311,7 +308,6 @@ const MyComponentVariant = styled<IMyComponentProps, IMyComponentStyleProps, IMy
 );
 ```
 
-
 # Moving styles from scss to ts
 
 Basic conversion just means copying styles from scss into ts, making prop names camelCased instead of kebab-cased, and stringifying everything except for pixel values.
@@ -319,6 +315,7 @@ Basic conversion just means copying styles from scss into ts, making prop names 
 In addition, all static classnames embedded within the tsx file inside of the `css` helper function calls can now move into the styles file.
 
 Styles in scss:
+
 ```css
 .list {
   white-space: nowrap;
@@ -330,6 +327,7 @@ Styles in scss:
 ```
 
 Converted to ts:
+
 ```ts
 {
   list: [
@@ -418,7 +416,6 @@ Sass mixins are simply an informal way of using functions. Translating them into
 
 If you find some fabric-core mixins are missing, consider adding them to the `@fluentui/style-utilities` (`@uifabric/styling`) if they are highly reusable. However keep in mind that the initial page load bundle size WILL be affected, so do this sparingly only for very common things.
 
-
 # Common roadblocks
 
 ## Applying a style set to a sub-component that already has a root style set
@@ -430,6 +427,7 @@ When applying style sets in a component (e.g. Nav) to a sub-component (e.g. Acti
      color: blue
 }
 ```
+
 The conflict happens because it's root style set would normally be applied to a class like **root-###**, but being applied as `link` inside the Nav component applies that style set to **link-###** class name. Styles applied using this `$` selector syntax do not render out. This is an open bug [here](https://github.com/microsoft/fluentui/issues/4138).
 
 Until then the only option is to use semantic classNames to target these elements.
@@ -439,7 +437,6 @@ Until then the only option is to use semantic classNames to target these element
      color: blue
 }
 ```
-
 
 # Footnotes
 

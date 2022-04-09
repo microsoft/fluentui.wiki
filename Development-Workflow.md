@@ -1,28 +1,30 @@
 Please use the following steps to contribute bug fixes or other changes.
 
-* [Set up your development environment](#set-up-your-development-environment)
+- [Set up your development environment](#set-up-your-development-environment)
 
-* Code and test the change.
-  * [Update your master branch](#update-your-master-branch)
-  * [Open the repo](#open-the-repo)
-  * [Create a branch](#create-a-branch)
-  * [Clean up the repo](#optional-clean-up-the-repo)
-  * [Install and build](#install-and-build)
-  * [Make the change](#make-the-change)
-  * [Verify your changes](#verify-your-changes) (running and debugging unit tests)
-  * [Commit your changes](#commit-your-changes)
-  * [Create change files](#create-change-files)
-  * [Push changes](#push-changes)
+- Code and test the change.
 
-* [Create a pull request.](#creating-a-pull-request)
+  - [Update your master branch](#update-your-master-branch)
+  - [Open the repo](#open-the-repo)
+  - [Create a branch](#create-a-branch)
+  - [Clean up the repo](#optional-clean-up-the-repo)
+  - [Install and build](#install-and-build)
+  - [Make the change](#make-the-change)
+  - [Verify your changes](#verify-your-changes) (running and debugging unit tests)
+  - [Commit your changes](#commit-your-changes)
+  - [Create change files](#create-change-files)
+  - [Push changes](#push-changes)
 
-* Make sure the build and all the tests are passing.
+- [Create a pull request.](#creating-a-pull-request)
+
+- Make sure the build and all the tests are passing.
 
 ## Set up your development environment
 
 [Follow the steps on the Setup page.](Setup) This includes instructions for installing development tools, setting up your own fork, and setting up your local clone.
 
 If you're developing against a previous major version branch, it's recommended to set up a separate local copy of the repo for that branch.
+
 - For `7.0`, see [Contributing to the `7.0` branch](Contributing-to-the-7.0-branch)
 - For `6.0` or `5.0`, see [Legacy Branches](Legacy-Branches)
 
@@ -32,10 +34,10 @@ These are some VS Code extensions and settings that can be helpful for Fluent UI
 
 Some of the setup steps including updating VS Code settings. To open the settings page, press `ctrl+shift+P` (`cmd+shift+P`) and type **user settings**.
 
-* Prettier
-  * [Install extension](https://marketplace.visualstudio.com/items?itemName=esbenp.prettier-vscode)
-  * It's recommended to enable the "Prettier: Require Config" setting (in VS Code settings) to prevent Prettier from enforcing obnoxious defaults (such as line length 80) everywhere.
-* [ESLint](https://marketplace.visualstudio.com/items?itemName=dbaeumer.vscode-eslint)
+- Prettier
+  - [Install extension](https://marketplace.visualstudio.com/items?itemName=esbenp.prettier-vscode)
+  - It's recommended to enable the "Prettier: Require Config" setting (in VS Code settings) to prevent Prettier from enforcing obnoxious defaults (such as line length 80) everywhere.
+- [ESLint](https://marketplace.visualstudio.com/items?itemName=dbaeumer.vscode-eslint)
 
 ## Update your master branch
 
@@ -61,7 +63,7 @@ To start, open the root folder of the repo in VS Code. You can do this by either
 
 To open files in VS Code, use the navigation sidebar or press `ctrl+P` (Mac: `cmd+P`) and type part of the filename.
 
-VS Code also has a built-in terminal. Press ``ctrl+` `` (Windows or Mac) to open it. (Using the built-in terminal isn't required, just convenient.)
+VS Code also has a built-in terminal. Press `` ctrl+`  `` (Windows or Mac) to open it. (Using the built-in terminal isn't required, just convenient.)
 
 ### Create a branch
 
@@ -95,24 +97,28 @@ _**Commit or stash any changes you want to keep**_, then run `yarn scrub` (in `m
 **Every time you update from master, you should install dependencies and do a basic build** (to pick up any changes others made).
 
 If working in a branch based on `master` or `7.0`:
+
 1. Run `yarn` to install dependencies
 2. Depending on which package(s) you're working in and the type of change, you may need to run a build. You can either do `yarn build` to build everything, `yarn build:min` to build common packages, or `yarn buildto your-package-name`.
 
 If working on a branch based on `6.0`:
+
 1. Run `npm install` to install dependencies and build up to office-ui-fabric-react
 2. The next step depends on where your change will be:
-    * office-ui-fabric-react (or a package it depends on): all done!
-    * Some other package such as experiments or charting: `npm run buildfast -- --to your-package-name`
+   - office-ui-fabric-react (or a package it depends on): all done!
+   - Some other package such as experiments or charting: `npm run buildfast -- --to your-package-name`
 
 ### Make the change
 
 Now it's time to start making your change. In most cases, if your change is in a single package, the easiest way to build and verify your change is with the local demo app.
 
 If working in a branch based on `master` or `7.0`:
+
 1. Run `yarn start` (and choose your package name) to start the local demo app, backed by [Storybook](https://storybook.js.org/)
 2. When you make changes and save the file, it will re-compile
 
 If working on a branch based on `6.0`:
+
 1. `cd` to the folder for your package (optional for changes in the office-ui-fabric-react package)
 2. Run `npm start` to start the local demo app, backed by `webpack-dev-server`
 3. When you make changes and save the file, it will re-compile
@@ -120,6 +126,7 @@ If working on a branch based on `6.0`:
 Alternatively, if you prefer not to re-compile on change, you can run `yarn build` from the package folder.
 
 If you're making changes across multiple packages, you can either:
+
 - `yarn start` and choose the "leaf" package (the one consuming the other packages) and `yarn build` in the other packages, OR
 - From the root, `yarn buildto leaf-package-name`
 
@@ -128,6 +135,7 @@ If you're making changes across multiple packages, you can either:
 #### Run package unit tests
 
 To verify your changes, start by running unit tests in the package where your change is. **Start by `cd`ing to the package's folder**, then choose one of the following:
+
 - To run tests once: `yarn test` (in 6: `npm run build`)
 - To start the tests and re-run when a file changes: `yarn start-test` (in 6: `npm run start-test`)
 - (`6.0` only) To run tests once, without a full package build: `npm run just jest`
@@ -154,6 +162,7 @@ The test will re-run as you make and save changes. You can also set breakpoints 
 Once the tests in the package you've modified are passing, it's time to run a full build.
 
 Go to the root folder of the repo and run the following, then address any failures that come up.
+
 - For `master` or `7.0`: run `yarn buildci` to run tests and lint
   - You can optionally follow this with `yarn bundle` but this is less likely to fail in most scenarios.
   - If any API files (`*.api.md`) change, you should check them in.
@@ -238,9 +247,10 @@ The most common check failure is the PR build (**Fluent UI React - PR and CI** o
 4. Scroll to the bottom of the log (usually) to see the error
 
 The most common errors are:
+
 - Missing change files: run `yarn change` and push again
 - Missing snapshot updates: if the updates seem reasonable, run `yarn update-snapshots`, commit, and push. Run this command from the root to update all snapshots, or within a package to update only that package's snapshots.
-- *(Now applicable to `6.0` only--`7.0` and `master` handle this automatically)* Missing API file updates: if the updates seem reasonable, run `yarn update-api` from the relevant package, commit, and push
+- _(Now applicable to `6.0` only--`7.0` and `master` handle this automatically)_ Missing API file updates: if the updates seem reasonable, run `yarn update-api` from the relevant package, commit, and push
 
 ### Pull request reviews
 

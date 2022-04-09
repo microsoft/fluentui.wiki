@@ -11,6 +11,7 @@ Starting in `@fluentui/react@8`, we've introduced a new component called `ThemeP
 **NOTE:** `ThemeProvider` was previously published under `@fluentui/react-theme-provider`. For various reasons, it was moved from that package into `@fluentui/react` itself in version 8, so **do not use `@fluentui/react-theme-provider` in version 8.**
 
 Here is a basic example of using `ThemeProvider`:
+
 ```tsx
 import { ThemeProvider, PartialTheme } from '@fluentui/react';
 
@@ -29,6 +30,7 @@ export const App = () => (
 ```
 
 You can also nest `ThemeProvider`s:
+
 ```tsx
 import { ThemeProvider, PartialTheme } from '@fluentui/react';
 
@@ -61,7 +63,6 @@ You can find more examples and supported props of `ThemeProvider` [here](https:/
 
 `ThemeProvider` is supported with version 8 of Fluent UI React. Note that we don't plan to re-export `ThemeProvider` from version 7. If really needed, you can still use `ThemeProvider` on version 7 by importing it from `@fluentui/react-theme-provider@0` package (see this example [here](https://codesandbox.io/s/themeprovider-for-v7-28ihm?file=/src/App.tsx)). However we recommend you start to adopt `ThemeProvider` after your application is upgraded to version 8.
 
-
 ## loadTheme
 
 `loadTheme` is a way to provide a theme in global (and only global) scope, which will affect your entire application.
@@ -71,6 +72,7 @@ If you are `loadTheme` today, it's recommended to replace it with `ThemeProvider
 One caveat here is that if you app has styles which is authored in raw CSS which uses theming tokens and relies on `@microsoft/load-themed-styles`, `ThemeProvider` won't be able to replace `loadTheme` in this case without the need to re-write the styles. Only `loadTheme` calls `loadTheme` from `@microsoft/load-themed-styles` internally.
 
 Here is a basic example of using `loadTheme`:
+
 ```tsx
 import { loadTheme, createTheme, Theme } from '@fluentui/react';
 

@@ -26,8 +26,8 @@ Images on the website are hosted on a CDN. Contact a team member for more inform
 
 In markdown on the Fluent UI website, some tags in the generated HTML are automatically replaced by pre-styled components by default. The full mapping is defined in [this file](https://github.com/microsoft/fluentui/blob/master/packages/react-docsite-components/src/components/Markdown/Markdown.tsx), but notable replacements include:
 
-Tag | Component | Notes
---- | --- | ---
-`code` | `MarkdownCode` | Also works on backtick code blocks.
-````tsx` | `SyntaxHighlighter` | Code fences display code blocks with syntax highlighting.
-`button` | `DefaultButton` | You can pass `DefaultButton`'s top-level props such as `primary`
+| Tag      | Component           | Notes                                                            |
+| -------- | ------------------- | ---------------------------------------------------------------- |
+| `code`   | `MarkdownCode`      | Also works on backtick code blocks.                              |
+| ````tsx` | `SyntaxHighlighter` | Code fences display code blocks with syntax highlighting.        |
+| `button` | `DefaultButton`     | You can pass `DefaultButton`'s top-level props such as `primary` |

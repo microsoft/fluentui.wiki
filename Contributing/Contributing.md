@@ -7,21 +7,25 @@ Please use the following steps to contribute a new component or a bug fix to the
 ## Getting set up
 
 First, [set up your development environment](Setup#basic-setup), including:
-* Install appropriate software (Git, Node, Yarn, VS Code or other editor)
-* Create a fork of the repo
-* Clone the fork and set your `upstream` remote
+
+- Install appropriate software (Git, Node, Yarn, VS Code or other editor)
+- Create a fork of the repo
+- Clone the fork and set your `upstream` remote
 
 ## Building
 
 Very short version (assumes `fluentui` is the name of your repo root folder):
+
 ```
 cd fluentui
 yarn
 yarn start
 ```
+
 Choose the appropriate package name (usually `@fluentui/react` or `@fluentui/react-northstar`) and a demo app will open. As you make changes to component code and save files, the demo app should update to reflect your changes.
 
 For more details:
+
 - [Making changes (overview)](Setup#making-changes)
 - [Full development workflow walkthrough](Development-Workflow)
 - [List of build commands](Build-Commands)
@@ -35,68 +39,69 @@ The repo has a few important top-level folders:
 `/packages/fluentui/` - Currently contains packages specific to `@fluentui/react-northstar`
 `/apps/` - Contains app projects which aren't intended to be published packages (website, test apps, etc)
 
-*Note that in the future, we'll be doing housecleaning under `/packages/` to separate frameworks (React, web components) and make things easier to find.*
+_Note that in the future, we'll be doing housecleaning under `/packages/` to separate frameworks (React, web components) and make things easier to find._
 
 For more details, see the [Repo structure page](Repo-structure).
 
 ## Let's make a fix
 
 See the [Development Workflow page](Development-Workflow) for a detailed walkthrough of:
-* Getting ramped up with your build environment
-* Making a change
-* Review process
-* Looking at build errors and getting a passing build
-* How to get help
+
+- Getting ramped up with your build environment
+- Making a change
+- Review process
+- Looking at build errors and getting a passing build
+- How to get help
 
 ### What contracts do we adhere to and consider
 
 We follow semantic versioning:
 
-* **patches** - Changes which are backwards/forwards compatible.
-* **minors** - New features
-* **majors** - Breaking changes (removal of features) - avoid this without coordinating a major release.
+- **patches** - Changes which are backwards/forwards compatible.
+- **minors** - New features
+- **majors** - Breaking changes (removal of features) - avoid this without coordinating a major release.
 
 We make sure that we follow these things:
 
-* Accessibility standards. If there is a standard to follow, we follow it.
-* High contrast OS support. We currently add high contrast media query overrides in styling to fall back to system colors in HC OS mode. (Firefox high contrast mode uses a different approach and is not as well-supported.)
-* Focus rectangles are always hidden unless the user interacts with keyboard. (`useFocusRects` hook helps.)
-* Recently we introduced `isConformant` test abstraction to validate general expectations for React components in tests.
+- Accessibility standards. If there is a standard to follow, we follow it.
+- High contrast OS support. We currently add high contrast media query overrides in styling to fall back to system colors in HC OS mode. (Firefox high contrast mode uses a different approach and is not as well-supported.)
+- Focus rectangles are always hidden unless the user interacts with keyboard. (`useFocusRects` hook helps.)
+- Recently we introduced `isConformant` test abstraction to validate general expectations for React components in tests.
 
 What affects the contract:
 
-* API surface
-* DOM shape
-* CSS rules
-* Behaviors
-* Performance or load-order characteristics
-* Top level import file names and paths
+- API surface
+- DOM shape
+- CSS rules
+- Behaviors
+- Performance or load-order characteristics
+- Top level import file names and paths
 
 What's not part of the contract:
 
-* File names and paths
-* File name casing
+- File names and paths
+- File name casing
 
 ### What's a good fix vs bad?
 
 #### Good fixes
 
-* Don't break contracts without the right semantic versioning.
-* Have little performance implications.
-* Have thorough tests (functional, snapshot, perf, visual regression as appropriate.)
-* Have great documentation.
-* Improvements that are backwards compatible
-* Changes that with low overhead that make the feature more complete
+- Don't break contracts without the right semantic versioning.
+- Have little performance implications.
+- Have thorough tests (functional, snapshot, perf, visual regression as appropriate.)
+- Have great documentation.
+- Improvements that are backwards compatible
+- Changes that with low overhead that make the feature more complete
 
 #### Bad fixes
 
-* Anything which breaks the contract without following semantic versioning
-* Things which benefit a specific scenario but penalize others
-* Things which someone couldn't look at and explain
-  * Hacky prop additions like `enableRootElementFocusFixOverride`
-  * Inconsistent prop additions `onChange(value, value2)` instead of `onChange(ev, value)`.
-* Introduction of un-vetted 3rd-party dependencies that will affect downstream partners without any guidance on how they should deal with it.
-* Undocumented features
+- Anything which breaks the contract without following semantic versioning
+- Things which benefit a specific scenario but penalize others
+- Things which someone couldn't look at and explain
+  - Hacky prop additions like `enableRootElementFocusFixOverride`
+  - Inconsistent prop additions `onChange(value, value2)` instead of `onChange(ev, value)`.
+- Introduction of un-vetted 3rd-party dependencies that will affect downstream partners without any guidance on how they should deal with it.
+- Undocumented features
 
 ### A few details
 
@@ -118,10 +123,11 @@ If you're adjusting project dependencies, you may need to run `yarn` at the root
 1. Create your branch on your fork
 2. Push changes to it
 3. **Important:** Run `yarn change` to create a change file. This command will detect which packages changed and ask you if it's a patch/minor/major and what your release notes are. You answer these, it creates a json file which you will need to push to your branch.
-  * Note you may need to add `yarn change -b upstream/master` if you're on a Mac so that the tool compares your changes against the right branch.
-  * The comments you include in the change file will show up in the release notes for the package. Please write meaningful things such as:
 
-> MyComponent: added `foo` property to allow customers to apply foo  styling.
+- Note you may need to add `yarn change -b upstream/master` if you're on a Mac so that the tool compares your changes against the right branch.
+- The comments you include in the change file will show up in the release notes for the package. Please write meaningful things such as:
+
+> MyComponent: added `foo` property to allow customers to apply foo styling.
 
 4. Go to your fork and to the PRs section to submit a PR
 5. Please fill out the title and description to be meaningful and include screenshots as needed.
@@ -156,7 +162,6 @@ If you need to break things, stage a `/next` folder. Duplicate code in there. Yo
 
 When the major changes have been vetted and are final, we will coordinate a major release. Please work with leads to coordinate the release of the /next updates.
 
-
 ### Packaging and versioning within the repo
 
 Historically we have released "suite" packages only. We are moving to a sub-package model over time, where individual components live within their own package and use their own versioning. (This is still a work in progress as of version 8.) Once this is fully implemented, it means that major releases of one component won't require a major release of another unrelated one.
@@ -173,7 +178,7 @@ Changes are typically published around 5 AM Pacific time Monday through Friday. 
 
 If you encounter a problem which seems like a bug in Fluent UI React itself (or a problem with the website or documentation), please [search for an existing issue](https://github.com/microsoft/fluentui/issues) and if you can't find one, [file a new issue](https://github.com/microsoft/fluentui/issues/new/choose). Issues will be triaged each weekday by our shield team.
 
-Before filing a bug, it's preferred that you have an isolated *public* repro (the issue template has some tips for making a repro). If the repro is inside a Microsoft product and you're having trouble making an isolated repro, please contact the team internally as described under "Questions" before filing an issue.
+Before filing a bug, it's preferred that you have an isolated _public_ repro (the issue template has some tips for making a repro). If the repro is inside a Microsoft product and you're having trouble making an isolated repro, please contact the team internally as described under "Questions" before filing an issue.
 
 #### Feature requests
 
@@ -183,15 +188,18 @@ For feature requests, you can either [file an issue](https://github.com/microsof
 
 Anyone can ask questions on [Stack Overflow](https://stackoverflow.com/questions/tagged/fluentui-react).
 
-Microsoft employees can join [Fluent Community](https://teams.microsoft.com/l/channel/19%3a86b094239256467da9dfa96ba0897ca2%40thread.skype/Fluent%2520UI%2520React%2520(Web)?groupId=ffe264f2-14d0-48b5-9384-64f808b81294&tenantId=72f988bf-86f1-41af-91ab-2d7cd011db47) on Teams. This is a good place to ask usage questions or get help isolating an issue repro.
+Microsoft employees can join [Fluent Community](<https://teams.microsoft.com/l/channel/19%3a86b094239256467da9dfa96ba0897ca2%40thread.skype/Fluent%2520UI%2520React%2520(Web)?groupId=ffe264f2-14d0-48b5-9384-64f808b81294&tenantId=72f988bf-86f1-41af-91ab-2d7cd011db47>) on Teams. This is a good place to ask usage questions or get help isolating an issue repro.
 
 There are also a few other ways Microsoft employees can get help:
+
 1. Use the [Microsoft 1ES extension](https://docs.opensource.microsoft.com/tools/browser.html) to help map GitHub usernames to internal aliases
 2. Be familiar with the [CODEOWNERS list](https://github.com/microsoft/fluentui/blob/master/.github/CODEOWNERS)
 3. Use Teams chat to:
-  * Ping the assigned owner for the issue/PR for help
-  * Ping codeowners directly for help (please ask the community first unless urgent)
-4. Not getting traction? Ask leads for help:
-  * React - Justin Slone (EM), Paul Gildea (PM)
-  * Web components - Chris Holt (EM)
 
+- Ping the assigned owner for the issue/PR for help
+- Ping codeowners directly for help (please ask the community first unless urgent)
+
+4. Not getting traction? Ask leads for help:
+
+- React - Justin Slone (EM), Paul Gildea (PM)
+- Web components - Chris Holt (EM)

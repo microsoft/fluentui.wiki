@@ -1,8 +1,8 @@
-**Note: This page is about *contributing changes* to legacy versions of the UI Fabric library, not using them in your app. If you're consuming Fabric/Fluent UI React, please use the latest version if possible!**
+**Note: This page is about _contributing changes_ to legacy versions of the UI Fabric library, not using them in your app. If you're consuming Fabric/Fluent UI React, please use the latest version if possible!**
 
 (If you must use an old version, the process for consuming it is similar; just substitute the old version number when installing, e.g. `npm install --save office-ui-fabric@6`. Also, be sure to reference the correct version of the control documentation: [here for version 6](https://developer.microsoft.com/en-us/fluentui#/controls/web?fabricVer=6) or [here for version 5](https://developer.microsoft.com/en-us/fluentui#/components?fabricVer=5).)
 
--------
+---
 
 Fabric has separate branches with the code from previous major releases, such as `5.0` and `6.0`. This page outlines the setup and development process for working in those branches.
 
@@ -18,7 +18,7 @@ Fabric has separate branches with the code from previous major releases, such as
 
 ### Node version setup
 
-We recommend using `nvm` (Node Version Manager) to manage and switch Node versions. The `5.0` and `6.0` branches **require using Node 8 or 10** to build. *(These steps are also useful if you're developing on `master` but need to use an older Node version in another repo.)*
+We recommend using `nvm` (Node Version Manager) to manage and switch Node versions. The `5.0` and `6.0` branches **require using Node 8 or 10** to build. _(These steps are also useful if you're developing on `master` but need to use an older Node version in another repo.)_
 
 See the [nvm setup page](nvm-setup) for instructions.
 
@@ -30,10 +30,11 @@ Due to the install structure differences and the significant number of changed f
 
 To make a separate clone for development based off the `6.0` branch (as an example):
 
-1. `cd` to an appropriate folder (such as the one *above* your main clone's root folder)
+1. `cd` to an appropriate folder (such as the one _above_ your main clone's root folder)
 2. Grab the clone URL for your fork from GitHub
 3. Choose a name for your new clone's folder (in this example, `fabric6`)
 4. Clone the repo, supplying the folder name as an additional argument, and cd into the folder:
+
 ```
 git clone https://github.com/microsoft/fluentui.git fabric6
 cd fabric6
@@ -64,7 +65,7 @@ With this approach, you can use the same commands as usual to update the branch 
 
 ## Development
 
-`6.0` and `5.0` use [different specific build commands](Build-Commands-(5.0,-6.0-Branches)) than `master`, but otherwise the workflow is similar. Some special cases are covered below.
+`6.0` and `5.0` use [different specific build commands](<Build-Commands-(5.0,-6.0-Branches)>) than `master`, but otherwise the workflow is similar. Some special cases are covered below.
 
 ### Cherry-picking
 
@@ -75,11 +76,13 @@ As part of the cherry-pick process, ideally you should delete and re-generate th
 1. Run `git fetch upstream` to ensure you have all the latest commits
 2. Find the SHA1 (short or full version) of the commit you'd like to cherry-pick (example: `ce137b9` or `ce137b9b03de9bb25ab6e2f86cf1786598122b9b`)
 3. Check out your copy of `6.0` and ensure it's up to date:
+
 ```
 git checkout 6.0
 git pull upstream 6.0
 git push
 ```
+
 4. Create a new branch (use any name): `git checkout -b cherry-pick-example`
 5. Start the cherry-pick but don't commit: `git cherry-pick ce137b9 --no-commit`
 6. Resolve any merge conflicts and stage those files

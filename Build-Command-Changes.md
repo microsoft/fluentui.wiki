@@ -11,5 +11,3 @@
 | `yarn lint`            | build   | New                                                                                                      | Runs lint and lint-imports tasks. lint-imports requires build artifacts to detect that physical file exist for imports from 'lib'. |
 | `yarn test`            | build   | New (replaces `yarn validate`)                                                                           | Runs jest. Build artifacts required for dependencies of packages under test.                                                       |
 | `yarn validate`        |         | Removed (replaced by `yarn test`)                                                                        |                                                                                                                                    |
-
-

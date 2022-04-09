@@ -5,7 +5,7 @@
 - The component can always provide `id`, `className`, `style`, `aria-*` and `data-*` attributes on the container of a component.
 
 - If the component represents a standard HTML element (e.g. Button), we should mix in the valid root props using the `getNativeProps`
-utility so that we can let the user use native functionality as expected.
+  utility so that we can let the user use native functionality as expected.
 
 - If the component hosts clickable elements, there must be a way to inject `data-*` attributes onto the clickable components. This enables test automation to be built downstream.
 
@@ -39,6 +39,7 @@ interface IButton {
 ### Provide explicit return types for methods declared in .types.ts
 
 Bad:
+
 ```tsx
 interface IButton {
   /**
@@ -49,6 +50,7 @@ interface IButton {
 ```
 
 Good: explicitly specify the return type of `focus`:
+
 ```tsx
 interface IButton {
   /**
@@ -76,33 +78,32 @@ should be easy to understand; avoid unclear generalizations.
 Avoid prefixed subjects if it pertains to the primary subject of the component. (for TextField, “disabled” is good enough for a flag
 controlling the disabled state of the input element.)
 
-|BAD|GOOD|Notes|
-|---|----|-----|
-|isChecked|checked|There is an HTML precedence for checked.|
-|isVisible|visible|
-|isSelected|selected|
-|isEnabled|disabled|If the state is enabled by default, it should be named for the exceptional case.|
-|isOpen|hidden|If the exceptional case should be that we hide something, call it hidden.|
-|isFooDisabled|fooButtonDisabled|If the `foo` subject is unclear, make is specific to the type.|
-|buttonDisabled|disabled|If the subject IS the component, don't give it a subject name.|
+| BAD            | GOOD              | Notes                                                                            |
+| -------------- | ----------------- | -------------------------------------------------------------------------------- |
+| isChecked      | checked           | There is an HTML precedence for checked.                                         |
+| isVisible      | visible           |
+| isSelected     | selected          |
+| isEnabled      | disabled          | If the state is enabled by default, it should be named for the exceptional case. |
+| isOpen         | hidden            | If the exceptional case should be that we hide something, call it hidden.        |
+| isFooDisabled  | fooButtonDisabled | If the `foo` subject is unclear, make is specific to the type.                   |
+| buttonDisabled | disabled          | If the subject IS the component, don't give it a subject name.                   |
 
 ### Event callbacks
 
 Event callbacks should be prefixed with `on`. If it is necessary to target a subject, the subject should be in between `on` and the event
 name. Always use present tense verbs instead of past tense.
 
-|BAD|GOOD|Notes|
-|---|----|-----|
-|mouseClick|onClick|
-|onClicked|onClick|
-|inputClick, onClickInput|onInputClick|
-
+| BAD                      | GOOD         | Notes |
+| ------------------------ | ------------ | ----- |
+| mouseClick               | onClick      |
+| onClicked                | onClick      |
+| inputClick, onClickInput | onInputClick |
 
 It should also be noted that for event callbacks, the ORDER of parameters should be consistent with the precedence if one exists. For example:
 
-|BAD|GOOD|
-|---|----|
-|`onClick: (item: any, ev: React.MouseEvent) => void`|`onClick: (ev?: React.MouseEvent<{}>, item?: any) => void`
+| BAD                                                  | GOOD                                                       |
+| ---------------------------------------------------- | ---------------------------------------------------------- |
+| `onClick: (item: any, ev: React.MouseEvent) => void` | `onClick: (ev?: React.MouseEvent<{}>, item?: any) => void` |
 
 ### Custom render methods
 
@@ -120,28 +121,28 @@ GOOD:
 When we use `bind`, it means that the function is recreated every time, which is an anti-pattern.
 
 BAD:
+
 ```tsx
 class Foo extends React.Component {
   public render() {
-    return <button onClick={this._onClick.bind(this)}>Click me</button>
+    return <button onClick={this._onClick.bind(this)}>Click me</button>;
   }
 
-  private _onClick(ev: React.MouseEvent) {
-  }
+  private _onClick(ev: React.MouseEvent) {}
 }
 ```
 
 Instead we can use an arrow function property as it will always be bound to the component.
 
 GOOD:
+
 ```tsx
 class Foo extends React.Component {
   public render() {
-    return <button onClick={this._onClick}>Click me</button>
+    return <button onClick={this._onClick}>Click me</button>;
   }
 
-  private _onClick = (ev: React.MouseEvent) => {
-  }
+  private _onClick = (ev: React.MouseEvent) => {};
 }
 ```
 
@@ -150,19 +151,21 @@ class Foo extends React.Component {
 String refs are deprecated. Don't use them. Also don't use inline-created functions.
 
 Bad:
+
 ```tsx
 class Foo extends React.Component {
   public render() {
-    return <div ref='root' />
+    return <div ref="root" />;
   }
 }
 ```
 
 Bad:
+
 ```tsx
 class Foo extends React.Component {
   public render() {
-    return <div ref={ (el) => this._root = el } />
+    return <div ref={el => (this._root = el)} />;
   }
 }
 ```
@@ -199,7 +202,7 @@ class Foo extends React.Component {
   public render() {
     return (
       <div>
-        {this.props.items.map((item, index)=> (
+        {this.props.items.map((item, index) => (
           <div key={item.key}>
             <input type="text" />
           </div>
@@ -226,13 +229,16 @@ that your data has ids so that you can use that as a unique identifier for rende
 When we do inline mapped entries, we want to inline the content in the map:
 
 Bad:
+
 ```tsx
 class Foo extends React.Component {
   public render() {
     return (
       <div>
-        { items.map(item => (
-          <div key={ item.key } onClick={ this._onItemClick.bind(this, item) }>{ item.name }</div>
+        {items.map(item => (
+          <div key={item.key} onClick={this._onItemClick.bind(this, item)}>
+            {item.name}
+          </div>
         ))}
       </div>
     );
@@ -241,14 +247,15 @@ class Foo extends React.Component {
 ```
 
 Better:
+
 ```tsx
 class Foo extends React.Component {
   public render() {
     return (
       <div>
-        { items.map(item => (
-        <ItemComponent key={ item.key } item={ item } />
-        )) }
+        {items.map(item => (
+          <ItemComponent key={item.key} item={item} />
+        ))}
       </div>
     );
   }
@@ -257,13 +264,10 @@ class Foo extends React.Component {
 class ItemComponent extends React.Component {
   public render() {
     let { item } = this.props;
-    return (
-      <div onClick={ this._onClick }>{ item.name }</div>
-    );
+    return <div onClick={this._onClick}>{item.name}</div>;
   }
 
-  private _onClick = (ev: MouseEvent) => {
-  }
+  private _onClick = (ev: MouseEvent) => {};
 }
 ```
 
@@ -275,9 +279,7 @@ When designing components you can choose to allow the user to do the same. The c
 
 ```tsx
 function MyLink({ as: Root = 'a', text = 'Hello' }) {
-  return (
-    <Root>{text}</Root>
-  );
+  return <Root>{text}</Root>;
 }
 ```
 
@@ -309,10 +311,10 @@ A component's SCSS file should ONLY include files applicable to the component, a
 Singletons and globals. Do not share state of a component via a singleton instance object. This is a pure anti-pattern for the following
 reasons:
 
-* Singletons have no lifetime and therefore can't initialize/clean up when they aren't used.
-* Singletons often paint you into a corner when you want more than one of the same thing on the page.
-* They are often difficult to test without polluting states required for other tests.
-* The make non-browser scenario reuse really difficult. (Build tooling, server side code.)
+- Singletons have no lifetime and therefore can't initialize/clean up when they aren't used.
+- Singletons often paint you into a corner when you want more than one of the same thing on the page.
+- They are often difficult to test without polluting states required for other tests.
+- The make non-browser scenario reuse really difficult. (Build tooling, server side code.)
 
 Data and state should always follow the lifetime of the component that owns it. When that component is no longer needed, the state should
 be garbage collected, event handlers should be removed, and xhr requires spawned in that context should be cancelled.
@@ -322,6 +324,7 @@ be garbage collected, event handlers should be removed, and xhr requires spawned
 Don't use public/private statics, use file scope.
 
 Bad:
+
 ```tsx
 class Foo {
   private static DEFAULT_DELAY = 300;
@@ -329,11 +332,11 @@ class Foo {
 ```
 
 Good:
+
 ```tsx
 const DEFAULT_DELAY = 300;
 
-class Foo {
-}
+class Foo {}
 ```
 
 Note: using file scopes minimizes the name down to 1 character, whereas this.REALLY_LONG_NAME doesn't minify the name. Caveat being
@@ -342,6 +345,7 @@ that if you export it, minify won't touch exports.
 ## Use private members only for managing state local to a component that should not affect rendering when mutating
 
 Bad:
+
 ```tsx
 class Foo extends React.Component {
   constructor(props) {
@@ -358,12 +362,13 @@ class Foo extends React.Component {
   }
 
   render() {
-    return <div>Hello!</div>
+    return <div>Hello!</div>;
   }
 }
 ```
 
 Good:
+
 ```tsx
 class Foo extends React.Component {
   private _isMounted: boolean;
@@ -378,7 +383,7 @@ class Foo extends React.Component {
   }
 
   render() {
-    return <div>Hello!</div>
+    return <div>Hello!</div>;
   }
 }
 ```
@@ -390,6 +395,7 @@ may be used to store the object reference.
 ## Use component state only for managing local state that is private to a component that should trigger re-render on mutation
 
 Bad:
+
 ```tsx
 class Foo extends React.Component {
   private _fooRocks: boolean;
@@ -405,6 +411,7 @@ class Foo extends React.Component {
 ```
 
 Good:
+
 ```tsx
 class Foo extends React.Component {
   constructor() {
@@ -449,11 +456,11 @@ Be conscious of RTL support. In scss, do not hardcode left/right alignemnts and 
 This will output the following rules in the output:
 
 ```css
-html[dir=ltr] .ms-Foo {
+html[dir='ltr'] .ms-Foo {
   float: left;
 }
 
-html[dir=rtl] .ms-Foo {
+html[dir='rtl'] .ms-Foo {
   float: right;
 }
 ```

@@ -11,15 +11,17 @@ React 16.8 added support for [hooks in function components](https://reactjs.org/
 ## Ref usage
 
 React exposes a special [`ref` prop](https://reactjs.org/docs/refs-and-the-dom.html) for components. Its behavior is different between intrinsic elements, class components, and function components:
+
 - For **intrinsic/native elements** such as `<div>` or `<a>`, it returns a reference to the underlying HTML/DOM element object, allowing you access to its API.
 - For **class components**, it exposes the class instance and its public API.
 - For **function components**, it returns nothing by default, but Fluent UI components use [`React.forwardRef`](https://reactjs.org/docs/react-api.html#reactforwardref) to expose a reference to the component's root DOM element.
 
 Although it's possible to access a class component's public API using `ref`, we don't recommend this:
+
 1. It will stop working if the component is converted to a function component
 2. It's more error-prone:
-   * If the component wraps itself in a higher order component or decorator, the `ref` will return the wrapper component rather than what you intended to access.
-   * Accessing the full component's public methods is probably not desirable. It isn't exactly intended to access `public render` or to allow the consumer to call `componentWillUnmount`, despite these being publicly exposed to React.
+   - If the component wraps itself in a higher order component or decorator, the `ref` will return the wrapper component rather than what you intended to access.
+   - Accessing the full component's public methods is probably not desirable. It isn't exactly intended to access `public render` or to allow the consumer to call `componentWillUnmount`, despite these being publicly exposed to React.
 
 ### Consuming a component's public API
 
@@ -47,7 +49,7 @@ const FooFunc: React.FunctionComponent = () => {
   }, []);
 
   return <TextField componentRef={textField} />;
-}
+};
 
 class FooClass extends React.Component {
   private _textField = React.createRef<ITextField>(null);

@@ -99,7 +99,7 @@ var onClick = this._handleClick.bind(this);
 Starting with ES6, this can instead be achieved using arrow functions like this:
 
 ```tsx
-() => this._handleClick()
+() => this._handleClick();
 ```
 
 For classes, you can also use arrow functions in place of instance methods to ensure correct binding of `this`.
@@ -169,9 +169,10 @@ if (isValid) {
 
 JavaScript treats all values as [truthy or falsy](https://www.sitepoint.com/javascript-truthy-falsy/). Everything is truthy, except the following six values which are falsy: `false`, `0`, `''` (empty string), `null`, `undefined`, `NaN`.
 
-*With some caveats*, this allows a simpler conditional check syntax: `if (foo) { ... }`). This is okay to use if `foo` is an object and you'd like to check whether it's defined. However, **be careful with strings and numbers** if `0` or `''` is a valid value!
+_With some caveats_, this allows a simpler conditional check syntax: `if (foo) { ... }`). This is okay to use if `foo` is an object and you'd like to check whether it's defined. However, **be careful with strings and numbers** if `0` or `''` is a valid value!
 
 Checking if a string is defined:
+
 ```ts
 // bad if '' is a valid value for text
 if (text) {
@@ -185,6 +186,7 @@ if (typeof text === 'string') {
 ```
 
 Checking if a number is defined:
+
 ```ts
 // bad if 0 is a valid value
 if (value) {
@@ -216,7 +218,8 @@ const baz = Object.assign({}, foo, bar);
 const baz = { ...foo, ...bar };
 ```
 
-The one case not covered by spread is if you wanted to copy all of an object's properties into another *existing* object (not a new one). In that case, you'd have to use a for loop.
+The one case not covered by spread is if you wanted to copy all of an object's properties into another _existing_ object (not a new one). In that case, you'd have to use a for loop.
+
 ```ts
 // Bad
 Object.assign(foo, bar);

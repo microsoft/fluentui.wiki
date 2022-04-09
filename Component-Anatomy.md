@@ -2,17 +2,17 @@
 
 A component should consist of these files:
 
-* [`ComponentName.types.ts`](#componentnametypests) - The interfaces for the component. We separate these out for documentation reasons.
-* [`ComponentName.base.tsx`](#componentnamebasetsx) - The unstyled component base. This renders DOM structure and contains logic, MINUS styling opinions.
-* [`ComponentName.styles.ts`](#componentnamestylests) - Exports a `styles` object of type `IComponentNameStyles` or function which takes in `IComponentNameStyleProps` and returns `IComponentNameStyles`.
+- [`ComponentName.types.ts`](#componentnametypests) - The interfaces for the component. We separate these out for documentation reasons.
+- [`ComponentName.base.tsx`](#componentnamebasetsx) - The unstyled component base. This renders DOM structure and contains logic, MINUS styling opinions.
+- [`ComponentName.styles.ts`](#componentnamestylests) - Exports a `styles` object of type `IComponentNameStyles` or function which takes in `IComponentNameStyleProps` and returns `IComponentNameStyles`.
 
 Once these are defined, you can export the component which ties it all together:
 
-* [`ComponentName.tsx`](#componentnametsx) - Using the `styled` helper, exports a new component tying the base component to 1 or more style helpers.
+- [`ComponentName.tsx`](#componentnametsx) - Using the `styled` helper, exports a new component tying the base component to 1 or more style helpers.
 
 Additionally, each component should have these:
 
-* `ComponentName.test.tsx` - Unit tests for the component.
+- `ComponentName.test.tsx` - Unit tests for the component.
 
 ## ComponentName.types.ts
 
@@ -118,21 +118,17 @@ Note that the root element for styles should always be called "root" for consist
 export const styles = (props: IComponentNameStyleProps): IComponentNameStyles => {
   const {
     theme,
-    className,
+    className
     // etc
   } = this.props;
 
-  return ({
-    root: [
-      'ms-ComponentName',
-      {},
-      className
-    ],
+  return {
+    root: ['ms-ComponentName', {}, className],
     child1: [],
-    child2: [],
+    child2: []
     // etc
-  })
-}
+  };
+};
 ```
 
 ### ComponentName.tsx
@@ -150,10 +146,11 @@ import { ComponentNameBase } from './ComponentName.base';
 import { styles } from './ComponentName.styles';
 
 /**
-* ComponentName description. Could be a variant of any other component's base.
-*/
-export const ComponentName = styled<IComponentNameProps, IComponentNameStyleProps, IComponentNameStyles>(
-  ComponentNameBase,
-  styles
-);
+ * ComponentName description. Could be a variant of any other component's base.
+ */
+export const ComponentName = styled<
+  IComponentNameProps,
+  IComponentNameStyleProps,
+  IComponentNameStyles
+>(ComponentNameBase, styles);
 ```

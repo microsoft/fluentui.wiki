@@ -9,27 +9,30 @@ Since pre-Portals `Layer` events never bubbled up to its ancestors prior to Reac
 ## Known Behavior Changes
 
 However, React portals do introduce a couple of known behavior changes regarding the following events:
- * Capture events (for localized, non-window capture handlers)
- * `onMouseEnter` / `onMouseLeave`
+
+- Capture events (for localized, non-window capture handlers)
+- `onMouseEnter` / `onMouseLeave`
 
 These behavioral changes will affect both app code and components that have any portals as part of their hierarchy.
 
 ## Who is Affected
+
 If you have app or component code with localized, non-window capture or `onMouseEnter` / `onMouseLeave` handlers and that code has any of the following components as children, you should be aware of these changes.
-* Callout
-    * ComboBox
-    * ContextualMenu
-    * DatePicker
-    * Dropdown
-    * ExpandingCard
-    * Keytip
-    * TeachingBubble
-    * Tooltip
-* Coachmark
-* Layer
-* Modal
-  * Dialog
-* Panel
+
+- Callout
+  - ComboBox
+  - ContextualMenu
+  - DatePicker
+  - Dropdown
+  - ExpandingCard
+  - Keytip
+  - TeachingBubble
+  - Tooltip
+- Coachmark
+- Layer
+- Modal
+  - Dialog
+- Panel
 
 ## Capture Events
 
@@ -76,6 +79,7 @@ The same `portalContainsElement` utility mentioned for capture handlers can be u
     ...
   };
 ```
+
 If both `TooltipHost` and `ev.target` are contained within the same portal, the `Tooltip` will continue to appear as expected.
 
 ![portals](https://user-images.githubusercontent.com/26070760/45122148-e5a59b80-b117-11e8-8cde-fe11d1f5e190.gif)

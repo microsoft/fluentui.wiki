@@ -3,20 +3,25 @@ If your app is still on version 7 and you need a bug fix to be released in versi
 ## Setting up for v7 branch development
 
 ### Option 1: Making a separate clone
+
 To make a separate clone for development based off the `7.0` branch:
+
 1. `cd` to an appropriate folder(such as the one above your main clone's root folder)
 2. Grab the clone URL for your fork from GitHub
 3. Choose a name for your new clone's folder (e.g. `fluentui7`)
 4. Clone the repo, supplying the folder name as an additional argument, and `cd` into the folder:
+
 ```
 git clone https://github.com/microsoft/fluentui.git fluentui7`
 cd fluentui7
 ```
 
 ### Option 2 (advanced): Making a separate worktree
+
 Git's worktree feature allows multiple working copies of a repo to share the same underlying Git store. Worktrees are powerful but a bit more complicated to set up and maintain, and not all tools handle them properly (VS Code and SourceTree do reasonably well). See [this article on worktrees](https://spin.atomicobject.com/2016/06/26/parallelize-development-git-worktrees/) for more information on setup and pros/cons.
 
 ### Option 3 (not recommended): Using the same clone
+
 If you prefer to use the same clone for developing against multiple major release branches (and don't want to use worktrees), use the `scrub` script to clean up when switching between major releases. This script permanently removes all node_modules, build output, and other untracked files or uncommitted changes.
 
 **_Commit or stash any changes you want to keep_**, then run `yarn scrub`
@@ -24,6 +29,7 @@ If you prefer to use the same clone for developing against multiple major releas
 ## Branch setup
 
 There are various ways to make a new branch based on the `7.0` branch. One option is as follows (assuming you have an `upstream` remote configured per the [setup instructions](https://github.com/microsoft/fluentui/wiki/Setup#setting-the-upstream-remote)):
+
 ```
 git fetch upstream
 git checkout upstream/7.0 --no-track
@@ -31,6 +37,7 @@ git push -u origin 7.0
 ```
 
 > What this does:
+>
 > 1. Fetch changes from `upstream` github.com/microsoft/fluentui.
 > 2. Create a local `7.0` branch starting from the main `7.0` branch. `--no-track` keeps Git from trying to push updates in your branch to `upstream/7.0`.
 > 3. Push your copy of `7.0` to your remote.
@@ -40,9 +47,11 @@ With this approach, you can use the same commands listed in the standard develop
 ### Git settings
 
 Since many files were renamed between versions 7 and 8, you may want to try setting `diff.renameLimit` to a high number to make cherry-picks go more smoothly. For example:
+
 ```
 git config diff.renameLimit 9999
 ```
+
 (The downside is that this can sometimes contribute to files incorrectly being marked as deleted when they were actually just moved, so you may have to change the setting for different cherry-picks depending on the specific files involved.)
 
 ## Cherry-picking
@@ -51,10 +60,10 @@ In this example, we'll cherry-pick a commit `ce137b9` from `master` into `7.0`.
 
 1. Find the SHA1 (short or full version) of the commit you'd like to cherry-pick (example: ce137b9 or ce137b9b03de9bb25ab6e2f86cf1786598122b9b).
 2. Check out your copy of `7.0` and ensure it's up to date:
-    ```
-    git checkout 7.0
-    git pull upstream 7.0
-    git push origin 7.0
+   ```
+   git checkout 7.0
+   git pull upstream 7.0
+   git push origin 7.0
    ```
 3. Create a new branch (use any name): `git checkout -b cherry-pick-example`
 4. Run the cherry pick command, but don't commit: `git cherry-pick ce137b9 --no-commit`
@@ -67,6 +76,7 @@ In this example, we'll cherry-pick a commit `ce137b9` from `master` into `7.0`.
 ### Merge conflict resolution tips
 
 Changes in the following packages in `master` should be ported to `office-ui-fabric-react` in `7.0`. Imports from these packages should also be updated to reference `office-ui-fabric-react`.
+
 - `@fluentui/react`
 - `@fluentui/react-checkbox`
 - `@fluentui/react-link`

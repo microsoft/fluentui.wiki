@@ -1,4 +1,5 @@
 ### What is cherry picking?
+
 https://git-scm.com/docs/git-cherry-pick
 
 ### How can I cherry pick?
@@ -8,17 +9,21 @@ Say there is a bug fix made in Fabric 7.0 that you need in Fabric 6.0. Here are 
 1. Open up the PR that made the bug fix and copy the commit hash.
 
 2. In your forked repo, check out a branch off of the `6.0` branch.
-``` 
+
+```
 git fetch upstream 6.0
 git checkout upstream/6.0
 git checkout -b myBranch
 ```
 
 3. Cherry pick the changes into this branch by passing in the commit hash you saved earlier in step 1
-```  
+
+```
 git cherry-pick <commit-hash>
 ```
+
 The chances that you will encounter some conflicts with several snapshot files are very high and also possible some conflicts in other files. A recommended approach to deal with those conflicts is to:
+
 - For snapshot files: accept anything just to resolve the conflict and finalize the cherry pick commit.
 - For any other file (which is not likely to happen): resolve the conflict without losing any of the current or incoming logic in the process.
 

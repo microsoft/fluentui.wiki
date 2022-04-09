@@ -7,12 +7,12 @@
 <!-- toc -->
 
 - [Style Guide](#style-guide)
-  * [Agenda](#agenda)
-  * [Recording](#recording)
-  * [Communication during meeting](#communication-during-meeting)
-  * [Meeting roles](#meeting-roles)
-    + [Meeting lead/Moderator](#meeting-leadmoderator)
-    + [Scribe](#scribe)
+  - [Agenda](#agenda)
+  - [Recording](#recording)
+  - [Communication during meeting](#communication-during-meeting)
+  - [Meeting roles](#meeting-roles)
+    - [Meeting lead/Moderator](#meeting-leadmoderator)
+    - [Scribe](#scribe)
 
 <!-- tocstop -->
 

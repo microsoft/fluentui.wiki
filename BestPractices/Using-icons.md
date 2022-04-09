@@ -56,7 +56,7 @@ import { ChevronDownIcon } from '@fluentui/react-icons-mdl2';
 
 registerIcons({
   icons: {
-    ChevronDown: <ChevronDownIcon />,
+    ChevronDown: <ChevronDownIcon />
   }
 });
 ```
@@ -66,12 +66,13 @@ You can then use those icons anywhere you'd normally use icons, such as the `Ico
 ```tsx
 import { Icon } from '@fluentui/react/lib/Icon';
 
-const IconTest = () => <Icon iconName="ChevronDown" />
+const IconTest = () => <Icon iconName="ChevronDown" />;
 ```
 
 #### Custom font family
 
 You can also use this with custom font families:
+
 ```tsx
 import { registerIcons } from '@fluentui/react/lib/Styling';
 

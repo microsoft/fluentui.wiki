@@ -52,14 +52,16 @@ By default, text fonts (such as Segoe) are loaded from `https://static2.sharepoi
 To load the default text fonts from a different CDN, set the global variable `FabricConfig.fontBaseUrl`. The URL should **not** have a trailing slash.
 
 If your app is bootstrapped from an HTML file, it's easiest to put the global there:
+
 ```html
 <!-- Must go BEFORE you load Fabric -->
 <script type="text/javascript">
-var FabricConfig = { fontBaseUrl: 'https://your-url-here' };
+  var FabricConfig = { fontBaseUrl: 'https://your-url-here' };
 </script>
 ```
 
 You can also set it from your app's root JS file, but **it MUST run before anything is imported from Fluent UI React!** For example:
+
 ```ts
 window.FabricConfig = { fontBaseUrl: 'https://your-url-here' };
 // Fabric imports must go AFTER this ^^^

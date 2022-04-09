@@ -1,4 +1,3 @@
-
 ## Need for change files
 
 When we publish new releases, we need to know what major, minor or patch changes have gone into the build. For that reason, every developer should add a change file with their check-in using the `yarn change` command.

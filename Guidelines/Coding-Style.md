@@ -1,4 +1,3 @@
-
 ## Auto formatting
 
 We use [Prettier](https://prettier.io) to keep our code style consistent. You do not have to worry about formatting your source code as Prettier will take care of it for you. We ensure the code stays consistent by running Prettier as a pre-commit hook.
@@ -6,6 +5,7 @@ We use [Prettier](https://prettier.io) to keep our code style consistent. You do
 > If you use VS Code, you can use [this plugin](https://marketplace.visualstudio.com/items?itemName=esbenp.prettier-vscode) to help you run the formatter on save. Be sure to set `"prettier.requireConfig": true` in your user settings to only use Prettier in projects with a prettier config (to prevent its default settings from being applied to all code).
 
 Prettier handles elements of formatting including:
+
 - Single quotes (usually). Exceptions which use double quotes:
   - JSX attributes
   - Strings with single quotes inside
@@ -27,6 +27,7 @@ Some of these guidelines are enforced by TSLint rules, while others are just con
 Use [JSDoc](http://usejsdoc.org/about-getting-started.html) comments for function, interfaces, enums, and classes. Be sure to include comments describing the item's functionality.
 
 In TS files, **do not** include annotations in your doc comments which TS could infer from the context. These include:
+
 - Type annotations (example: `{string}` in `@param {string} foo`)
 - Class-related tags: `@class`, `@member`, `@abstract`, `@extends`, `@constructor`, `@implements`, `@member`, `@memberof`, `@static`, `@protected`
 - `@export`, `@exports`, `@async`, `@constant`, `@enum`, `@function`, `@interface`, `@readonly`, `@typedef`
@@ -40,6 +41,7 @@ In TS files, **do not** include annotations in your doc comments which TS could 
 This applies regardless of whether the function is internal or exported.
 
 **Good**
+
 ```ts
 const thisIsMyObject = {};
 function thisIsMyFunction() {}
@@ -50,6 +52,7 @@ For utility files exporting a single function, the filename should be identical 
 ### Use PascalCase for classes / components / interfaces
 
 **Good**
+
 ```tsx
 class User {
   constructor(options) {
@@ -66,6 +69,7 @@ interface ISampleInterface {
 ```
 
 **Bad**
+
 ```ts
 class user {
   constructor(options) {

@@ -1,6 +1,6 @@
 # FAQ - Fabric and Stardust to Fluent UI
 
-Fabric and Stardust are evolving into Fluent UI.  Here are some common questions and answers.
+Fabric and Stardust are evolving into Fluent UI. Here are some common questions and answers.
 
 ### Fabric to Fluent UI...why the name change?
 
@@ -20,31 +20,31 @@ Our primary package was renamed to `@fluentui/react`, but this package simply ex
 
 Our plan is that the upcoming v8 package will start publishing only under the `@fluentui/react` name. To make the transition easier, we will be offering an upgrade script you can run on your project to upgrade to v8. This will fix your package names, but also make sure that any components which have major breaking improvements are patched to reference compat imports so that you can adjust to consume improvments when you're ready.
 
-
 ### What package should I use to build a new application?
 
-#### `@fluentui/react` - Best for building Office apps*
+#### `@fluentui/react` - Best for building Office apps\*
+
 - Used by Outlook, SharePoint, Office (Word/PowerPoint/Excel), and more.
-- Consolidating with `@fluentui/react-northstar` over time 
+- Consolidating with `@fluentui/react-northstar` over time
 - Default look and feel: **Fluent**
 - Follows semantic versioning: **Yes**
 - Release frequency: **~2 major release per year**
 - Break frequency: **On major releases**
 - Use: **For building experiences aligned with Office UX.**
 
-#### `@fluentui/react-northstar` - Best for building Teams apps*
+#### `@fluentui/react-northstar` - Best for building Teams apps\*
 
 - Used by Microsoft Teams, Teams Apps.
-- Consolidating with `@fluentui/react` over time 
+- Consolidating with `@fluentui/react` over time
 - Default Look and Feel: **Fluent - Teams**
 - Follows SemVer: **Yes, but pre-release (only major releases)**
 - Release Frequency: **As needed: ~Monthly**
 - Break Frequency: **No more frequent than Monthly**
 - Use: **Fast moving package for building experiences aligned with Teams UX.**
 
-**\* Both libraries are converging over time.  Review the docs for each and choose the best starting point for you today.**
+**\* Both libraries are converging over time. Review the docs for each and choose the best starting point for you today.**
 
-There also is a `@fluentui/react-next` package that acts as a staging ground for components. This package should only be used for early testing and validation. It should not be used for production. 
+There also is a `@fluentui/react-next` package that acts as a staging ground for components. This package should only be used for early testing and validation. It should not be used for production.
 
 ### Why Stardust? Why the merge? Why 2 libraries in one repo?
 
