@@ -8,16 +8,18 @@ We use various libraries on top of Jest for rendering and interacting with React
 
 - New tests should use [React Testing Library](https://testing-library.com/docs/react-testing-library/intro)
 - Legacy tests may also use:
-  - [Enzyme](https://enzymejs.github.io/enzyme/)
+  - [Enzyme](https://enzymejs.github.io/enzyme/) -- **not allowed in new tests**
   - [react-test-renderer](https://reactjs.org/docs/test-renderer.html), primarily for snapshot testing
 
 ## Running tests
 
-Our Jest setup generally require that packages be built before testing, so before running tests the first time, you should run `yarn buildto my-package` from the repo root.
+Our Jest setup generally require that packages be built before testing, so before running tests the first time, you should run `yarn build --to my-package` from the repo root.
 
 To run the tests for one package, `cd` to that package and then run `yarn test`.
 
-(You can also run tests for the whole repo by running `yarn test` at the repo root. This will also build beforehand if needed.)
+To run an individual test (or technically any tests with a path matching this substring), `cd` to the relevant package and run `yarn jest MyTestName`.
+
+(You can also run tests for the whole repo by running `yarn test` at the repo root. This will build beforehand if needed.)
 
 ## Running tests in watch mode
 
@@ -49,7 +51,7 @@ A basic test example:
 ```ts
 describe('thing', () => {
   it('does something', () => {
-    expect(thing.something()).toEqual(aValue);
+    expect(thing()).toEqual(aValue);
   });
 });
 ```
@@ -79,21 +81,23 @@ describe('Button', () => {
 });
 ```
 
-#### Tips
+#### Tips for interaction testing
 
-- When testing interactions, use [`@testing-library/user-event`](https://testing-library.com/docs/ecosystem-user-event/) to more realistically the sequence of events triggered by user interaction in the browser.
-- In some cases, jsdom does not provide realistic event simulation (this is especially an issue for tests involving focus), so it's better to [test the scenario with Cypress](E2E-testing-with-Cypress) instead.
+When testing interactions, generally use [`@testing-library/user-event`](https://testing-library.com/docs/ecosystem-user-event/) instead of [`fireEvent`](https://testing-library.com/docs/dom-testing-library/api-events) to simulate the full _sequence_ of events triggered by user interaction in the browser. (See also [considerations for `fireEvent`](https://testing-library.com/docs/guide-events/).)
+
+If you're having trouble getting an interaction test working, see [My event isn't working properly](#my-event-isnt-working-properly) below.
 
 ### Snapshot testing
+
+> 🚨 **Prefer specific unit/functional tests over snapshot tests.** For example, if you want to verify that an attribute is applied in a particular place, it's much better to test that directly rather than using a snapshot.
 
 Jest allows creating [snapshot tests](https://jestjs.io/docs/snapshot-testing) that compare an object or text with expected output.
 
 - `expect.toMatchSnapshot(...)` abstracts loading a .snap file for the test to compare, or will create one if none exists
 - `expect.toMatchInlineSnapshot()` saves the snapshot within the test file itself
+  - **Prefer inline snapshots**: they're more obvious to read and harder to ignore. If the snapshot seems too long to save in the file, that's often a good reason to consider ways to test the desired outcome directly.
 
 Snapshots in v8 will include style information from `@fluentui/merge-styles` CSS classes. Snapshots in v9 do not include style information.
-
-**Prefer specific unit/functional tests over snapshot tests.** For example, if you want to verify that an attribute is applied in a particular place, it's much better to test that directly rather than using a snapshot.
 
 ```tsx
 // Foo.test.tsx
@@ -112,11 +116,9 @@ describe('Foo', () => {
   it('renders correctly (inline snapshot)', () => {
     const { container } = render(<Foo />);
     // Inline snapshots are good for basic cases
-    expect(container).toMatchInlineSnapshot(`
+    expect(container.firstElementChild).toMatchInlineSnapshot(`
       <div>
-        <div>
-          hello world
-        </div>
+        hello world
       </div>
     `);
   });
@@ -130,14 +132,28 @@ If you ever break a snapshot, you can update it by running one of the following 
 
 ## FAQ
 
-_Q. Browser methods aren't working._
+See also [Tips for interaction testing](#tips-for-interaction-testing) above.
 
-A. Using browser methods like `getBoundingClientRect` won't work when using enzyme to render a document fragment. It's possible to mock this method out if needed; see the `FocusZone` unit tests as an example.
+### Browser methods aren't working
 
-_Q. My event isn't working properly._
+Using browser methods like `getBoundingClientRect` won't work when using enzyme to render a document fragment. It's possible to mock this method out if needed; see the `FocusZone` unit tests as an example.
 
-A. There are a few possibilities here:
+If the test is using `userEvent.type(element)` and throws an error since `getBoundingClientRect` is missing, you can provide the option `userEvent.click(element, { skipClick: true })` to skip the step of clicking on the element (if its actual size/position is irrelevant to the rest of the test).
 
-- Make sure to use [`@testing-library/user-event`](https://www.npmjs.com/package/@testing-library/user-event) to more realistically simulate how user interaction events would work in the browser.
+### My event isn't working properly
+
+There are a few possibilities here:
+
+- Make sure to use [`@testing-library/user-event`](https://www.npmjs.com/package/@testing-library/user-event) to more realistically simulate the sequence of user events that would occur in a real interaction.
 - Try using [fake timers](https://jestjs.io/docs/timer-mocks) and manually advancing them to ensure the event and related updates are triggered.
 - In some cases, jsdom does not provide realistic event simulation (this is especially an issue for tests involving focus), so try [testing the scenario with Cypress](E2E-testing-with-Cypress) instead.
+
+### `getByRole` can't find an element or says it's hidden
+
+testing-library's `getByRole` will only return elements that would be included in the accessibility tree (per its heuristics). Some possible reasons why an element would register as hidden:
+
+- A few components have an initial off-screen render for measurement purposes (example: v8 CommandBar). In this case, use fake timers and advance the timers past the initial render before running other tests.
+- Maybe the component (or the part you're trying to test) is actually not accessible--try it with a screen reader to check
+- Some rare edge case where testing-library is wrong (or you want to use `getByRole` for convenience when it doesn't quite apply)
+
+If you need to override this, you can pass [`{ hidden: true }`](https://testing-library.com/docs/queries/byrole/#hidden) as a second argument to `getByRole` to include the hidden elements. Example: `getByRole('button', { hidden: true })`
