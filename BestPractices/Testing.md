@@ -4,10 +4,7 @@ Fluent UI's React-based packages use various frameworks for different types of t
 
 Most of Fluent UI's tests are built using [Jest](https://jestjs.io/). This allows us to run tests in a Node environment but simulates the browser using [jsdom](https://github.com/jsdom/jsdom).
 
-We use various libraries on top of Jest for rendering and interacting with React components:
-
-- New tests should use [React Testing Library](https://testing-library.com/docs/react-testing-library/intro)
-- Legacy tests may also use [Enzyme](https://enzymejs.github.io/enzyme/) (**not allowed** in new tests) and [react-test-renderer](https://reactjs.org/docs/test-renderer.html).
+On top of Jest, we use [React Testing Library](https://testing-library.com/docs/react-testing-library/intro) for rendering and interacting with React components. (Some legacy tests still use Enzyme and/or react-test-renderer.)
 
 For more details:
 
