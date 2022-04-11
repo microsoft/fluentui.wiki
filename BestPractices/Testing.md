@@ -2,9 +2,9 @@ Fluent UI's React-based packages use various frameworks for different types of t
 
 ## Unit and functional tests
 
-Most of Fluent UI's tests are built using [Jest](https://jestjs.io/). This allows us to run tests in a Node environment but simulates the browser using [jsdom](https://github.com/jsdom/jsdom).
+Most of Fluent UI's tests are built using **[Jest](https://jestjs.io/)**. This allows us to run tests in a Node environment but simulates the browser using [jsdom](https://github.com/jsdom/jsdom).
 
-On top of Jest, we use [React Testing Library](https://testing-library.com/docs/react-testing-library/intro) for rendering and interacting with React components. (Some legacy tests still use Enzyme and/or react-test-renderer.)
+On top of Jest, we use **[React Testing Library](https://testing-library.com/docs/react-testing-library/intro)** for rendering and interacting with React components. (Some legacy tests still use Enzyme and/or react-test-renderer.)
 
 For more details:
 
@@ -13,7 +13,7 @@ For more details:
 
 ## End-to-end (in-browser) tests
 
-Some scenarios, particularly those relating to focus management, cannot be realistically/reliably tested with jsdom. In these cases we use [Cypress](https://docs.cypress.io/) for testing with a real browser.
+Some scenarios, particularly those relating to focus management, cannot be realistically/reliably tested with jsdom. In these cases we use **[Cypress](https://docs.cypress.io/)** for testing with a real browser.
 
 For more details:
 
@@ -22,7 +22,7 @@ For more details:
 
 ## Visual regression tests
 
-We use [Screener](https://screener.io/) with [Storybook](https://storybook.js.org/basics/introduction/) to document and test various UI states of our components.
+We use **[Screener](https://screener.io/)** with [Storybook](https://storybook.js.org/basics/introduction/) to document and test various UI states of our components.
 
 For more details:
 
