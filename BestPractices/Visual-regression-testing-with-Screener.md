@@ -14,7 +14,7 @@ The Screener stories for our components are found in different locations for eac
 
 ## Writing stories
 
-Currently, our stories are written with Storybook's [legacy `storiesOf` API](https://github.com/storybookjs/storybook/blob/next/lib/core/docs/storiesOf.md) (this will change in the future).
+Currently, our stories are written with Storybook's [legacy `storiesOf` API](https://github.com/storybookjs/storybook/blob/next/lib/core/docs/storiesOf.md) (this will change in the future, see [#21779](https://github.com/microsoft/fluentui/issues/21779)).
 
 Here's an example of a story file. See after the code for explanations of its different parts.
 
@@ -55,24 +55,27 @@ storiesOf('Link', module)
 
 Decorators specified with `addDecorator` are rendered around each story. We use decorators to define screener steps and optionally visual wrappers.
 
+Most stories use `TestWrapperDecorator` or a variant to wrap the component with consistent padding and possibly a set width, and to provide a `.testWrapper` class which can be used to crop snapshots to a smaller area.
+
 ```ts
   .addDecorator(TestWrapperDecorator)
 ```
 
-Most stories use `TestWrapperDecorator` or a variant to wrap the component with consistent padding and possibly a set width, and to provide a smaller area to target in snapshots.
+[A `<Screener>` element with `Steps`](https://github.com/screener-io/screener-storybook) is added as a decorator to define interaction and snapshot steps.
 
 ```tsx
   .addDecorator(story => (
     // an actual test would usually have more steps
-    <Screener steps={new Steps().snapshot('default', { cropTo: '.testWrapper' }).end()}>
+    <Screener steps={new Steps()
+    // .testWrapper is added by TestWrapperDecorator
+    .snapshot('default', { cropTo: '.testWrapper' }).end()}>
       {story()}
     </Screener>
   ))
+
 ```
 
-[A `<Screener>` element with `Steps`](https://github.com/screener-io/screener-storybook) is added as a decorator to define interaction and snapshot steps.
-
-Most snapshots should crop to a specific CSS class, such as the `.testWrapper` class from `TestWrapperDecorator`. This makes the screenshots easier to compare (by default it would capture the whole screen, which includes a lot of extra white space).
+To make visual states easier to compare, most snapshots should crop to a specific selector: `{ cropTo: '.someSelector' }`. (If you use `TestWrapperDecorator`, you can crop to the `.testWrapper` class.) Otherwise it will capture the whole screen, which includes a lot of extra white space.
 
 Certain components may be written with a custom decorator/wrapper, and you may crop to a different CSS class or omit the `cropTo` option altogether. Components that render outside their container, require specific styles on their parent, or render on a different layer, such as Callout, are cases where you would customize the decorators.
 
@@ -80,8 +83,8 @@ Certain components may be written with a custom decorator/wrapper, and you may c
 storiesOf('Slider', module)
   .addDecorator(story => (
     // Vertical slider requires its parent to have a height specified
-    <div style={{ width: '300px', height: '200px', display: 'flex' }}>
-      {story()} // Render story (component) inside this container
+    <div className="testWrapper" style={{ width: '300px', height: '200px', display: 'flex' }}>
+      {story() /* Render story (component) inside this container */}
     </div>
   ))
   .addDecorator(TestWrapperDecorator)
@@ -95,7 +98,8 @@ storiesOf('Slider', module)
     >
       {story()}
     </Screener>
-  ));
+  ))
+  .addStory(<Slider vertical />);
 ```
 
 ### `addStory(...)`
