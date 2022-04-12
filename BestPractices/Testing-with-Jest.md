@@ -9,7 +9,7 @@ We use various libraries on top of Jest for rendering and interacting with React
 - New tests should use [React Testing Library](https://testing-library.com/docs/react-testing-library/intro)
 - Legacy tests may also use:
   - [Enzyme](https://enzymejs.github.io/enzyme/) -- **not allowed in new tests**
-  - [react-test-renderer](https://reactjs.org/docs/test-renderer.html), primarily for snapshot testing
+  - [react-test-renderer](https://reactjs.org/docs/test-renderer.html), primarily for snapshot testing _(snapshots are discouraged in new tests)_
 
 ## Running tests
 
@@ -37,14 +37,17 @@ The repo includes launch configurations for debugging tests using Visual Studio 
 2. Open the **Run** (debugger) pane in the sidebar and choose the configuration you want: usually **Debug current open test** to run only the current open test, or **Debug test** to run all tests for the package the current file is in
 3. Start debugging
 
-## Writing tests
+## Jest basics
 
-### Simple unit testing
-
-Tests in Jest are written similarly to Mocha tests, though Jest includes a number of assertions that work similarly to Chai.
+Tests in Jest are written similarly to Mocha tests, though Jest includes a number of assertions that work similarly to Chai. (If you've never used either of those, don't worry about it!)
 
 - If you're new to Jest, start with the [introduction and guides](https://jestjs.io/docs/using-matchers)
 - [Jest API reference](https://jestjs.io/docs/api)
+  - [Available `expect` matchers](https://jestjs.io/docs/expect)
+  - [Mock functions](https://jestjs.io/docs/mock-function-api)
+  - [The `jest` object](https://jestjs.io/docs/jest-object) including fake timer APIs ([more info](https://jestjs.io/docs/timer-mocks))
+
+Note that you do not need to import the assertions or the Jest APIs; they should be available automatically through the included typings.
 
 A basic test example:
 
@@ -56,13 +59,57 @@ describe('thing', () => {
 });
 ```
 
-Note that you do not need to import the assertions or the Jest APIs; they should be available automatically through the included typings.
-
-### Functional testing
+## Testing components
 
 In cases where you need to automate a component and validate it performs correctly, you can use [React Testing Library](https://testing-library.com/docs/react-testing-library/intro) to mount components, evaluate DOM structure, and simulate events.
 
-React Testing Library emphasizes testing the UI in the way your users would interact with it, rather than relying on and testing implementation details. Even if you've tested React components before, it's worth reading the getting started guide linked above, as well as the [guide on migrating from Enzyme](https://testing-library.com/docs/react-testing-library/migrate-from-enzyme/).
+Here's a very basic example of what a test might look like (we'll go over this in more detail later):
+
+```tsx
+const onClick = jest.fn();
+const { getByRole } = render(<Button onClick={onClick}>This is a button</Button>);
+
+userEvent.click(getByRole('button'));
+expect(onClick).toHaveBeenCalled();
+```
+
+### Philosophy
+
+The [guide on migrating from Enzyme](https://testing-library.com/docs/react-testing-library/migrate-from-enzyme/) nicely sums up Testing Library's philosophy, and how it differs from the way tests tended to be written with Enzyme:
+
+> The primary purpose of React Testing Library is to increase confidence in your tests by **testing your components in the way a user would use them.** Users don't care what happens behind the scenes, they just see and interact with the output. Instead of accessing the components' internal APIs or evaluating their state, you'll get more confidence by writing your tests based on the component output.
+
+Some examples of this philosophy:
+
+- Prefer [finding elements like a user would](https://testing-library.com/docs/queries/about/#priority) (by role, label, or text) rather than relying on `className`, `id`, or DOM structure. This approach helps encourage writing UI that's accessible to all users.
+- Prefer interact with elements the way the user would, by clicking or using the keyboard, rather than using imperative APIs.
+  - [`@testing-library/user-event`](https://testing-library.com/docs/ecosystem-user-event/) more realistically simulates the full sequence of events that occur during user interaction.
+
+Testing Library's APIs also make it _easier_ to write realistic, user-focused tests compared to Enzyme.
+
+### Recommended reading
+
+This page will only go into basics of using Testing Library (and some [common pitfalls](#tips-and-faq)).
+
+For a more detailed run-through of how to write tests, check out this [tutorial](https://www.robinwieruch.de/react-testing-library/) recommended in Testing Library's docs. (One difference: we typically use the queries returned by `render()`, rather than the global queries from `screen` like the tutorial uses.)
+
+It's highly recommended that you check out Testing Library's docs as well!
+
+- Basics
+  - [Intro and philosophy](https://testing-library.com/docs/react-testing-library/intro)
+  - [Guide on migrating from Enzyme](https://testing-library.com/docs/react-testing-library/migrate-from-enzyme/)
+- APIs and strategies
+  - [Queries](https://testing-library.com/docs/queries/about) and how to think about querying elements (also read about the individual queries)
+  - [Waiting for appearance/disappearance](https://testing-library.com/docs/guide-disappearance)
+  - [API cheatsheet](https://testing-library.com/docs/react-testing-library/cheatsheet/)
+  - [`render()` API details](https://testing-library.com/docs/react-testing-library/api)
+  - Also check out other pages in the "Core API" section of the Testing Library docs (not repeating it all here)
+- Events
+  - [`fireEvent`](https://testing-library.com/docs/dom-testing-library/api-events) for firing raw events, and [considerations for `fireEvent`](https://testing-library.com/docs/guide-events/)
+  - [`userEvent`](https://testing-library.com/docs/ecosystem-user-event/) (`@testing-library/user-event`) for simulating interaction event sequences
+  - If you're having trouble getting an interaction test working, see [My event isn't working properly](#my-event-isnt-working-properly) below
+
+### Examples
 
 ```tsx
 import * as React from 'react';
@@ -71,23 +118,22 @@ import userEvent from '@testing-library/user-event';
 import { Button } from './Button';
 
 describe('Button', () => {
-  it('can trigger a function by being clicked', () => {
+  it('calls a function on click', () => {
     const onClick = jest.fn();
+    // render() returns a variety of get/query methods
     const { getByRole } = render(<Button onClick={onClick}>This is a button</Button>);
 
-    userEvent.click(getByRole('button'));
+    // getByRole will throw if it doesn't find anything
+    const button = getByRole('button');
+    userEvent.click(button);
     expect(onClick).toHaveBeenCalled();
+
+    // 🧹 Unlike with Enzyme or react-test-renderer, cleanup is automatic!
   });
 });
 ```
 
-#### Tips for interaction testing
-
-When testing interactions, generally use [`@testing-library/user-event`](https://testing-library.com/docs/ecosystem-user-event/) instead of [`fireEvent`](https://testing-library.com/docs/dom-testing-library/api-events) to simulate the full _sequence_ of events triggered by user interaction in the browser. (See also [considerations for `fireEvent`](https://testing-library.com/docs/guide-events/).)
-
-If you're having trouble getting an interaction test working, see [My event isn't working properly](#my-event-isnt-working-properly) below.
-
-### Snapshot testing
+## Snapshot testing
 
 > 🚨 **Prefer specific unit/functional tests over snapshot tests.** For example, if you want to verify that an attribute is applied in a particular place, it's much better to test that directly rather than using a snapshot.
 
@@ -98,6 +144,9 @@ Jest allows creating [snapshot tests](https://jestjs.io/docs/snapshot-testing) t
   - **Prefer inline snapshots**: they're more obvious to read and harder to ignore. If the snapshot seems too long to save in the file, that's often a good reason to consider ways to test the desired outcome directly.
 
 Snapshots in v8 will include style information from `@fluentui/merge-styles` CSS classes. Snapshots in v9 do not include style information.
+
+<details>
+<summary>Expand for example snapshot test</summary>
 
 ```tsx
 // Foo.test.tsx
@@ -125,14 +174,40 @@ describe('Foo', () => {
 });
 ```
 
+</details>
+
 If you ever break a snapshot, you can update it by running one of the following in the package folder:
 
 - for v8: `yarn update-snapshots`
 - for v9: `yarn test -u`
 
-## FAQ
+## Tips and FAQ
 
 See also [Tips for interaction testing](#tips-for-interaction-testing) above.
+
+### Be careful with `.toBeDefined()` and `.not.toBeNull()`
+
+The matcher `expect(value).toBeDefined()` checks that `value` is _**specifically**_ `undefined`. This can be a problem when `null` is also a possible return value (such as with many DOM APIs) because `null` is not `undefined`.
+
+```ts
+// ❌  querySelector and queryBy____ return null if not found, null !== undefined, matcher passes
+expect(queryByRole('button')).toBeDefined();
+expect(element.querySelector('.foo')).toBeDefined();
+```
+
+Similarly, `expect(value).not.toBeNull()` will succeed if `value` is `undefined`.
+
+Instead, consider either checking for a specific value if possible, or using `expect(value).toBeTruthy()`. This works unless `0`, `''`, or `false` is a possible "success" return value (in which case you should check specifically for that value instead).
+
+```ts
+// ✅  return value is always an object (matcher passes) or null (matcher fails)
+expect(queryByRole('button')).toBeTruthy();
+expect(element.querySelector('.foo')).toBeTruthy();
+// also okay if you're CERTAIN that the method will never return undefined on failure
+// (you can assume this from DOM or testing-library APIs if documented as such)
+expect(queryByRole('button')).not.toBeNull();
+expect(element.querySelector('.foo')).not.toBeNull();
+```
 
 ### Browser methods aren't working
 

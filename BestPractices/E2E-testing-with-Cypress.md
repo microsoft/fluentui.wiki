@@ -92,19 +92,22 @@ For interactions, you have a choice of [Cypress's built-in interaction methods](
 
 Generally we prefer using real events, but it's possible that you could run into a case where the [additional validation of Cypress's events](https://docs.cypress.io/guides/core-concepts/interacting-with-elements) could provide value: for example, verifying that the clicked element is visible or waiting for animation to finish.
 
-### Tips and common issues
+## Tips and common issues
 
-#### Think like a user
+### Think like a user
 
-When writing tests, think about **how would a user view and interact with the component?** For example, prefer querying by text or label rather than className.
+When writing tests, think about **how would a user view and interact with the component?** For example:
 
-#### Verify that the expected state exists before verifying something is absent
+- Prefer querying by text or label rather than className
+- Rather than manually calling `.focus()` on an element, prefer clicking it, or focusing and activating it with the keyboard
+
+### Verify that the expected state exists before verifying something is absent
 
 Mentioning this again because it's a very easy trap to fall into. [See "Asserting" above for details.](#asserting)
 
 Also, if the component runs an action on mount, verify that the action is finished before doing anything else.
 
-#### `cy.contains()` will match substrings
+### `cy.contains()` will match substrings
 
 Suppose you have this HTML:
 
@@ -119,10 +122,10 @@ If you want to get the button but you do `cy.contains('a')`, it will give you th
 
 One way around this is to use more informative, specific text, but there's also `cy.contains(selector, text)` which allows narrowing by a CSS selector before looking for text: for example, `cy.contains('button', 'a')`.
 
-#### Testing that nothing is focused
+### Testing that nothing is focused
 
 Use `cy.focused().should('not.exist')`, NOT an assertion about `body`. Even though `document.activeElement` is probably `body` in that case, Cypress gets the focused element using `:focus`, which never goes to `body`.
 
-#### Waiting
+### Waiting
 
 Cypress does provide a `cy.wait(ms)` method, but it's best if you can think of an actual UI condition to wait for instead.
