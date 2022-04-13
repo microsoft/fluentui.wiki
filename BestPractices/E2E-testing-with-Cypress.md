@@ -1,6 +1,19 @@
 > 🚨🚨 **This page is primarily about `@fluentui/react-components` ("v9") and `@fluentui/react` ("v8") and related packages.** 🚨🚨&nbsp; [See this page for `@fluentui/react-northstar` ("v0").](https://github.com/microsoft/fluentui/blob/master/packages/fluentui/e2e/README.md)
 
-## Overview
+- [Introduction](#introduction)
+  - [Recommended reading](#recommended-reading)
+  - [Critical differences from Jest](#critical-differences-from-jest)
+- [Running tests](#running-tests)
+- [Writing tests](#writing-tests)
+  - [Structure](#structure)
+  - [Asserting](#asserting)
+  - [Interacting with elements](#interacting-with-elements)
+- [Debugging](#debugging)
+  - [Debugging a flaky test](#debugging-a-flaky-test)
+  - [Verifying that a test is reliable](#verifying-that-a-test-is-reliable)
+- [Tips and common issues](#tips-and-common-issues)
+
+## Introduction
 
 Some scenarios, particularly those relating to focus management, cannot be realistically/reliably tested with jsdom. In these cases we use [Cypress](https://docs.cypress.io/) for testing with a real browser. ([See this page for other types of tests.](Testing))
 
@@ -8,7 +21,7 @@ On top of Cypress, we use [Cypress component testing](https://docs.cypress.io/gu
 
 We also use [`cypress-real-events`](https://github.com/dmtrKovalenko/cypress-real-events/blob/develop/README.md) in some cases to directly fire events using the Chrome dev tools protocol, which enables some additional event types beyond what Cypress provides and could be considered more realistic.
 
-## Recommended reading
+### Recommended reading
 
 Cypress has excellent documentation. Rather than repeating everything here, it's recommended that you check out their introductions to some key topics:
 
@@ -18,6 +31,14 @@ Cypress has excellent documentation. Rather than repeating everything here, it's
   - Note that with Cypress component testing, we use `@cypress/react`'s `mount()` instead of `cy.visit()` (but most other things should be the same)
 - **[Retry-ability](https://docs.cypress.io/guides/core-concepts/retry-ability) (highly recommended)**
 - [Return values and aliases](https://docs.cypress.io/guides/core-concepts/variables-and-aliases)
+
+### Critical differences from Jest
+
+In a Jest test, each line inside the test runs immediately. If an assertion/matcher or any other part of the code fails, the test will immediately fail.
+
+By contrast, Cypress commands are **[asynchronous](https://docs.cypress.io/guides/core-concepts/introduction-to-cypress#Commands-Are-Asynchronous)**: the code inside your `it()` enqueues the commands to be run later, within the actual browser test environment. The link has some good examples of how this affects the way you write tests.
+
+Most commands are also **[retry-able](https://docs.cypress.io/guides/core-concepts/retry-ability)**: they'll automatically re-run until they succeed (up to the timeout).
 
 ## Running tests
 
@@ -36,17 +57,31 @@ Tests are located as follows:
 
 Within each file, the tests are structured similarly to Jest or Mocha using `describe()` and `it()`, with optional before/after hooks. Cypress also supports modifying test configuration (such as viewport size or retries) per `describe()` or `it()`. [More details on test structure and options here.](https://docs.cypress.io/guides/core-concepts/writing-and-organizing-tests#Writing-tests)
 
-### Critical differences from Jest
+Here's a very basic example of what a test might look like:
 
-Cypress commands are **[asynchronous](https://docs.cypress.io/guides/core-concepts/introduction-to-cypress#Commands-Are-Asynchronous)**: the code inside your `it()` queues the commands to be run later. The link has some good examples of how this affects the way you write tests.
+```tsx
+import * as React from 'react';
+import { mount } from '@cypress/react';
+import { Sample } from './Sample';
 
-Most commands are also **[retry-able](https://docs.cypress.io/guides/core-concepts/retry-ability)**: they'll automatically re-run until they succeed (up to the timeout).
-
-Assertions with `.should()` (next section) are also asynchronous and retry-able.
+describe('Sample', () => {
+  it('opens the menu', () => {
+    // Assume Sample contains a button "Open menu" which opens a menu
+    mount(<Sample />);
+    // Wait for the component to render (.contains() will retry until a matching element is found)
+    // and click the button
+    cy.contains('Open menu').click();
+    // Verify that the menu opened (will retry until it succeeds or times out)
+    cy.contains('Good option').should('exist');
+  });
+});
+```
 
 ### Asserting
 
-The assertion syntax in Cypress is a bit different than Jest. It uses [Chai-style assertions](https://docs.cypress.io/guides/references/assertions#BDD-Assertions), and most often, you'll write assertions with `.should()` due to the asynchronous nature of Cypress commands and their retry-ability. A few examples:
+The assertion syntax in Cypress is a bit different than Jest. It uses [Chai-style assertions](https://docs.cypress.io/guides/references/assertions#BDD-Assertions), and most often, you'll write assertions with `.should()` due to the asynchronous nature of Cypress commands and their retry-ability.
+
+Here are some example assertions. All the commands and assertions shown will retry until they succeed (up to the timeout).
 
 ```js
 cy.get('#greeting').should('have.text', 'hello world');
@@ -92,24 +127,75 @@ For interactions, you have a choice of [Cypress's built-in interaction methods](
 
 Generally we prefer using real events, but it's possible that you could run into a case where the [additional validation of Cypress's events](https://docs.cypress.io/guides/core-concepts/interacting-with-elements) could provide value: for example, verifying that the clicked element is visible or waiting for animation to finish.
 
+## Debugging
+
+If a test fails, start by looking at the actual state of the UI at the time of failure:
+
+- In `open` mode, click on the name of the failed test, then click on individual steps
+- In `run` (headless) mode, screenshots of failed tests are saved under `<pkg>/cypress/screenshots`
+
+Cypress has a [full guide to debugging](https://docs.cypress.io/guides/guides/debugging), but a few tips are included below.
+
+### Debugging a flaky test
+
+Due to the asynchronous nature of Cypress, it's much easier to accidentally write flaky tests. Most of the issues have to do with timing. For example:
+
+- If you forgot to ensure state of the page was as expected before acting, it might sometimes succeed or sometimes fail depending on timing.
+- A test may succeed in a local run with `--mode open` (the default) but fail in `--mode run` in CI since the headless browser is faster and can expose timing issues.
+
+Cypress's debugging guide has a whole section about [debugging flake](https://docs.cypress.io/guides/guides/debugging#Debugging-flake), but here are a few ideas to get started:
+
+- Make sure you have assertions to verify that the UI is in the expected state before starting interactions (see [Asserting](#asserting) above)
+- If the component runs an action on mount, verify that the action is finished before doing anything else
+- Verify that the test doesn't somehow rely on state/other results of a previous test
+  - One way this can happen is if you're reusing mutable variables between tests
+- Also check out [tips and common issues](#tips-and-common-issues) below for more suggestions
+
+### Verifying that a test is reliable
+
+In CI, we run tests with 2 retries to help mitigate flakiness, but the team members will very much appreciate your due diligence to verify the test's reliability before check-in. 🙂
+
+The easiest way to do this is to **temporarily** wrap the test in `Cypress._.times` and add `.only` to `describe` or `it`:
+
+```ts
+Cypress._.times(20, () => {
+  describe.only('MyComponent', () => {
+    it('does stuff', () => /* test code here */);
+  });
+});
+```
+
+Then try running in **both** `open` and `run` mode. Changing modes may reveal timing issues because the headless browser in `run` mode is faster.
+
+If the number of test failures is very small, it might be okay to check in (and let the retries handle it), but please at least try to investigate what happened and get the test passing 100%.
+
 ## Tips and common issues
 
 ### Think like a user
 
-When writing tests, think about **how would a user view and interact with the component?** For example:
+When writing tests (or porting old tests), think about **how would a user view and interact with the component?** For example:
 
 - Prefer querying by text or label rather than className
 - Rather than manually calling `.focus()` on an element, prefer clicking it, or focusing and activating it with the keyboard
 
-### Verify that the expected state exists before verifying something is absent
+### Do NOT define test functions as `async`
+
+Cypress [is not designed to support `async`/`await`](https://docs.cypress.io/faq/questions/using-cypress-faq#Can-I-use-the-new-ES7-async-await-syntax). In addition, due to a [longstanding bug](https://github.com/cypress-io/cypress/issues/4742), if a test function is accidentally defined with `async`, assertion failures within the function won't be detected, and the test will appear to succeed.
+
+```ts
+// ❌  assertion failures in this async function will not fail the test!
+it('does stuff', async () => {});
+// ✅  correct
+it('does stuff', () => {});
+```
+
+### Verify that the UI is in the expected state before verifying something is absent
 
 Mentioning this again because it's a very easy trap to fall into. [See "Asserting" above for details.](#asserting)
 
-Also, if the component runs an action on mount, verify that the action is finished before doing anything else.
+### `cy.contains()` returns an unexpected element
 
-### `cy.contains()` will match substrings
-
-Suppose you have this HTML:
+`cy.contains(text)` will match **substrings** within an element, which sometimes gives unexpected results. For example, if you have this HTML:
 
 ```html
 <div>
@@ -121,6 +207,47 @@ Suppose you have this HTML:
 If you want to get the button but you do `cy.contains('a')`, it will give you the label instead!
 
 One way around this is to use more informative, specific text, but there's also `cy.contains(selector, text)` which allows narrowing by a CSS selector before looking for text: for example, `cy.contains('button', 'a')`.
+
+### Be careful with local variables and asynchronous code
+
+Since Cypress commands are enqueued synchronously but run asynchronously, be very careful about how you access things that you've saved in local variables within the test (or consider using a different pattern).
+
+A common example is wrapping local variable access in `cy.then()` or `cy.should()` to ensure you get the latest value at runtime (not at the time the test's commands were enqueued).
+
+<details><summary>click to expand example</summary>
+
+```tsx
+it('focuses a button incorrectly', () => {
+  let focusButton = () => undefined;
+
+  const TestCase = () => {
+    // In the actual instance where this happened, the code needed to call a component's custom
+    // imperative API. (If the goal is really just to focus a button, there are better ways to do it.)
+    const buttonRef = React.useRef();
+    React.useEffect(() => {
+      focusButton = () => buttonRef.current?.focus();
+    }, []);
+
+    return <button ref={buttonRef}>hello</button>;
+  };
+
+  mount(<TestCase />);
+
+  // ❌ this will NOT be set to the correct value yet, because the component hasn't rendered!
+  focusButton();
+  // ❌ fails
+  cy.focused().should('have.text', 'hello');
+
+  cy.contains('hello').then(() => {
+    // ✅ button has rendered
+    focusButton();
+  });
+  // ✅ succeeds
+  cy.focused().should('have.text', 'hello');
+});
+```
+
+</details>
 
 ### Testing that nothing is focused
 
