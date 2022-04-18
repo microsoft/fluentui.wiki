@@ -12,7 +12,7 @@ To make a separate clone for development based off the `7.0` branch:
 4. Clone the repo, supplying the folder name as an additional argument, and `cd` into the folder:
 
 ```
-git clone https://github.com/microsoft/fluentui.git fluentui7`
+git clone https://github.com/microsoft/fluentui.git fluentui7
 cd fluentui7
 ```
 
