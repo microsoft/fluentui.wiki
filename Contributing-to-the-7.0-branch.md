@@ -2,6 +2,8 @@ If your app is still on version 7 and you need a bug fix to be released in versi
 
 ## Setting up for v7 branch development
 
+The file structure is different enough between the `7.0` branch and master that it's best if you have a separate clone (or worktree) for each one. This makes preparing for development on a new change faster, and it reduces the chance of hitting weird issues due to built files or node_modules from the other version hanging around after changing branches.
+
 ### Option 1: Making a separate clone
 
 To make a separate clone for development based off the `7.0` branch:
@@ -28,7 +30,7 @@ If you prefer to use the same clone for developing against multiple major releas
 
 ## Branch setup
 
-There are various ways to make a new branch based on the `7.0` branch. One option is as follows (assuming you have an `upstream` remote configured per the [setup instructions](https://github.com/microsoft/fluentui/wiki/Setup#setting-the-upstream-remote)):
+There are various ways to make a new branch based on the `7.0` branch. One option is as follows (assuming you have the `origin` and `upstream` remotes configured per the [setup instructions](https://github.com/microsoft/fluentui/wiki/Setup#setting-the-upstream-remote)):
 
 ```
 git fetch upstream
@@ -40,7 +42,7 @@ git push -u origin 7.0
 >
 > 1. Fetch changes from `upstream` github.com/microsoft/fluentui.
 > 2. Create a local `7.0` branch starting from the main `7.0` branch. `--no-track` keeps Git from trying to push updates in your branch to `upstream/7.0`.
-> 3. Push your copy of `7.0` to your remote.
+> 3. Push your copy of `7.0` to your remote (`origin`).
 
 With this approach, you can use the same commands listed in the standard development instructions to update the branch or create additional branches off of it; just replace `master` with `7.0`
 
@@ -58,6 +60,8 @@ git config diff.renameLimit 9999
 
 In this example, we'll cherry-pick a commit `ce137b9` from `master` into `7.0`.
 
+(If you try this and have a lot of merge conflicts, it may be easier to stop the cherry-pick and just manually copy the changes, especially if it's a simple change.)
+
 1. Find the SHA1 (short or full version) of the commit you'd like to cherry-pick (example: ce137b9 or ce137b9b03de9bb25ab6e2f86cf1786598122b9b).
 2. Check out your copy of `7.0` and ensure it's up to date:
    ```
@@ -68,8 +72,8 @@ In this example, we'll cherry-pick a commit `ce137b9` from `master` into `7.0`.
 3. Create a new branch (use any name): `git checkout -b cherry-pick-example`
 4. Run the cherry pick command, but don't commit: `git cherry-pick ce137b9 --no-commit`
 5. Ensure the change is applied in the correct package, and resolve any merge conflicts (see tips below).
-6. Unstage and revert the change files (they'll need to be re-generated).
-7. Repeat the`cherry-pick` command with other commits if needed.
+6. Unstage and delete the change files (they'll need to be re-generated).
+7. Repeat the `cherry-pick` command with other commits if needed.
 8. Run `yarn change` to ensure you have updated change files.
 9. Run `git push -u origin` to push the branch
 
