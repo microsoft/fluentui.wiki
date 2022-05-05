@@ -34,6 +34,7 @@
 
 ### Reporting issues
 
+- [Known External Issues](Known-External-Issues)
 - [Overview](Reporting-Issues)
 - [Accessibility Troubleshooting](Accessibility-Troubleshooting)
 
