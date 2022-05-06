@@ -5,6 +5,7 @@ This page is a single place to check for known external bugs that affect Fluent 
 ### Chromium
 * Chromium invisible focus in overflow: https://bugs.chromium.org/p/chromium/issues/detail?id=765750
 * Chromium forced-colors SVG fill: https://bugs.chromium.org/p/chromium/issues/detail?id=1164162 (current css spec blocker: https://github.com/w3c/csswg-drafts/issues/6773)
+* :active styles are applied to buttons even if mouse is not hovering over button, and onclick handle won't fire https://bugs.chromium.org/p/chromium/issues/detail?id=1323294
 
 ### Edge
 (these include only bugs that are specific to Edge, not Chromium)
