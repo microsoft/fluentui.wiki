@@ -1,15 +1,20 @@
 ## Release Planning
-The Fluent UI React team is getting ready to release our first stable release, we've gathering up our [final list breaking changes](https://github.com/microsoft/fluentui/issues/22130#issuecomment-1069566852) and we'll have a few more RC releases to help teams plan and migrate to the final stable release.
+The Fluent UI React team is getting ready to release our first stable release, we've gathering up our [final list breaking changes](https://github.com/microsoft/fluentui/issues/22130#issuecomment-1069566852) and we'll have a few more RC releases to help teams plan and migrate to the final stable release. This wiki will help provide some pointers around the recent RC builds, links to breaking changes, and a release target for the stable release.
 
 ## Key Dates and Releases
 1. 5/23 - Pre-breaking change RC Release - `9.0.0-rc.11` - [link to npm](https://www.npmjs.com/package/@fluentui/react-components/v/9.0.0-rc.11)
 2. 5/23 - Post-breaking change RC Release - `9.0.0-rc.12` - [link to npm](https://www.npmjs.com/package/@fluentui/react-components/v/9.0.0-rc.12)
 3. 5/26 - Post-breaking change RC Release - `9.0.0-rc.13` - link to npm
     - rc.13 will include bug fixes from internal bug tests
-4. 6/28 - Final Stable Release - `9.0.0` - `link to npm`
+4. End of June 2022 - Final Stable Release - `9.0.0` - `link to npm`
 
 ## Documentation
 You can find the latest documentation of Fluent UI React v9 at https://react.fluentui.dev
+
+## Migration from `v0/v8` to 'v9'
+Migration is unique to each project and there is a dedicated section focusing on migration in our documentation. It's recommended to start there to  understand what's changing, how to use the two libraries side-by-side, and strategies on how to approach migration for your project.
+1. [Upgrading from v8 to v9](https://react.fluentui.dev/?path=/docs/concepts-upgrading-from-v8-overview--page)
+2. [Upgrading from v0 to v9](https://react.fluentui.dev/?path=/docs/concepts-upgrading-from-v0-components-checkbox-upgrade--page)
 
 ## Questions
 If you have questions regarding the Fluent UI React v9 release, feel free to contact us on the [Fluent UI React v9 Discussion]()
