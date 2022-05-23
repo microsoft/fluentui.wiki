@@ -11,7 +11,7 @@ The Fluent UI React team is getting ready to release our first stable release, w
 ## Documentation
 You can find the latest documentation of Fluent UI React v9 at https://react.fluentui.dev
 
-## Migration from `v0/v8` to 'v9'
+## Migration from `v0/v8` to `v9`
 Migration is unique to each project and there is a dedicated section focusing on migration in our documentation. It's recommended to start there to  understand what's changing, how to use the two libraries side-by-side, and strategies on how to approach migration for your project.
 1. [Upgrading from v8 to v9](https://react.fluentui.dev/?path=/docs/concepts-upgrading-from-v8-overview--page)
 2. [Upgrading from v0 to v9](https://react.fluentui.dev/?path=/docs/concepts-upgrading-from-v0-components-checkbox-upgrade--page)
