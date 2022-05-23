@@ -3,8 +3,10 @@ The Fluent UI React team is getting ready to release our first stable release, w
 
 ## Key Dates and Releases
 1. 5/23 - Pre-breaking change RC Release - `9.0.0-rc.11` - [link to npm](https://www.npmjs.com/package/@fluentui/react-components/v/9.0.0-rc.11)
-2. 5/26 - Post-breaking change RC Release - `9.0.0-rc.12` - [link to npm](https://www.npmjs.com/package/@fluentui/react-components/v/9.0.0-rc.12)
-3. 6/28 - Final Stable Release - `9.0.0` - `link to npm`
+2. 5/23 - Post-breaking change RC Release - `9.0.0-rc.12` - [link to npm](https://www.npmjs.com/package/@fluentui/react-components/v/9.0.0-rc.12)
+3. 5/26 - Post-breaking change RC Release - `9.0.0-rc.13` - link to npm
+    - rc.13 will include bug fixes from internal bug tests
+4. 6/28 - Final Stable Release - `9.0.0` - `link to npm`
 
 ## Documentation
 You can find the latest documentation of Fluent UI React v9 at https://react.fluentui.dev
