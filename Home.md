@@ -10,6 +10,9 @@ For information about basics of using Fluent UI, and details of the different pr
 
 [Contributing to `@fluentui/react-northstar` and related packages](https://github.com/microsoft/fluentui/blob/master/packages/fluentui/CONTRIBUTING.md)
 
-## `@fluentui/react` version 8 is now available!
+## `fluentui/react` Version 9 is in RC!
+See the [Fluent UI React v9 Release Schedule](Fluent-UI-React-v9-Release) for more information.
+
+## `@fluentui/react` Version 8
 
 See the [release notes](Version-8-release-notes) for more information.
