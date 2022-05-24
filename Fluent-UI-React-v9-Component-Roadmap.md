@@ -4,12 +4,12 @@ for our overall roadmap see the [Fluent UI React Roadmap](Fluent-UI-React-Roadma
 
 Note: These dates are approximate targets for a component and are subject to change as we iterate through the development process. 
 
-For components that are in RC status they are exported out of the main package:
+For components that are in Stable status they are exported out of the main package:
 ```
 import { Avatar, Button } from "@fluentui/react-components";
 ```
 
-For components that are in Alpha or Beta status they are exported out of the unstable deep import:
+For components that are in Unstable status they are exported out of the unstable deep import:
 ```
 import { Tablist, Input } from "@fluentui/react-components/unstable";
 ```
