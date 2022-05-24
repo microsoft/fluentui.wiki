@@ -3,6 +3,7 @@
 - [FAQ - Fabric and Stardust to Fluent UI](FAQ---Fabric-and-Stardust-to-Fluent-UI)
 - `@fluentui/react` Version 9
   - [Release Schedule](Fluent-UI-React-v9-Release)
+  - [Fluent UI React v9 Component Roadmap](Fluent-UI-React-Component-Roadmap)
 - `@fluentui/react` Version 8
   - [Release notes](Version-8-release-notes)
   - [Migration guide](Version-8-migration-guide)
@@ -12,7 +13,6 @@
 ### Planning
 
 - [Fluent UI React roadmap](Fluent-UI-React-Roadmap)
-- [Fluent UI React v9 Component Roadmap](Fluent-UI-React-v9-Component-Roadmap)
 - [Monthly project cycles](Fluent-UI-Project-Cycles)
 
 ### Process
