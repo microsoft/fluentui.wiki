@@ -20,4 +20,4 @@ Migration is unique to each project and there is a dedicated section focusing on
 2. [Upgrading from v0 to v9](https://react.fluentui.dev/?path=/docs/concepts-upgrading-from-v0-components-checkbox-upgrade--page)
 
 ## Questions
-If you have questions regarding the Fluent UI React v9 release, feel free to contact us on the [Fluent UI React v9 Discussion]()
+If you have questions regarding the Fluent UI React v9 release, feel free to contact us on the [Fluent UI React v9 Discussion](https://github.com/microsoft/fluentui/discussions/23183)
