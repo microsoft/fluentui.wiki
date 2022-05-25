@@ -42,7 +42,6 @@ import { Tablist, Input } from "@fluentui/react-components/unstable";
 | Switch            | FormControls  | 4     | Stable - June   |
 | Radio             | FormControls  | 4     | Stable - June   |
 | Dialog            | Surfaces      | 4     | Unstable - TBD  |
-| Portal            | Surfaces      | 4     | Stable - June   |
 | SpinButton        | FormControls  | 5     | Stable - June   |
 | Tabs              | Surfaces?     | 5     | Stable - June   |
 | Spinner           | Progress      | 5     | Stable - June   |
