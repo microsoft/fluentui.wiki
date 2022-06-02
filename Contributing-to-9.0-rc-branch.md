@@ -38,3 +38,14 @@ git push -u origin <my-branch-name>
 
 Based on your contribution to 9.0-rc branch it might be required to get the fix/change it to master ASAP. If that's the case, please create a PR against master via chery-pick of particular commit. The PR workflow follows standard practices.
 
+## Merging `9.0-rc` back to master/ End of life
+
+To merge back to master following workflow should be applied:
+
+1. checkout `9.0-rc` branch and fetch latest updates to your local machine
+2. drop [this commit](https://github.com/microsoft/fluentui/commit/8ff995e3aadda6551a72a8a96d5cd58159b2f624). you can use `git rebase -i` for example.
+3. if you used rebase you'll need to force push.
+4. create PR against `master`
+5. once the pipeline passes and you get approval, merge
+6. delete `9-9.rc` 
+
