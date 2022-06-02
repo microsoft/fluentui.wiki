@@ -47,5 +47,5 @@ To merge back to master following workflow should be applied:
 3. if you used rebase you'll need to force push.
 4. create PR against `master`
 5. once the pipeline passes and you get approval, merge
-6. delete `9-9.rc` 
+6. delete `9.0-rc` 
 
