@@ -1,5 +1,3 @@
-# Contributing to `9.0-rc` branch
-
 ## Road to v9 stable roadmap:
 
 ![v9 release schedule diagram](https://user-images.githubusercontent.com/1223799/171665131-ab045ef6-341f-4c0c-8a82-2d7b82d75395.png)
