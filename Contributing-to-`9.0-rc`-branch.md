@@ -1,0 +1,42 @@
+# Contributing to `9.0-rc` branch
+
+## Road to v9 stable roadmap:
+
+![v9 release schedule diagram](https://user-images.githubusercontent.com/1223799/171665131-ab045ef6-341f-4c0c-8a82-2d7b82d75395.png)
+
+
+## Local machine setup
+
+> **Prerequisit:**
+>
+> you have the `origin` and `upstream` remotes configured per the [setup instructions](https://github.com/microsoft/fluentui/wiki/Setup#setting-the-upstream-remote
+
+```sh
+# Fetch changes from `upstream` github.com/microsoft/fluentui
+git fetch upstream
+# Create a local `9.0-rc` branch starting from the upstream `9.0-rc` branch
+git checkout upstream/9.0-rc
+# Get latest changes to your local machine
+git pull upstream 9.0-rc
+# Branch out from 9.0-rc and start developing
+git checkout -b <my-branch-name>
+```
+
+## PR workflow setup
+
+1. Push your branch changes
+
+```sh
+git push -u origin <my-branch-name>
+```
+
+2. Create PR against `9.0-rc`
+
+![PR setup UI. Target your PR against 9.0-rc branch](https://user-images.githubusercontent.com/1223799/171664240-3c844b18-7be2-4fa9-a6a8-938db965955a.png)
+
+3. After CI passes and you got all required approval. Merge
+
+## Getting updates back to master
+
+Based on your contribution to 9.0-rc branch it might be required to get the fix/change it to master ASAP. If that's the case, please create a PR against master via chery-pick of particular commit. The PR workflow follows standard practices.
+
