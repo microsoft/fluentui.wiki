@@ -45,7 +45,8 @@ To merge back to master following workflow should be applied:
 1. checkout `9.0-rc` branch and fetch latest updates to your local machine
 2. drop following commits (you can use `git rebase -i` for example):
   - [1st commit - enabling automatic PR pipeline runs](https://github.com/microsoft/fluentui/commit/8ff995e3aadda6551a72a8a96d5cd58159b2f624). 
-  - [2nd commit - setting beachball branch]()
+  - [2nd commit - setting beachball branch](https://github.com/microsoft/fluentui/pull/23642) 
+    - NOTE: this one is not merged yet thus linking PR that will originate the commit hash
 3. if you used rebase you'll need to force push.
 4. create PR against `master`
 5. once the pipeline passes and you get approval, merge
