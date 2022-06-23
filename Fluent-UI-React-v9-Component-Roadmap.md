@@ -46,16 +46,16 @@ import { Tablist, Input } from "@fluentui/react-components/unstable";
 | Tabs              | Surfaces?     | 5     | Stable - June   |
 | Spinner           | Progress      | 5     | Stable - June   |
 | Card              | Surfaces      | 5     | Unstable - June |
-| Select            | FormControls  | 5     | Stable - June   |
+| Select            | FormControls  | 5     | Unstable - June |
 | List (simple)     | Lists         | 6     | TBD             |
 | Tree              | Lists         | 6     | TBD             |
-| Toolbar           | Menu          | 6     | TBD             |
+| Toolbar           | Menu          | 6     | Unstable - June |
 | Drawer            | Surfaces      | 6     | TBD             |
-| AvatarGroup       | Avatar        | 6     | TBD             |
+| AvatarGroup       | Avatar        | 6     | Unstable - June |
 | DatePicker        | DateTime      | 6     | TBD             |
 | Table             | Lists         | 7     | TBD             |
 | Toast             | Notifications | 7     | TBD             |
-| Alert             | Notifications | 7     | TBD             |
+| Alert             | Notifications | 7     | Unstable - June |
 | Field             | FormControls  | 8     | TBD             |
 | Shimmer           | Progress      | 8     | TBD             |
 | ProgressIndicator | Progress      | 8     | TBD             |
