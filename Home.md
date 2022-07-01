@@ -6,6 +6,8 @@ For information about basics of using Fluent UI, and details of the different pr
 
 ## Contributing
 
+[Setting up your development environment](https://github.com/microsoft/fluentui/wiki/Setup#basic-setup)
+
 [Contributing to `@fluentui/react` and related packages](Contributing/Contributing)
 
 [Contributing to `@fluentui/react-northstar` and related packages](https://github.com/microsoft/fluentui/blob/master/packages/fluentui/CONTRIBUTING.md)
