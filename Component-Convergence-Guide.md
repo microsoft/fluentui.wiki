@@ -144,9 +144,16 @@ To get a review started:
 
 Once the first draft of the spec has been reviewed, you can get started on the implementation. This includes:
 
-- The implementation of the control itself. You can follow examples of other converged components for the structure of the implementation, such as:
-  - [Button](https://github.com/microsoft/fluentui/tree/master/packages/react-components/react-button/src/components/Button)
-  - [Avatar](https://github.com/microsoft/fluentui/tree/master/packages/react-components/react-avatar/src/components/Avatar)
+- The implementation of the control itself. 
+  - Implementation requirements:
+    - Use React hooks
+    - Use makeStyles
+    - Respect Figma tokens (and use the Provider)
+    - Respect API principles, shorthands and slots handling
+    - No dependency on v0/v7
+  - You can follow examples of other converged components for the structure of the implementation, such as:
+    - [Button](https://github.com/microsoft/fluentui/tree/master/packages/react-components/react-button/src/components/Button)
+    - [Avatar](https://github.com/microsoft/fluentui/tree/master/packages/react-components/react-avatar/src/components/Avatar)
 - Storybook stories in the react-examples package. You can get started by looking at existing storybook stories:
   - [Button examples](https://github.com/microsoft/fluentui/tree/master/packages/react-examples/src/react-button/Button)
   - [Avatar examples](https://github.com/microsoft/fluentui/tree/master/packages/react-examples/src/react-avatar/Avatar)
