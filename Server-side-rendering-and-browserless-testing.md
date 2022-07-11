@@ -138,7 +138,6 @@ In unit or end-to-end tests that run in an SSR-like (non-browser) environment su
 ```js
 const {
   initializeIcons,
-  setSSR,
   setRTL,
   setResponsiveMode,
   ResponsiveMode
@@ -152,8 +151,7 @@ themeLoader.configureLoadStyles(styles => {
   // noop
 });
 
-// Set ssr mode to true, and rtl to false.
-setSSR(true);
+// Set rtl to false.
 setRTL(false);
 
 // Assume a large screen.
