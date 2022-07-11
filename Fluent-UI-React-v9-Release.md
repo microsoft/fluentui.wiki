@@ -10,7 +10,7 @@ The Fluent UI React team is getting ready to release our first stable release, w
 1. 5/31 - Final* RC Release - `9.0.0-rc.14` - [link to npm](https://www.npmjs.com/package/@fluentui/react-components/v/9.0.0-rc.14)
     - _*If blocking bugs are found additional RC versions may be released_
 1. June 2022 - Community and Partner testing and feedback
-1. End of June 2022 - Final Stable Release - `9.0.0` - `link to npm`
+1. End of June 2022 - Final Stable Release - `9.0.0` - [link to npm](https://www.npmjs.com/package/@fluentui/react-components)
 
 ## Component Roadmap
 We've updated the spot of our [Component Roadmap](Fluent-UI-React-v9-Component-Roadmap). Here you'll get a sense of our upcoming component build out schedule. What's stable in the coming relase as well as what's to follow fast, and proposed in the future.
