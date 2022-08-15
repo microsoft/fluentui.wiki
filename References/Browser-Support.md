@@ -3,14 +3,14 @@
 Fluent UI React supports many commonly used web browsers such as Google Chrome, Mozilla Firefox, Apple Safari, and Microsoft Edge. For browsers outside of this matrix, proper behavior of the components may be good but is not guaranteed.
 
 | Browser                             | `@fluentui/react` version 8 | `office-ui-fabric-react` version 7 | `@fluentui/react-northstar` | `@fluentui/react-components` version 9 |
-| ----------------------------------- | --------------------------- | ---------------------------------- | --------------------------- | -------------------------------------- | --- |
+| :---------------------------------- | :-------------------------- | :--------------------------------- | --------------------------- | -------------------------------------- |
 | Microsoft Edge Chromium             | ✅                          | ✅                                 | ✅                          | ✅                                     |
 | Google Chrome (latest 2 versions)   | ✅                          | ✅                                 | ✅                          | ✅                                     |
 | Mozilla Firefox (latest 2 versions) | ✅                          | ✅                                 | ✅                          | ✅                                     |
 | Apple Safari (latest 2 versions)    | ✅                          | ✅                                 | ✅                          | ✅                                     |
 | Microsoft Edge Legacy               | See below                   | ✅                                 |                             |                                        |
 | Internet Explorer 11                | See below                   | ✅                                 |                             |                                        |
-| Internet Explorer 9, 10             |                             |                                    |                             |                                        |     |
+| Internet Explorer 9, 10             |                             |                                    |                             |                                        |
 
 Between now and end of Febuary 2022, we will only fix IE 11 and Edge Legacy bugs in `@fluentui/react` if:
 
