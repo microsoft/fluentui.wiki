@@ -19,6 +19,10 @@ Between now and end of Febuary 2022, we will only fix IE 11 and Edge Legacy bugs
 
 After the end of Febuary 2022, we will not be fixing these bugs unless absolutely necessary due to a high priority partner escalation.
 
+### Mobile Browser support for `@fluentui/react` version 8
+
+Mobile browser support for `@fluentui/react` version 8 is done on a best effort basis. In many cases the controls work and are used. We will strive to fix major functionality that is broken across the board on mobile without workarounds. However, for issues impacting specific browsers, we likely won't be able to prioritize fixing it, but we will welcome PRs that do no regress other browsers. 
+
 ## Testing `@fluentui/react` version 8 in IE 11
 
 ### Doc/demo sites
