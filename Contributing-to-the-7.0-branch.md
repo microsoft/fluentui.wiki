@@ -89,3 +89,6 @@ Changes in the following packages in `master` should be ported to `office-ui-fab
 - `@fluentui/react-toggle`
 
 If your change is in a component which was converted to a function component in version 8, you may need to manually re-create the change to the old implementation. (It may be better to manually redo the change instead of cherry-picking.)
+
+## Troubleshooting
+1) If you are having issues successfully building the v7 branch, please make sure that you're using Node 14 as that version works best with this library.
