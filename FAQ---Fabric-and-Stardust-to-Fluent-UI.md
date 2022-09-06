@@ -6,7 +6,7 @@ Fabric and Stardust are evolving into Fluent UI. Here are some common questions 
 
 It's a consolidation of names and concepts.
 
-Fluent UI represents our UX building approach. It encapsulates Microsoft's concerted effort to unify design and code across platforms.
+Fluent UI represents our UX building approach. It encapsulates Microsoft's concerted effort to unify design and code across platforms and technologies while following the Fluent Design System.
 
 This extends beyond Fabric's original roots in web and React, hence the rename. We want one umbrella to fold our component and theming efforts under.
 
