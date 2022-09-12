@@ -2,6 +2,7 @@ This page provides a detailed list of changes and migration guide for Fluent UI 
 
 <!-- UPDATING HEADINGS? Also update table of contents with doctoc or other tool (and be sure to test the new heading links). -->
 
+* [Make migration easier before moving to version 8](#easier-migration)
 * [Using codemods](#using-codemods)
 * [Supported dependency versions](#supported-dependency-versions)
 * [Package renames](#package-renames)
@@ -19,6 +20,32 @@ This page provides a detailed list of changes and migration guide for Fluent UI 
   - [Removed experimental components](#removed-experimental-components)
   - [Removed internal paths](#removed-internal-paths)
 * [Known issues](#known-issues)
+
+----
+
+## Easier migration
+
+As of 2022-09-05, Fluent UI React v7 has been updated to ease migration from @uifabric to @fluentui packages and imports.
+If you first update your package references and imports to the @fluentui name while remaining on v7, moving to v8 will require fewer changes. 
+
+### Stub packages
+
+The following packages were added to v7 that publish the @uifabric exports as equivalent @fluentui exports.
+
+> Important! v8 removed implicit exports which removed deep imports beyond the lib level. The stub packages only re-export top-level and lib level exports. 
+
+| @uifabric package | @fluentui stub package |
+| ----------------- | ---------------------- |
+| charting | react-charting |
+| experiments | react-experiments |
+| file-type-icons | react-file-type-icons |
+| icons | font-icons-mdl2 |
+| merge-styles | merge-style |
+| react-cards | react-cards |
+| react-hooks | react-hooks |
+| styling | style-utilities |
+| utilities | utilities | 
+| variants | scheme-utilities |
 
 ----
 
