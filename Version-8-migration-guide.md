@@ -54,7 +54,7 @@ Fixes and additions were made to both v7 and v8 to make migration easier. Many w
 
 v8:
 - [Added roundedCorners missing from common-styles](https://github.com/microsoft/fluentui/pull/24091)
-- [Exported lib/Decorators](https://github.com/microsoft/fluentui/pull/24192)
+
 - [Expanded ChoiceGroup callbacks to remove breaking change](https://github.com/microsoft/fluentui/pull/24242)
 - [Exported ActivityItem getStyles](https://github.com/microsoft/fluentui/pull/24475)
 - [Exported CommandBar getStyles](https://github.com/microsoft/fluentui/pull/24478)
@@ -67,8 +67,7 @@ v8:
 
 v7:
 
-
-- [Exported lib/Decorators] (https://github.com/microsoft/fluentui/pull/24097)
+- [Exported lib/Decorators](https://github.com/microsoft/fluentui/pull/24192)
 - [Exported ActivityItem getStyles](https://github.com/microsoft/fluentui/pull/24473)
 - [Exported CommandBar getStyles](https://github.com/microsoft/fluentui/pull/24476)
 - [Exported DetailsList getStyles](https://github.com/microsoft/fluentui/pull/24483)
