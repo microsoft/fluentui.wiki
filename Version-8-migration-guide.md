@@ -2,7 +2,7 @@ This page provides a detailed list of changes and migration guide for Fluent UI 
 
 <!-- UPDATING HEADINGS? Also update table of contents with doctoc or other tool (and be sure to test the new heading links). -->
 
-* [Make v8 migration easier](#easier-migration)
+* [Easier migration](#easier-migration)
 * [Using codemods](#using-codemods)
 * [Supported dependency versions](#supported-dependency-versions)
 * [Package renames](#package-renames)
