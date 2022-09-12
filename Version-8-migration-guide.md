@@ -2,7 +2,7 @@ This page provides a detailed list of changes and migration guide for Fluent UI 
 
 <!-- UPDATING HEADINGS? Also update table of contents with doctoc or other tool (and be sure to test the new heading links). -->
 
-* [Make migration easier before moving to version 8](#easier-migration)
+* [Make v8 migration easier](#easier-migration)
 * [Using codemods](#using-codemods)
 * [Supported dependency versions](#supported-dependency-versions)
 * [Package renames](#package-renames)
@@ -25,14 +25,15 @@ This page provides a detailed list of changes and migration guide for Fluent UI 
 
 ## Easier migration
 
-As of 2022-09-05, Fluent UI React v7 has been updated to ease migration from @uifabric to @fluentui packages and imports.
-If you first update your package references and imports to the @fluentui name while remaining on v7, moving to v8 will require fewer changes. 
+As of 2022-09-05, Fluent UI React v7 has been updated to ease migration from `@uifabric` and `office-ui-fabric-react` to `@fluentui` packages and imports.
 
-### Stub packages
+If you first update your package references and imports to the `@fluentui` name while remaining on v7, moving to v8 will require fewer changes. You will be able to focus on the few breaking changes between v7 and v8.
 
-The following packages were added to v7 that publish the @uifabric exports as equivalent @fluentui exports.
+### @fluentui Stub Packages
 
-> Important! v8 removed implicit exports which removed deep imports beyond the lib level. The stub packages only re-export top-level and lib level exports. 
+The following packages were added to v7 that publish the `@uifabric` exports as equivalent `@fluentui` exports.
+
+> Important! v8 removed implicit exports which removed deep imports beyond the lib level. The stub packages only re-export top-level and lib level exports.  For example, `office-ui-fabric-react/lib/components/Button/CommandBarButton/CommandBarButton` should become `@fluentui/react/lib/Button` if you are still doing lib level imports or `@fluent/react` if moving to package-level imports.
 
 | @uifabric package | @fluentui stub package |
 | ----------------- | ---------------------- |
@@ -46,6 +47,36 @@ The following packages were added to v7 that publish the @uifabric exports as eq
 | styling | style-utilities |
 | utilities | utilities | 
 | variants | scheme-utilities |
+
+### v7 and v8 fixes
+
+Fixes and additions were made to both v7 and v8 to make migration easier. Many were ensuring that the getStyles methods for various components were exported under unique names at the top level.  Others included exporting types and methods that were previously implicit exports.
+
+v8:
+- [Added roundedCorners missing from common-styles](https://github.com/microsoft/fluentui/pull/24091)
+- [Exported lib/Decorators](https://github.com/microsoft/fluentui/pull/24192)
+- [Expanded ChoiceGroup callbacks to remove breaking change](https://github.com/microsoft/fluentui/pull/24242)
+- [Exported ActivityItem getStyles](https://github.com/microsoft/fluentui/pull/24475)
+- [Exported CommandBar getStyles](https://github.com/microsoft/fluentui/pull/24478)
+- [Exported DetailsList getStyles](https://github.com/microsoft/fluentui/pull/22990)
+- [Exported ContextualMenu getItemStyles](https://github.com/microsoft/fluentui/pull/24484)
+- [Exported Layer getStyles and notifications](https://github.com/microsoft/fluentui/pull/24485)
+- [Exported Picker getStyles](https://github.com/microsoft/fluentui/pull/24509)
+- [Exported TextField getStyles](https://github.com/microsoft/fluentui/pull/24511)
+- [Exported GroupedListUtilities](https://github.com/microsoft/fluentui/pull/24515)
+
+v7:
+
+
+- [Exported lib/Decorators] (https://github.com/microsoft/fluentui/pull/24097)
+- [Exported ActivityItem getStyles](https://github.com/microsoft/fluentui/pull/24473)
+- [Exported CommandBar getStyles](https://github.com/microsoft/fluentui/pull/24476)
+- [Exported DetailsList getStyles](https://github.com/microsoft/fluentui/pull/24483)
+- [Exported ContextualMenu getItemStyles](https://github.com/microsoft/fluentui/pull/24493)
+- [Exported Layer getStyles and notifications](https://github.com/microsoft/fluentui/pull/24495)
+- [Exported Picker getStyles](https://github.com/microsoft/fluentui/pull/24508)
+- [Exported TextField getStyles](https://github.com/microsoft/fluentui/pull/24510)
+- [Exported GroupedListUtilities](https://github.com/microsoft/fluentui/pull/24514)
 
 ----
 
