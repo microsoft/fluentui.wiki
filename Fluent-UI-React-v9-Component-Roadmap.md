@@ -14,48 +14,57 @@ For components that are in Unstable status they are exported out of the unstable
 import { Tablist, Input } from "@fluentui/react-components/unstable";
 ```
 
-| Component         | Area          | Phase | ETA             |
-|-------------------|---------------|-------|-----------------|
-| Avatar            | Avatar        | 1     | Stable - June   |
-| Button            | Button        | 1     | Stable - June   |
-| ToggleButton      | Button        | 1     | Stable - June   |
-| Icon              | Icon          | 1     | Stable - June   |
-| Link              | Nav           | 1     | Stable - June   |
-| Divider           | Menu          | 1     | Stable - June   |
-| FluentProvider    | Utility       | 1     | Stable - June   |
-| Badge             | Avatar        | 2     | Stable - June   |
-| Text              | Basic         | 2     | Stable - June   |
-| MenuButton        | Button        | 2     | Stable - June   |
-| Menu              | Menu          | 2     | Stable - June   |
-| Accordion         | Nav           | 2     | Stable - June   |
-| Popover           | Surfaces      | 2     | Stable - June   |
-| Tooltip           | Surfaces?     | 2     | Stable - June   |
-| Image             | Basic         | 3     | Stable - June   |
-| CompoundButton    | Button        | 3     | Stable - June   |
-| SplitButton       | Button        | 3     | Stable - June   |
-| Label             | FormControls  | 3     | Stable - June   |
-| Input             | FormControls  | 3     | Stable - June   |
-| Checkbox          | FormControls  | 3     | Stable - June   |
-| Dropdown          | Pickers       | 3     | Unstable - June |
-| TextArea          | FormControls  | 4     | Stable - June   |
-| Slider            | FormControls  | 4     | Stable - June   |
-| Switch            | FormControls  | 4     | Stable - June   |
-| Radio             | FormControls  | 4     | Stable - June   |
-| Dialog            | Surfaces      | 4     | Unstable - TBD  |
-| SpinButton        | FormControls  | 5     | Stable - June   |
-| Tabs              | Surfaces?     | 5     | Stable - June   |
-| Spinner           | Progress      | 5     | Stable - June   |
-| Card              | Surfaces      | 5     | Unstable - June |
-| Select            | FormControls  | 5     | Unstable - June |
-| List (simple)     | Lists         | 6     | TBD|
-| Tree              | Lists         | 6     | TBD             |
-| Toolbar           | Menu          | 6     | Unstable - June |
-| Drawer            | Surfaces      | 6     | TBD             |
-| AvatarGroup       | Avatar        | 6     | Unstable - June |
-| DatePicker        | DateTime      | 6     | TBD             |
-| Table             | Lists         | 7     |  Unstable - Sept |
-| Toast             | Notifications | 7     | TBD             |
-| Alert             | Notifications | 7     | Unstable - June |
-| Field             | FormControls  | 8     | TBD             |
-| Shimmer           | Progress      | 8     | TBD             |
-| ProgressIndicator | Progress      | 8     | TBD             |
+| Component         | Area           | Phase | Status      | ETA             |
+|-------------------|----------------|-------|-------------|-----------------|
+| Avatar            | Avatar         | 1     | Stable      |                 |
+| Button            | Button         | 1     | Stable      |                 |
+| ToggleButton      | Button         | 1     | Stable      |                 |
+| Icon              | Icon           | 1     | Stable      |                 |
+| Link              | Nav            | 1     | Stable      |                 |
+| Divider           | Menu           | 1     | Stable      |                 |
+| FluentProvider    | Utility        | 1     | Stable      |                 |
+| Badge             | Avatar         | 2     | Stable      |                 |
+| Text              | Basic          | 2     | Stable      |                 |
+| MenuButton        | Button         | 2     | Stable      |                 |
+| Menu              | Menu           | 2     | Stable      |                 |
+| Accordion         | Nav            | 2     | Stable      |                 |
+| Popover           | Surfaces       | 2     | Stable      |                 |
+| Tooltip           | Surfaces?      | 2     | Stable      |                 |
+| Image             | Basic          | 3     | Stable      |                 |
+| CompoundButton    | Button         | 3     | Stable      |                 |
+| SplitButton       | Button         | 3     | Stable      |                 |
+| Label             | FormControls   | 3     | Stable      |                 |
+| Input             | FormControls   | 3     | Stable      |                 |
+| Checkbox          | FormControls   | 3     | Stable      |                 |
+| TextArea          | FormControls   | 4     | Stable      |                 |
+| Slider            | FormControls   | 4     | Stable      |                 |
+| Switch            | FormControls   | 4     | Stable      |                 |
+| Radio             | FormControls   | 4     | Stable      |                 |
+| Portal            | Surfaces       | 4     | Stable      |                 |
+| Spinbutton        | FormControls   | 5     | Stable      |                 |
+| Tabs              | Surfaces?      | 5     | Stable      |                 |
+| Spinner           | Progress       | 5     | Stable      |                 |
+| Select            | FormControls   | 5     | Unstable    | Stable - Q2     |
+| Dropdown/ComboBox | Pickers        | 6     | Unstable    | Stable - Q2     |
+| Dialog            | Surfaces       | 6     | Unstable    | Stable - Q2     |
+| Card              | Surfaces       | 6     | Unstable    | Stable -  Q2    |
+| Toolbar           | Menu           | 6     | Unstable    | Stable - Q2     |
+| AvatarGroup       | Avatar         | 6     | Unstable    | Stable - Q2     |
+| ProgressIndicator | Progress       | 6     | In Progress | Stable - Q2     |
+| Toast             | Notifications  | 7     | Not Started | TBD             |
+| Alert             | Notifications  | 7     | Unstable    | Stable - Q2     |
+| Table             | Lists          | 7     | Unstable    | Stable - Q2     |
+| Persona           | Avatar         | 7     | Unstable    | Stable - Q2     |
+| Field             | FormControls   | 7     | Unstable    | Stable - Q2     |
+| Drawer            | Surfaces       | 7     | Not Started | Unstable - Q2   |
+| InfoButton        | FormControls   | 7     | Not Started | Unstable - Q2   |
+| Tree              | Lists          | 7     | Not Started | Unstable - Q2   |
+| Shimmer           | Progress       | 8     | Not Started | Protoyped - Q2  |
+| Pill              | Pickers        | 8     | Not Started | Protoyped - Q2  |
+| DatePicker        | DateTime       | 8     | Not Started | TBD             |
+| Coachmark         | Notifications  | 8     |             |                 |
+| TeachingCallout   | Notifications? | 8     |             |                 |
+| Virtualizer       |                | 8     | Prototyped  | Prototyped - Q1 |
+| Breadcrumb        | Nav            | 8     | Not Started | Protoyped - Q2  |
+| Rating            | FormControls   | 8     | Not Started | TBD             |
+| Nav               | Nav            | 8     | Not Started | Protoyped - Q2  |
