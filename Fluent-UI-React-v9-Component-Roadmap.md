@@ -36,7 +36,7 @@ Essentially the component is ready to be used.
 ### Timelines and Estimates
 The team tends to estimate component completion from start to finish for roughly 2 quarters. This is highly dependent on the complexity of the component, but that gives partner teams enough time to plan and sets expectations on timelines. We also check-in mid-quarter to notify any changes to the schedule as that should give runway to adapt to any changes.
 
-### Rollout
+## Component Rollout
 
 | Avatar            | Avatar         | 1  | Stable      |                       |
 |-------------------|----------------|----|-------------|-----------------------|
