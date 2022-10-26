@@ -6,7 +6,7 @@ Note: These dates are approximate targets for a component and are subject to cha
 
 ## What does the status mean?
 
-For the general component lifecycle please read: (https://dev.to/paulgildea/fluent-ui-react-component-lifecycle-29n5)[Component Lifecycle]
+For the general component lifecycle please read: [Component Lifecycle](https://dev.to/paulgildea/fluent-ui-react-component-lifecycle-29n5)
 
 ### TBD
 This is on the roadmap, but the team is not actively working on the component yet.
