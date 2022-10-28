@@ -74,7 +74,7 @@ The team tends to estimate component completion from start to finish for roughly
 | Toolbar           | Menu           | 6     | Unstable    | Stable - Q2           |
 | AvatarGroup       | Avatar         | 6     | Unstable    | Stable - Q2           |
 | Card              | Surfaces       | 6     | Unstable    | Stable - Q2 (mid-Nov) |
-| ProgressIndicator | Progress       | 6     | In Progress | Stable - Q2           |
+| ProgressIndicator | Progress       | 6     | Unstable    | Stable - Q2           |
 | Table             | Lists          | 7     | Unstable    | Stable - Q2           |
 | Toast             | Notifications  | 7     | In Progress | Unstable - Q3         |
 | Alert             | Notifications  | 7     | Unstable    | Stable - Q2           |
