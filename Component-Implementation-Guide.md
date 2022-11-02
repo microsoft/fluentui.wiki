@@ -1,9 +1,9 @@
 # Table of Contents
 
 - [Goals](#goals)
-- [Phase 1: Preparation](#phase-1--preparation)
-- [Phase 2: Implementation](#phase-2--implementation)
-- [Phase 3: Validation and Stable Release](#phase-3--validation-and-stable-release)
+- [Phase 1: Preparation](#phase-1-preparation)
+- [Phase 2: Implementation](#phase-2-implementation)
+- [Phase 3: Validation and Stable Release](#phase-3-validation-and-stable-release)
 
 # Goals
 
@@ -99,7 +99,7 @@ A draft implementation is optional, but you may find it useful to create one bef
 ### Resources
 
 - Start with the [Spec Template](Spec-Template)
-- Refer to the [Best Practices](#best-practices) while designing the component
+- Refer to the [Best Practices](https://github.com/microsoft/fluentui/wiki/Implementation-Best-Practices) while designing the component
 
 Write the spec in a file named `SPEC.md` in the component's folder. The spec should document your research above, and outline the proposed API, structure, and usage of the component.
 
@@ -160,7 +160,7 @@ The primary public documentation for our controls is in the form of storybook st
 You can get started by looking at existing storybook stories:
 
 - [Button examples](https://github.com/microsoft/fluentui/tree/master/packages/react-components/react-button/stories/Button)
-- [Avatar examples](https://github.com/microsoft/fluentui/tree/master/packages/react-components/react-avatar/stories/Avatar)
+- [Avatar examples](https://github.com/microsoft/fluentui/tree/master/packages/react-components/react-avatar/src/stories/Avatar)
 
 ### Additional documentation
 
@@ -200,7 +200,7 @@ Once the component has been released as unstable, you should perform additional 
 - **Performance Tests**
   - Example: [Button.tsx](https://github.com/microsoft/fluentui/blob/master/apps/perf-test-react-components/src/scenarios/Button.tsx)
 - **Manual Accessibility Tests**
-  - For more info see [Manual Accessibility Review Checklist]
+  - For more info see [Manual Accessibility Review Checklist](https://github.com/microsoft/fluentui/wiki/Manual-Accessibility-Review-Checklist)
 
 ## Validation
 
