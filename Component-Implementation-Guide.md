@@ -2,8 +2,19 @@
 
 - [Goals](#goals)
 - [Phase 1: Preparation](#phase-1-preparation)
-- [Phase 2: Implementation](#phase-2-implementation)
+  * [GitHub set up](#github-set-up)
+  * [Background Research](#background-research)
+  * [Component Spec](#component-spec)
+- [Phase 2: Initial Implementation](#phase-2-initial-implementation)
+  * [Implementation](#implementation)
+  * [Documentation](#documentation)
+  * [Unstable Release](#unstable-release)
 - [Phase 3: Validation and Stable Release](#phase-3-validation-and-stable-release)
+  * [Tests](#tests)
+  * [Validation](#validation)
+  * [Finalize documentation](#finalize-documentation)
+  * [Stable Release](#stable-release)
+
 
 # Goals
 
@@ -133,14 +144,13 @@ To get a review started:
 - The spec does not have to be final with all issues or open questions resolved before merging the first draft.
   - If the open questions are large enough to warrant their own discussion, consider creating separate issues to track those open questions.
 
-# Phase 2: Implementation
+# Phase 2: Initial Implementation
 
-Once the first draft of the spec has been reviewed, you can get started on the implementation. This includes:
+Once the first draft of the spec has been reviewed, you can get started on the implementation.
 
-## Implement the control
+## Implementation
 
-Implementation requirements
-
+**Requirements**
 - Use React hooks
 - Use makeStyles
 - Respect Figma tokens (and use the Provider)
@@ -152,6 +162,8 @@ You can follow examples of other converged components for the structure of the i
 
 - [Button](https://github.com/microsoft/fluentui/tree/master/packages/react-components/react-button/src/components/Button)
 - [Avatar](https://github.com/microsoft/fluentui/tree/master/packages/react-components/react-avatar/src/components/Avatar)
+
+## Documentation
 
 ### Storybook stories
 
@@ -168,7 +180,7 @@ You can get started by looking at existing storybook stories:
 - A `README.md` file in the component package
 - Initial migration guide from v8 and v0
 
-## Release as unstable
+## Unstable Release
 
 Once the component is fully implemented and reviewed, it can be released from `@fluentui/react-components/unstable` as an alpha or beta release. This will allow partners to try it out and give feedback.
 
