@@ -67,7 +67,7 @@ Make sure there's a specification for the visual and interaction design for this
 The goal here is to identify important functionality/props that we should carry forward and record this comparison in an GitHub issue. It's also generally valuable as the component author that you take a deep look at what is already there are understand it.\
 We do this by looking at these areas:
 
-#### Documentation
+#### Documentation websites
 
 - [Fabric/v8 documentation](https://developer.microsoft.com/en-us/fluentui#/controls/web)
 - [Northstar/v0 documentation](https://fluentsite.z22.web.core.windows.net/)
