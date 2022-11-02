@@ -61,7 +61,7 @@
 
 ### Component creation and convergence
 
-- [Component convergence guide](Component-Convergence-Guide)
+- [Component implementation guide](Component-Implementation-Guide)
 - [Creating a component](New-Components)
 - [Implementation Best Practices](Implementation-Best-Practices)
 - [Theming](Theming)
