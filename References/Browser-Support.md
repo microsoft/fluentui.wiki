@@ -12,9 +12,11 @@ Fluent UI React supports many commonly used web browsers such as Google Chrome, 
 | Internet Explorer 11                | See below                   | ✅                                 |                             |                                        |
 | Internet Explorer 9, 10             |                             |                                    |                             |                                        |
 
-### Internet Explorer 11
+### Internet Explorer 11 and Microsoft Edge Legacy
 
-[As of June 15th, 2022 Internet Explorer has been sunset](https://github.com/microsoft/fluentui/wiki/Internet-Explorer-11-Sunset). While Fluent may continue to work in IE bug fixes and enhancements after this date may affect IE compatibility.
+[As of June 15th, 2022 Internet Explorer has been sunset](https://github.com/microsoft/fluentui/wiki/Internet-Explorer-11-Sunset). [Microsoft Edge Legacy support ended on March 9th, 2021](https://support.microsoft.com/en-us/microsoft-edge/what-is-microsoft-edge-legacy-3e779e55-4c55-08e6-ecc8-2333768c0fb0). While Fluent may continue to work in IE and Edge Legacy bug fixes and enhancements after this date may affect IE and Edge Legacy compatibility.
+
+
 
 As of June 15th, 2022, we will only fix IE 11 and Edge Legacy bugs in `@fluentui/react` if:
 
