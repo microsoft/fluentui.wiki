@@ -352,6 +352,11 @@ To apply arbitrary native props to the hidden checkbox input element (used for a
 
 `DatePicker` has been replaced with the version from the `@fluentui/react-date-time` package (formerly `@uifabric/date-time`), which also uses the `Calendar` from that package. See the notes on `Calendar` above for details and potential breaking changes.
 
+#### Dropdown
+
+Dropdown options no longer infer `title` values from their `text` prop as it was redundant.
+
+
 #### Grid
 
 `Grid` has been renamed to `ButtonGrid` to better reflect what it is, and to free up the more generic name for a possible future abstraction of CSS grid. (The new name is also available in version 7.) Exported `IGridStyles` are now `IButtonGridStyles`.
