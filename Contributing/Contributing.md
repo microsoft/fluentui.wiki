@@ -2,7 +2,7 @@
 
 Please use the following steps to contribute a new component or a bug fix to the Fluent UI project.
 
-**Looking for a way to contribute? Check out [Good First Issues](https://github.com/microsoft/fluentui/issues?q=is%3Aopen+is%3Aissue+label%3A%22Good+First+Issue+%F0%9F%8F%86%22)**.
+**Looking for a way to contribute? Check out the [Good First Issues](https://github.com/microsoft/fluentui/issues?q=is%3Aopen+is%3Aissue+label%3A%22Good+First+Issue+%F0%9F%8F%86%22)** tag.
 
 **If you want to build a new component, [read this first](New-Components).**
 
