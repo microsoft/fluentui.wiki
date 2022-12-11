@@ -68,31 +68,31 @@ The team tends to estimate component completion from start to finish for roughly
 | Tabs              | Surfaces?      | 5     | Stable      |                       |
 | Spinner           | Progress       | 5     | Stable      |                       |
 | Spinbutton        | FormControls   | 5     | Stable      |                       |
-| Select            | FormControls   | 5     | Unstable    | Stable - Q2           |
+| Select            | FormControls   | 5     | Preview | Stable - Early CY23Q1       |
 | Dialog            | Surfaces       | 6     | Stable      |                       |
-| Dropdown/ComboBox | Pickers        | 6     | Unstable    | Stable - Q2           |
-| Toolbar           | Menu           | 6     | Unstable    | Stable - Q2           |
-| AvatarGroup       | Avatar         | 6     | Unstable    | Stable - Q2           |
-| Card              | Surfaces       | 6     | Unstable    | Stable - Q2 (mid-Nov) |
-| ProgressIndicator | Progress       | 6     | Unstable    | Stable - Q2           |
-| Table             | Lists          | 7     | Unstable    | Stable - Q2           |
+| Dropdown/ComboBox | Pickers        | 6     | Preview | Stable - Early CY23Q1       |
+| Toolbar           | Menu           | 6     | Preview | Stable - Early CY23Q1       |
+| AvatarGroup       | Avatar         | 6     | Stable      | |
+| Card              | Surfaces       | 6     | Preview | Stable - Early CY23Q1       |
+| ProgressBar       | Progress       | 6     | Preview | Stable - Early CY23Q1 |
+| Table             | Lists          | 7     | Preview | Stable - CY23Q1      |
 | Toast             | Notifications  | 7     | In Progress | Unstable - Q3         |
-| Alert             | Notifications  | 7     | Unstable    | Stable - Q2           |
+| Alert             | Notifications  | 7     | Preview | Stable - Q2           |
 | Drawer            | Surfaces       | 7     | Not Started | Unstable - Q2         |
 | Tree              | Lists          | 7     | Not Started | Unstable - Q2         |
-| Field             | FormControls   | 7     | Unstable    | Stable - Q2           |
-| Persona           | Avatar         | 7     | Unstable    | Stable - Q2           |
-| InfoButton        | FormControls   | 7     | Not Started | Unstable - Q2         |
-| Virtualizer       | Lists          | 8     | Research    | Unstable - Q2         |
-| DatePicker        | DateTime       | 8     | Not Started | Research - Q2         |
-| Shimmer           | Progress       | 8     | Not Started | Research - Q2         |
-| Breadcrumb        | Nav            | 8     | Not Started | Research - Q2         |
-| Pill              | Pickers        | 8     | Not Started | Research - Q2         |
+| Field             | FormControls   | 7     | Preview | Stable - Early CY23Q1    |
+| Persona           | Avatar         | 7     | Preview | Stable - Early CY23Q1         |
+| InfoButton        | FormControls   | 7     | Not Started | Unstable - CY23Q1         |
+| Virtualizer       | Lists          | 8     | Research    | Unstable - CY23Q1         |
+| DatePicker        | DateTime       | 8     | Not Started | Unstable - CY23Q1                  |
+| Skeleton | Progress       | 8     | In Progress | Unstable - CY23Q1         |
+| Breadcrumb        | Nav            | 8     | Not Started | TBD                            |
+| Pill              | Pickers        | 8     | Not Started | TBD                            |
 | TeachingCallout   | Notifications  | 8     | Not Started | TBD                   |
 | Rating            | FormControls   | 8     | Not Started | TBD                   |
 | Coachmark         | Notifications  | 8     | Not Started | TBD                   |
 | Nav               | Nav            | 8     | Not Started | TBD                   |
-| PeoplePicker      | Pickers        | 10    | Not Started | TBD                   |
+| PeoplePicker      | Pickers        | 10    | Research | In Progress - CY23Q1                          |
 | TimePicker        | DateTime       | 10    | Not Started | TBD                   |
 | ColorPicker       | Pickers        | 10    | Not Started | TBD                   |
 | SwatchColorPicker | Pickers        | 10    | Not Started | TBD                   |
