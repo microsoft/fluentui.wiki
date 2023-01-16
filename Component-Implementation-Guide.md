@@ -1,6 +1,7 @@
 # Table of Contents
 
 - [Goals](#goals)
+- [Versioning Overview](#versioning-overview)
 - [Phase 1: Preparation](#phase-1-preparation)
   * [GitHub set up](#github-set-up)
   * [Background Research](#background-research)
@@ -29,6 +30,12 @@ These components are more than just a convergence of the implementations of the 
   - Slots - Subelements of the component can be replaced by the user
   - Tokens
 - Make sure there is a defined upgrade path from Fabric and Northstar to the converged component.
+
+# Versioning Overview
+Each component is released in multiple phases:
+1. **Preparation (optional)**: If prototyping the component, you might need to release the package for testing. In that case, it should be released as alpha (9.0.0-alpha.0) and **not** re-exported by `@fluentui/react-components` package.
+2. **Unstable release**: After [Initial Implementation](#phase-2-initial-implementation), bump the package version to `9.0.0-beta.0` and re-export from `@fluentui/react-components/unstable`
+3. **Stable release**: After successful [Validation](#phase-3-validation-and-stable-release), bump the package version to `9.0.0` and re-export from `@fluentui/react-components`
 
 # Phase 1: Preparation
 
@@ -183,7 +190,7 @@ You can get started by looking at existing storybook stories:
 
 ## Unstable Release
 
-Once the component is fully implemented and reviewed, it can be released from `@fluentui/react-components/unstable` as an alpha or beta release. This will allow partners to try it out and give feedback.
+Once the component is fully implemented and reviewed, it can be released from `@fluentui/react-components/unstable` as a beta release. This will allow partners to try it out and give feedback.
 
 Tests are not required to be complete before releasing the component as unstable, but it is recommended to at least add conformance tests and some basic unit tests.
 
@@ -234,7 +241,7 @@ Organise a bug bash with other Fluent UI crews. This is the last chance to verif
 Once all validation has been completed, the component is ready for a stable release! 🎉
 
 - Move the relevant exports out of [`@fluentui/react-components/unstable`](https://github.com/microsoft/fluentui/blob/master/packages/react-components/react-components/src/unstable/index.ts) and into [`@fluentui/react-components`](https://github.com/microsoft/fluentui/blob/master/packages/react-components/react-components/src/index.ts)
-- Change the component's package version to remove the `-alpha` or `-beta` tag in its package.json
+- Change the component's package version to remove the `-beta` tag in its package.json
 - Change beachball's `disallowedChangeTypes` to `"major", "prerelease"` in its package.json
 - Example: [react-button/package.json](https://github.com/microsoft/fluentui/blob/master/packages/react-components/react-button/package.json)
 
