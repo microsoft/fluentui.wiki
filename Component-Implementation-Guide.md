@@ -218,6 +218,10 @@ Once the component has been released as unstable, you should perform additional 
 
 The converged component can't be considered fully complete until it is validated in a real product. Work with a partner team to make sure that they can use it in their product.
 
+## Bug Bash
+
+Organise a bug bash with other Fluent UI crews. This is the last chance to verify architecture consistency across the whole library and raise awareness among all crews. The feedback should be addressed before the stable release.
+
 ## Finalize documentation
 
 - Ensure that there are best practices and do's/don'ts as applicable for your component
