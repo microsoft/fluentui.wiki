@@ -12,6 +12,7 @@
 - [Phase 3: Validation and Stable Release](#phase-3-validation-and-stable-release)
   * [Tests](#tests)
   * [Validation](#validation)
+  * [Bug Bash](#bug-bash)
   * [Finalize documentation](#finalize-documentation)
   * [Stable Release](#stable-release)
 
