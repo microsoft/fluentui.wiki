@@ -68,9 +68,9 @@ The team tends to estimate component completion from start to finish for roughly
 | Tabs              | Surfaces?      | 5     | Stable      |                       |
 | Spinner           | Progress       | 5     | Stable      |                       |
 | Spinbutton        | FormControls   | 5     | Stable      |                       |
-| Select            | FormControls   | 5     | Preview | Stable - Early CY23Q1       |
+| Select            | FormControls   | 5     | Stable      |      |
 | Dialog            | Surfaces       | 6     | Stable      |                       |
-| Dropdown/ComboBox | Pickers        | 6     | Preview | Stable - Early CY23Q1       |
+| Dropdown/ComboBox | Pickers        | 6     | Stable      |       |
 | Toolbar           | Menu           | 6     | Preview | Stable - Early CY23Q1       |
 | AvatarGroup       | Avatar         | 6     | Stable      | |
 | Card              | Surfaces       | 6     | Preview | Stable - Early CY23Q1       |
