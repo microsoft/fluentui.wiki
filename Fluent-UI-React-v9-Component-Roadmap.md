@@ -71,7 +71,7 @@ The team tends to estimate component completion from start to finish for roughly
 | Select            | FormControls   | 5     | Stable      |      |
 | Dialog            | Surfaces       | 6     | Stable      |                       |
 | Dropdown/ComboBox | Pickers        | 6     | Stable      |       |
-| Toolbar           | Menu           | 6     | Preview | Stable - Early CY23Q1       |
+| Toolbar           | Menu           | 6     | Stable      |        |
 | AvatarGroup       | Avatar         | 6     | Stable      | |
 | Card              | Surfaces       | 6     | Preview | Stable - Early CY23Q1       |
 | ProgressBar       | Progress       | 6     | Preview | Stable - Early CY23Q1 |
