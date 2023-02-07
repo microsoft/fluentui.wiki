@@ -81,7 +81,7 @@ The team tends to estimate component completion from start to finish for roughly
 | Drawer            | Surfaces       | 7     | Not Started | Unstable - Q2         |
 | Tree              | Lists          | 7     | Not Started | Unstable - Q2         |
 | Field             | FormControls   | 7     | Preview | Stable - Early CY23Q1    |
-| Persona           | Avatar         | 7     | Preview | Stable - Early CY23Q1         |
+| Persona           | Avatar         | 7     | Stable |     |
 | InfoButton        | FormControls   | 7     | In Progress | Unstable - CY23Q1         |
 | Virtualizer       | Lists          | 8     | In Progress    | Unstable - CY23Q1         |
 | DatePicker        | DateTime       | 8     | Research     | Unstable - CY23Q1                  |
