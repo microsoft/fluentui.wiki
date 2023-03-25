@@ -73,26 +73,27 @@ The team tends to estimate component completion from start to finish for roughly
 | Dropdown/ComboBox | Pickers        | 6     | Stable      |       |
 | Toolbar           | Menu           | 6     | Stable      |        |
 | AvatarGroup       | Avatar         | 6     | Stable      | |
-| Card              | Surfaces       | 6     | Preview | Stable - Early CY23Q1       |
-| ProgressBar       | Progress       | 6     | Preview | Stable - Early CY23Q1 |
-| Table             | Lists          | 7     | Preview | Stable - CY23Q1      |
-| Toast             | Notifications  | 7     | In Progress | Unstable - Q3         |
-| Alert             | Notifications  | 7     | Preview | Stable - Q2           |
-| Drawer            | Surfaces       | 7     | Not Started | Unstable - Q2         |
-| Tree              | Lists          | 7     | Not Started | Unstable - Q2         |
-| Field             | FormControls   | 7     | Preview | Stable - Early CY23Q1    |
+| Card              | Surfaces       | 6     | Stable |
+| ProgressBar       | Progress       | 6     | Stable |
+| Table             | Lists          | 7     | Stable      |
+| Toast             | Notifications  | 7     | In Progress | Stable - May         |
+| Alert             | Notifications  | 7     | Preview | Stable - May           |
+| Drawer            | Surfaces       | 7     | Prototyping | Preview - May          |
+| Tree              | Lists          | 7     | Preview | Stable - May         |
+| Field             | FormControls   | 7     | Preview | Stable - April    |
 | Persona           | Avatar         | 7     | Stable |     |
-| InfoButton        | FormControls   | 7     | In Progress | Unstable - CY23Q1         |
-| Virtualizer       | Lists          | 8     | In Progress    | Unstable - CY23Q1         |
-| DatePicker        | DateTime       | 8     | Research     | Unstable - CY23Q1                  |
-| Skeleton          | Progress       | 8     | In Progress | Unstable - CY23Q1         |
-| Breadcrumb        | Nav            | 8     | Not Started | TBD                            |
-| Pill              | Pickers        | 8     | Not Started | TBD                            |
+| InfoButton        | FormControls   | 7     | Preview | Stable - May         |
+| InfoLabel         | FormControls   | 7     | Preview | Stable - May
+| Virtualizer       | Lists          | 8     | Preview | TBD  |
+| DatePicker (Compat) | DateTime     | 8     | In Progress | Stable - April  |
+| Skeleton          | Progress       | 8     | Preview | Stable - May         |
+| Breadcrumb        | Nav            | 8     | In Progress | TBD                            |
+| Tag               | Pickers        | 8     | Not Started | TBD                            |
 | TeachingCallout   | Notifications  | 8     | Not Started | TBD                   |
 | Rating            | FormControls   | 8     | Not Started | TBD                   |
 | Coachmark         | Notifications  | 8     | Not Started | TBD                   |
 | Nav               | Nav            | 8     | Not Started | TBD                   |
-| PeoplePicker      | Pickers        | 10    | Research | In Progress - CY23Q1                          |
+| PeoplePicker      | Pickers        | 10    | Research | In Progress - CY23Q1     |
 | TimePicker        | DateTime       | 10    | Not Started | TBD                   |
 | ColorPicker       | Pickers        | 10    | Not Started | TBD                   |
 | SwatchColorPicker | Pickers        | 10    | Not Started | TBD                   |
