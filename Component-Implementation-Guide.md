@@ -245,6 +245,7 @@ Once all validation has been completed, the component is ready for a stable rele
 - Change beachball's `disallowedChangeTypes` to `"major", "prerelease"` in its package.json
    - Example: [react-button/package.json](https://github.com/microsoft/fluentui/blob/master/packages/react-components/react-button/package.json)
 - Update `README.md` and `{Component}Description.md` to remove references to the component being unstable.
+- Update `stories/{Component}/index.stories.tsx` to move the stories from `"Preview Components/"` to `"Components/"`.
 
 
 **Important**: Once the component has been released as stable, it can no longer have any breaking changes before the next major release of the library.
