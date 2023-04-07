@@ -243,6 +243,8 @@ Once all validation has been completed, the component is ready for a stable rele
 - Move the relevant exports out of [`@fluentui/react-components/unstable`](https://github.com/microsoft/fluentui/blob/master/packages/react-components/react-components/src/unstable/index.ts) and into [`@fluentui/react-components`](https://github.com/microsoft/fluentui/blob/master/packages/react-components/react-components/src/index.ts)
 - Change the component's package version to remove the `-beta` tag in its package.json
 - Change beachball's `disallowedChangeTypes` to `"major", "prerelease"` in its package.json
-- Example: [react-button/package.json](https://github.com/microsoft/fluentui/blob/master/packages/react-components/react-button/package.json)
+   - Example: [react-button/package.json](https://github.com/microsoft/fluentui/blob/master/packages/react-components/react-button/package.json)
+- Update `README.md` and `{Component}Description.md` to remove references to the component being unstable.
+
 
 **Important**: Once the component has been released as stable, it can no longer have any breaking changes before the next major release of the library.
