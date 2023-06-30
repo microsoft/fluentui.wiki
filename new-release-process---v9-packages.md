@@ -18,12 +18,12 @@
 ## Major differences with previous unstable/stable flow
 
 - unstable/preview components don't start with `9.0.0-<prerelease-type>.0`
-- unstable/preview components will never be part of `@fluentui/react-components` suite. They can be used by installing independant package.
-- we don't add any new apis to `react-components/unstable` anymore
-- both stable and unstable should always use `^` within package.json dependencies ( no more pinned versions for pre-releases needed)
+- unstable/preview components will never be part of `@fluentui/react-components` suite. They can be used by installing independent package.
+- 👉 **`react-components/unstable` is frozen and deprecated - this api cannot be changed in any way**
+- both stable and unstable should always use `^` within package.json dependencies (no more pinned versions for pre-releases needed)
 - `*-preview` packages are part of our official storybook public docs right after 1st release
   - link can be provided right away to designers/partners without any hacks
-- unstable/preview packages follow strict semantic versioning via `0.major.(minor|patch)` approach
+- unstable/preview packages follow strict semantic versioning via `0.major.(minor|patch)` pattern
   - if your changes within preview package are breaking use change-type `minor`
   - if you add new features or fixes within preview package use change-type `patch`
 
