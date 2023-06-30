@@ -245,3 +245,5 @@ stories: [
 -   '../../../packages/react-components/react-control-preview/stories/**/@(index.stories.@(ts|tsx)|*.stories.mdx)',
 ],
 ```
+
+12. deprecate all released `*-preview` package version on npm
