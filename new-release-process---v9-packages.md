@@ -1,3 +1,14 @@
+<!-- toc -->
+
+- [New process/life-cycle flow](#new-processlife-cycle-flow)
+  - [Major differences with previous unstable/stable flow](#major-differences-with-previous-unstablestable-flow)
+- [Phases (developer manual steps)](#phases-developer-manual-steps)
+  - [Kick-off phase](#kick-off-phase)
+  - [Unstable phase (first release)](#unstable-phase-first-release)
+  - [Stable phase](#stable-phase)
+
+<!-- tocstop -->
+
 # New process/life-cycle flow
 
 <a href="https://github.com/microsoft/fluentui/assets/1223799/6e4648a6-0e50-4c16-b3ca-dba77869b38a">
