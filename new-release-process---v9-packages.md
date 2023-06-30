@@ -2,6 +2,21 @@
 
 !["new v9 package life-cycle flow"](https://user-images.githubusercontent.com/1223799/248838292-31abd21c-869d-46ed-a0e8-2d7f7941ff73.png)
 
+
+## Major differences with previous unstable/stable flow
+
+- unstable/preview components don't start with `9.0.0-<prerelease-type>.0`
+- unstable/preview components will never be part of `@fluentui/react-components` suite. They can be used by installing independant package.
+- we don't add any new apis to `react-components/unstable` anymore
+- both stable and unstable should always use `^` within package.json dependencies ( no more pinned versions for pre-releases needed)
+- `*-preview` packages are part of our official storybook public docs right after 1st release
+  - link can be provided right away to designers/partners without any hacks
+- unstable/preview packages follow strict semantic versioning via `0.major.(minor|patch)` approach
+  - if your changes within preview package are breaking use change-type `minor`
+  - if you add new features or fixes within preview package use change-type `patch`
+
+# Phases (developer manual steps)
+
 ## Kick-off phase
 
 1. Bootstrap new package.
