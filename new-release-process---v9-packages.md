@@ -29,6 +29,8 @@
 
 # Phases (developer manual steps)
 
+> All of these manual steps will be automated in upcoming days/weeks via generators
+
 ## Kick-off phase
 
 1. Bootstrap new package.
