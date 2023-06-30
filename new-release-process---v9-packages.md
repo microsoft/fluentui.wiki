@@ -1,7 +1,6 @@
 # New process/life-cycle flow
 
-!["new v9 package life-cycle flow"](https://user-images.githubusercontent.com/1223799/248838292-31abd21c-869d-46ed-a0e8-2d7f7941ff73.png)
-
+![unstable-stable-api-new-flow](https://github.com/microsoft/fluentui/assets/1223799/6e4648a6-0e50-4c16-b3ca-dba77869b38a)
 
 ## Major differences with previous unstable/stable flow
 
