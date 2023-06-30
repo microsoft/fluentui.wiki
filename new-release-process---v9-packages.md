@@ -107,7 +107,8 @@ mv packages/react-components/react-control/etc/react-control-preview.api.md pack
 -# @fluentui/react-control-preview
 +# @fluentui/react-control
 
-**React Control Preview components for [Fluent UI React](https://react.fluentui.dev/)**
+-**React Control Preview components for [Fluent UI React](https://react.fluentui.dev/)**
++**React Control components for [Fluent UI React](https://react.fluentui.dev/)**
 
 - These are not production-ready components and **should never be used in product**. This space is useful for testing new components whose APIs might change before final release.
 ```
