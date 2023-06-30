@@ -1,7 +1,13 @@
+
+
 <!-- toc -->
 
 - [New process/life-cycle flow](#new-processlife-cycle-flow)
   - [Major differences with previous unstable/stable flow](#major-differences-with-previous-unstablestable-flow)
+  - [FAQ](#faq)
+    - [What's the process for updating already existing unstable package](#whats-the-process-for-updating-already-existing-unstable-package)
+      - [package not released to npm yet (`9.0.0-alpha.x`):](#package-not-released-to-npm-yet-900-alphax)
+      - [package already released to npm as `9.0.0-beta.x`:](#package-already-released-to-npm-as-900-betax)
 - [Phases (developer manual steps)](#phases-developer-manual-steps)
   - [Kick-off phase](#kick-off-phase)
   - [Unstable phase (first release)](#unstable-phase-first-release)
@@ -26,6 +32,92 @@
 - unstable/preview packages follow strict semantic versioning via `0.major.(minor|patch)` pattern
   - if your changes within preview package are breaking use change-type `minor`
   - if you add new features or fixes within preview package use change-type `patch`
+
+## FAQ
+
+### What's the process for updating already existing unstable package
+
+#### package not released to npm yet (`9.0.0-alpha.x`):
+
+<details>
+Let's say you have already created `packages/react-components/react-control` package which is in unstable phase.
+
+Follow these steps:
+
+1. rename package directory and api.md
+
+```sh
+mv packages/react-components/react-control packages/react-components/react-control-preview
+mv packages/react-components/react-control/etc/react-control.api.md packages/react-components/react-control/etc/react-control-preview.api.md
+```
+
+2. Update `README.md`
+
+```diff
+-# @fluentui/react-control-preview
++# @fluentui/react-control
+```
+
+3. Update `package.json`
+
+```diff
+{
+- "name": "@fluentui/react-control",
++ "name": "@fluentui/react-control-preview",
+- "version": "9.0.0-alpha.0",
++ "version": "0.0.0",
+  "beachball": {
+    "disallowedChangeTypes": [
+      "major",
+-     "minor",
+-     "patch",
++     "prerelease"
+    ]
+},
+}
+```
+
+4. Update `project.json`
+
+```diff
+{
+- "name": "@fluentui/react-control",
++ "name": "@fluentui/react-control-preview",
+}
+```
+
+5. Update `jest.config.js`
+
+```diff
+module.exports = {
+-  displayName: 'react-control',
++  displayName: 'react-control-preview',
+}
+```
+
+6. Update `tsconfig.base.json` and `tsconfig.base.all.json`
+
+```diff
+"paths": {
+- "@fluentui/react-control": ["packages/react-components/react-control/src/index.ts"]
++ "@fluentui/react-control-preview": ["packages/react-components/react-control-preview/src/index.ts"]
+}
+```
+
+7. Update `/github/CODEOWNERS`
+
+```diff
+-packages/react-components/react-control @microsoft/<team-name>
++packages/react-components/react-control-preview @microsoft/<team-name>
+```
+
+8. now when ready to release follow [Unstable phase (first release)](#unstable-phase-first-release)
+
+</details>
+
+#### package already released to npm as `9.0.0-beta.x`:
+
+TBA
 
 # Phases (developer manual steps)
 
