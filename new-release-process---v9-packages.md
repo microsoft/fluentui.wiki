@@ -33,7 +33,7 @@
 
 1. Bootstrap new package.
 
-   - it is mandatory that the name jas `-preview` suffix
+   - it is mandatory that the name has `-preview` suffix
 
 _Example:_
 
