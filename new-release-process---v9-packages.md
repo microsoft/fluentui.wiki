@@ -1,0 +1,211 @@
+# New process/life-cycle flow
+
+!["new v9 package life-cycle flow"](https://user-images.githubusercontent.com/1223799/248838292-31abd21c-869d-46ed-a0e8-2d7f7941ff73.png)
+
+## Kick-off phase
+
+1. Bootstrap new package.
+
+   - it is mandatory that the name jas `-preview` suffix
+
+_Example:_
+
+```sh
+yarn create-package react-control-preview
+```
+
+2. Update `package.json`
+
+```diff
+"name": "@fluentui/react-control-preview",
+- "version": "9.0.0-alpha.0",
++ "version": "0.0.0",
+"beachball": {
+    "disallowedChangeTypes": [
+      "major",
+-     "minor",
+      "prerelease"
+    ]
+},
+```
+
+## Unstable phase (first release)
+
+1. Update package.json
+
+```diff
+{
+  "name": "@fluentui/react-control-preview",
+  "version": "0.0.0",
+- "private": true
+}
+```
+
+2. Generate change-file with `type: minor`
+
+```sh
+yarn change --message 'feat: release preview package' --type 'minor'
+```
+
+3. Add package to public docsite
+
+- update `scripts/storybook/src/utils.js#166`
+
+```diff
+const packagesOutsideReactComponentsSuite = [
+      '@fluentui/react-data-grid-react-window',
+      '@fluentui/react-datepicker-compat',
+      '@fluentui/react-migration-v8-v9',
+      '@fluentui/react-migration-v0-v9',
++     '@fluentui/react-control-preview',
+    ];
+```
+
+- update `apps/public-docsite-v9/.storybook/main.js#10`
+
+```diff
+stories: [
+    ...rootMain.stories,
+    '../src/**/*.stories.mdx',
+    '../src/**/*.stories.@(ts|tsx)',
+    ...getPackageStoriesGlob({ packageName: '@fluentui/react-components', callerPath: __dirname }),
+    '../../../packages/react-components/react-migration-v0-v9/stories/**/@(index.stories.@(ts|tsx)|*.stories.mdx)',
+    '../../../packages/react-components/react-migration-v8-v9/stories/**/@(index.stories.@(ts|tsx)|*.stories.mdx)',
+    '../../../packages/react-components/react-datepicker-compat/stories/**/@(index.stories.@(ts|tsx)|*.stories.mdx)',
++   '../../../packages/react-components/react-control-preview/stories/**/@(index.stories.@(ts|tsx)|*.stories.mdx)',
+],
+```
+
+## Stable phase
+
+1. rename package directory and api.md
+
+```sh
+mv packages/react-components/react-control-preview packages/react-components/react-control
+mv packages/react-components/react-control/etc/react-control-preview.api.md packages/react-components/react-control/etc/react-control.api.md
+```
+
+2. Update `README.md`
+
+```diff
+-# @fluentui/react-control-preview
++# @fluentui/react-control
+
+**React Control Preview components for [Fluent UI React](https://react.fluentui.dev/)**
+
+- These are not production-ready components and **should never be used in product**. This space is useful for testing new components whose APIs might change before final release.
+```
+
+3. Update `package.json`
+
+```diff
+{
+- "name": "@fluentui/react-control-preview",
++ "name": "@fluentui/react-control",
+- "version": "0.6.2",
++ "version": "9.0.0-alpha.0",
+}
+```
+
+4. Update `project.json`
+
+```diff
+{
+- "name": "@fluentui/react-control-preview",
++ "name": "@fluentui/react-control",
+}
+```
+
+5. Update `jest.config.js`
+
+```diff
+module.exports = {
+-  displayName: 'react-control-preview',
++  displayName: 'react-control',
+}
+```
+
+6. Update storybook
+
+- all indexes `packages/react-components/react-control-preview/stories/*/index.stories.tsx`
+
+```diff
+export default {
+-  title: 'Preview Components/<component-name>',
++  title: 'Components/<component-name>',
+}
+```
+
+7. Update `tsconfig.base.json` and `tsconfig.base.all.json`
+
+```diff
+"paths": {
+- "@fluentui/react-control-preview": ["packages/react-components/react-control-preview/src/index.ts"]
++ "@fluentui/react-control": ["packages/react-components/react-control/src/index.ts"]
+}
+```
+
+8. Generate change-file with `type: minor`
+
+```sh
+yarn change --message 'feat: release stable' --type 'minor'
+```
+
+9. add your package to `@fluentui/react-components` suite
+
+- update `packages/react-components/react-components/package.json#33`
+
+```diff
+{
+  "name": "@fluentui/react-components",
+  "dependencies": {
+    "@fluentui/react-accordion": "^9.1.20",
++   "@fluentui/react-control": "^9.0.0"
+  }
+}
+```
+
+- update `packages/react-components/react-components/index.ts`
+
+```diff
++ export * from '@fluentui/react-control';
+```
+
+- run `yarn workspace @fluentui/react-component lint --fix`
+
+  > This will unwrap `*`
+
+- generate change-file with `type: minor`
+
+```sh
+yarn change --message 'feat: add react-control package' --type 'minor'
+```
+
+10. Update public docsite setup
+
+- update `scripts/storybook/src/utils.js#166`
+
+```diff
+const packagesOutsideReactComponentsSuite = [
+      '@fluentui/react-data-grid-react-window',
+      '@fluentui/react-datepicker-compat',
+      '@fluentui/react-migration-v8-v9',
+      '@fluentui/react-migration-v0-v9',
+-     '@fluentui/react-control-preview',
+    ];
+```
+
+- update `apps/public-docsite-v9/.storybook/main.js#10`
+
+```diff
+stories: [
+    ...rootMain.stories,
+    '../src/**/*.stories.mdx',
+    '../src/**/*.stories.@(ts|tsx)',
+    ...getPackageStoriesGlob({ packageName: '@fluentui/react-components', callerPath: __dirname }),
+    '../../../packages/react-components/react-migration-v0-v9/stories/**/@(index.stories.@(ts|tsx)|*.stories.mdx)',
+    '../../../packages/react-components/react-migration-v8-v9/stories/**/@(index.stories.@(ts|tsx)|*.stories.mdx)',
+    '../../../packages/react-components/react-datepicker-compat/stories/**/@(index.stories.@(ts|tsx)|*.stories.mdx)',
+-   '../../../packages/react-components/react-control-preview/stories/**/@(index.stories.@(ts|tsx)|*.stories.mdx)',
+],
+```
