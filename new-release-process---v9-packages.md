@@ -163,13 +163,20 @@ export default {
 }
 ```
 
-8. Generate change-file with `type: minor`
+8. Update `/github/CODEOWNERS`
+
+```diff
+-packages/react-components/react-control-preview @microsoft/<team-name>
++packages/react-components/react-control @microsoft/<team-name>
+```
+
+9. Generate change-file with `type: minor`
 
 ```sh
 yarn change --message 'feat: release stable' --type 'minor'
 ```
 
-9. add your package to `@fluentui/react-components` suite
+10. add your package to `@fluentui/react-components` suite
 
 - update `packages/react-components/react-components/package.json#33`
 
@@ -199,7 +206,7 @@ yarn change --message 'feat: release stable' --type 'minor'
 yarn change --message 'feat: add react-control package' --type 'minor'
 ```
 
-10. Update public docsite setup
+11. Update public docsite setup
 
 - update `scripts/storybook/src/utils.js#166`
 
