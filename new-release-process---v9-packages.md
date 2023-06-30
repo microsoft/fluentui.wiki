@@ -24,7 +24,8 @@ yarn create-package react-control-preview
     "disallowedChangeTypes": [
       "major",
 -     "minor",
-      "prerelease"
+-     "patch",
++     "prerelease"
     ]
 },
 ```
