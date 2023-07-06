@@ -35,6 +35,12 @@
 
 ## FAQ
 
+### Is there still a need for `_unstable` suffixes for hooks/utilities?
+
+Any utilities that are in a stable package **cannot be broken**. Therefore, the purpose of the `_unstable` suffix has changed. If the owner feels confident that the API of that hook/utility has a sufficient level of extensibility, there is no need for a suffix. However, if there are doubts about the implementation that can be addressed in the future the `_unstable` suffix can communicate that to users. A stable version (i.e. one without the suffix) can be reserved for future use once there is more confidence the use case or functionality.
+
+Any hooks/utilities with the `_unstable` suffix **cannot be removed and cannot be broken until the next major version**.
+
 ### What's the process for updating already existing unstable package
 
 #### package not released to npm yet (`9.0.0-alpha.x`):
