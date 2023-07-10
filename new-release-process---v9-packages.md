@@ -45,6 +45,8 @@ Any hooks/utilities with the `_unstable` suffix **cannot be removed and cannot b
 
 #### package not released to npm yet (`9.0.0-alpha.x`):
 
+> All packages migration PR https://github.com/microsoft/fluentui/pull/28474
+
 <details>
 Let's say you have already created `packages/react-components/react-control` package which is in unstable phase.
 
@@ -121,9 +123,10 @@ module.exports = {
 
 </details>
 
-#### package already released to npm as `9.0.0-beta.x`:
+#### package already released to npm as `9.0.0-(alpha|beta|rc).x`:
 
-TBA
+> automation PR in progress https://github.com/microsoft/fluentui/pull/28481
+
 
 # Phases (developer manual steps)
 
