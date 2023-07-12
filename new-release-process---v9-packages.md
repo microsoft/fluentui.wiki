@@ -134,33 +134,24 @@ module.exports = {
 
 ## Kick-off phase
 
-1. Bootstrap new package.
+> automation status: implemented ✅ / https://github.com/microsoft/fluentui/pull/28474
 
-   - it is mandatory that the name has `-preview` suffix
-
-_Example:_
+Bootstrap new package, via `yarn create-package`
 
 ```sh
-yarn create-package react-control-preview
+yarn create-package
+
+# triggers standard prompt
+
+? Package name (do NOT include @fluentui prefix):  react-hello
 ```
 
-2. Update `package.json`
+This will do the usual scaffolding and adds `-preview` suffix to the package name automatically
 
-```diff
-"name": "@fluentui/react-control-preview",
-- "version": "9.0.0-alpha.0",
-+ "version": "0.0.0",
-"beachball": {
-    "disallowedChangeTypes": [
-      "major",
--     "minor",
--     "patch",
-+     "prerelease"
-    ]
-},
-```
 
 ## Unstable phase (first release)
+
+> automation status: missing 
 
 1. Update package.json
 
@@ -208,6 +199,8 @@ stories: [
 ```
 
 ## Stable phase
+
+> automation status: missing 
 
 1. rename package directory and api.md
 
