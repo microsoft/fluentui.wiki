@@ -151,7 +151,7 @@ This will do the usual scaffolding and adds `-preview` suffix to the package nam
 
 ## Unstable phase (first release)
 
-> automation status: missing 
+> automation status: in progress ⏳ / https://github.com/microsoft/fluentui/pull/28505
 
 1. Update package.json
 
@@ -200,7 +200,7 @@ stories: [
 
 ## Stable phase
 
-> automation status: missing 
+> automation status: in progress ⏳ / https://github.com/microsoft/fluentui/pull/28505
 
 1. rename package directory and api.md
 
