@@ -198,6 +198,8 @@ stories: [
 ],
 ```
 
+- update `apps/public-docsite-v9/package.json#dependencies` with '@fluentui/react-control-preview'
+
 ## Stable phase
 
 > automation status: in progress ⏳ / https://github.com/microsoft/fluentui/pull/28505
