@@ -199,6 +199,11 @@ stories: [
 ```
 
 - update `apps/public-docsite-v9/package.json#dependencies` with '@fluentui/react-control-preview'
+```diff
+"dependencies": {
+    "@fluentui/react-control-preview": "*",
+}
+```
 
 ## Stable phase
 
