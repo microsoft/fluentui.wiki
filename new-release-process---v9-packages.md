@@ -128,11 +128,13 @@ module.exports = {
 > automation PR in progress https://github.com/microsoft/fluentui/pull/28481
 
 
-# Phases (developer manual steps)
+# Dev Guide
 
-> All of these manual steps will be automated in upcoming days/weeks via generators
+Following chapters describe required steps for each phase. All of them are generated so it's only a matter of invoking proper generator.
 
-## Kick-off phase
+> Following graph sums those steps as well https://github.com/microsoft/fluentui/tree/master/tools/generators/prepare-initial-release#v9-release-process-flow
+
+## 1. Kick-off phase
 
 > automation status: implemented ✅ / https://github.com/microsoft/fluentui/pull/28474
 
@@ -149,7 +151,7 @@ yarn create-package
 This will do the usual scaffolding and adds `-preview` suffix to the package name automatically
 
 
-## Unstable phase
+## 2. Preview phase
 
 > automation status: implemented ✅ / https://github.com/microsoft/fluentui/pull/28505
 
@@ -158,7 +160,7 @@ yarn nx workspace-generator prepare-initial-release  --project @fluentui/react-o
 ```
 
 
-## Stable phase
+## 3. Stable phase
 
 > automation status: implemented ✅ / https://github.com/microsoft/fluentui/pull/28505
 
