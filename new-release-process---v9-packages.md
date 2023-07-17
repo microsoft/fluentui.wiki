@@ -149,12 +149,12 @@ yarn create-package
 This will do the usual scaffolding and adds `-preview` suffix to the package name automatically
 
 
-## Unstable phase (first release)
+## Unstable phase
 
 > automation status: implemented ✅ / https://github.com/microsoft/fluentui/pull/28505
 
 ```sh
-yarn nx workspace-generator prepare-initial-release  --project @fluentui/react-one-preview --phase=initial
+yarn nx workspace-generator prepare-initial-release  --project @fluentui/react-one-preview --phase=preview
 ```
 
 
