@@ -1,17 +1,16 @@
-
-
 <!-- toc -->
 
 - [New process/life-cycle flow](#new-processlife-cycle-flow)
-  - [Major differences with previous unstable/stable flow](#major-differences-with-previous-unstablestable-flow)
-  - [FAQ](#faq)
-    - [What's the process for updating already existing unstable package](#whats-the-process-for-updating-already-existing-unstable-package)
+  * [Major differences with previous unstable/stable flow](#major-differences-with-previous-unstablestable-flow)
+  * [FAQ](#faq)
+    + [Is there still a need for `_unstable` suffixes for hooks/utilities?](#is-there-still-a-need-for-_unstable-suffixes-for-hooksutilities)
+    + [What's the process for updating already existing unstable package](#whats-the-process-for-updating-already-existing-unstable-package)
       - [package not released to npm yet (`9.0.0-alpha.x`):](#package-not-released-to-npm-yet-900-alphax)
-      - [package already released to npm as `9.0.0-beta.x`:](#package-already-released-to-npm-as-900-betax)
-- [Phases (developer manual steps)](#phases-developer-manual-steps)
-  - [Kick-off phase](#kick-off-phase)
-  - [Unstable phase (first release)](#unstable-phase-first-release)
-  - [Stable phase](#stable-phase)
+      - [package already released to npm as `9.0.0-(alpha|beta|rc).x`:](#package-already-released-to-npm-as-900-alphabetarcx)
+- [Dev Guide](#dev-guide)
+  * [1. Kick-off phase](#1-kick-off-phase)
+  * [2. Preview phase](#2-preview-phase)
+  * [3. Stable phase](#3-stable-phase)
 
 <!-- tocstop -->
 
