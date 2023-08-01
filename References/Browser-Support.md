@@ -4,10 +4,10 @@ Fluent UI React supports many commonly used web browsers such as Google Chrome, 
 
 | Browser                             | `@fluentui/react` version 8 | `office-ui-fabric-react` version 7 | `@fluentui/react-northstar` | `@fluentui/react-components` version 9 |
 | :---------------------------------- | :-------------------------- | :--------------------------------- | --------------------------- | -------------------------------------- |
-| Microsoft Edge Chromium             | ✅                          | ✅                                 | ✅                          | ✅                                     |
-| Google Chrome (latest 2 versions)   | ✅                          | ✅                                 | ✅                          | ✅                                     |
-| Mozilla Firefox (latest 2 versions) | ✅                          | ✅                                 | ✅                          | ✅                                     |
-| Apple Safari (latest 2 versions)    | ✅                          | ✅                                 | ✅                          | ✅                                     |
+| Microsoft Edge Chromium             | ✅                          | ✅                                 | ✅                          | ✅ >= 84                                    |
+| Google Chrome (latest 2 versions)   | ✅                          | ✅                                 | ✅                          | ✅ >= 84                                    |
+| Mozilla Firefox (latest 2 versions) | ✅                          | ✅                                 | ✅                          | ✅ >= 75                                    |
+| Apple Safari (latest 2 versions)    | ✅                          | ✅                                 | ✅                          | ✅  >= 14.1                                   |
 | Microsoft Edge Legacy               | See below                   | ✅                                 |                             |                                        |
 | Internet Explorer 11                | See below                   | ✅                                 |                             |                                        |
 | Internet Explorer 9, 10             |                             |                                    |                             |                                        |
@@ -48,3 +48,6 @@ CodePen's main UI doesn't support IE 11, but you can view a pen in IE 11 using d
    ![debug mode setting](images/debug-mode.png)
 
 Once generated, a debug mode link can be viewed by anyone, but they expire after a certain period of time and have to be re-generated (so it's not very useful putting them in issue descriptions/comments).
+
+## @fluentui/react-components version 9:
+- For the full breakdown of the `@fluentui/react-components` browser support matrix and other browser related philosophies we're following, see docsite [here](https://react.fluentui.dev/?path=/docs/concepts-developer-browser-support-matrix--page) . 
