@@ -37,6 +37,8 @@ Essentially the component is ready to be used.
 The team tends to estimate component completion from start to finish for roughly 2 quarters. This is highly dependent on the complexity of the component, but that gives partner teams enough time to plan and set expectations on timelines. We also check in mid-quarter to notify of any changes to the schedule as that should give runway to adapt to any changes. Quarters are based on the Financial Year. 
 
 ## Component Rollout
+[Fluent UI React Component Roadmap](https://github.com/orgs/microsoft/projects/786)
+
 
 | Component         | Area           | Phase | Status      | ETA                   |
 |-------------------|----------------|-------|-------------|-----------------------|
