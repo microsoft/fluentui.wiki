@@ -34,7 +34,7 @@ The main criteria for moving from Unstable to Stable phase is:
 Essentially the component is ready to be used.
 
 ### Timelines and Estimates
-The team tends to estimate component completion from start to finish for roughly 2 quarters. This is highly dependent on the complexity of the component, but that gives partner teams enough time to plan and sets expectations on timelines. We also check-in mid-quarter to notify any changes to the schedule as that should give runway to adapt to any changes. Quarters are based on the Financial Year. 
+The team tends to estimate component completion from start to finish for roughly 2 quarters. This is highly dependent on the complexity of the component, but that gives partner teams enough time to plan and set expectations on timelines. We also check in mid-quarter to notify of any changes to the schedule as that should give runway to adapt to any changes. Quarters are based on the Financial Year. 
 
 ## Component Rollout
 
@@ -51,7 +51,7 @@ The team tends to estimate component completion from start to finish for roughly
 | MenuButton        | Button         | 2     | Stable      |                       |
 | Menu              | Menu           | 2     | Stable      |                       |
 | Popover           | Surfaces       | 2     | Stable      |                       |
-| Tooltip           | Surfaces?      | 2     | Stable      |                       |
+| Tooltip           | Surfaces      | 2     | Stable      |                       |
 | Badge             | Avatar         | 2     | Stable      |                       |
 | Accordion         | Nav            | 2     | Stable      |                       |
 | Image             | Basic          | 3     | Stable      |                       |
@@ -76,27 +76,29 @@ The team tends to estimate component completion from start to finish for roughly
 | Card              | Surfaces       | 6     | Stable |
 | ProgressBar       | Progress       | 6     | Stable |
 | Table             | Lists          | 7     | Stable      |
-| Toast             | Notifications  | 7     | In Progress | Stable - May         |
-| Alert             | Notifications  | 7     | Preview | Stable - May           |
-| Drawer            | Surfaces       | 7     | Prototyping | Preview - May          |
-| Tree              | Lists          | 7     | Preview | Stable - May         |
-| Field             | FormControls   | 7     | Preview | Stable - April    |
+| Toast             | Notifications  | 7     | Stable      |          |
+| Alert             | Notifications  | 7     | Preview |            |
+| Drawer            | Surfaces       | 7     | Preview |           |
+| Tree              | Lists          | 7     | Preview |          |
+| Field             | FormControls   | 7     | Stable |    |
 | Persona           | Avatar         | 7     | Stable |     |
-| InfoButton        | FormControls   | 7     | Preview | Stable - May         |
-| InfoLabel         | FormControls   | 7     | Preview | Stable - May
-| Virtualizer       | Lists          | 8     | Preview | TBD  |
-| DatePicker (Compat) | DateTime     | 8     | In Progress | Stable - April  |
-| Skeleton          | Progress       | 8     | Preview | Stable - May         |
-| Breadcrumb        | Nav            | 8     | In Progress | TBD                            |
-| Tag               | Pickers        | 8     | Not Started | TBD                            |
+| InfoButton        | FormControls   | 7     | Preview |         |
+| InfoLabel         | FormControls   | 7     | Preview | 
+| MessageBar         | Notifications  | 7 | Resaerch| TBD                   |
+| Virtualizer       | Lists          | 8     | Preview | |
+| DatePicker (Compat) | DateTime     | 8     | Stable |   |
+| Skeleton          | Progress       | 8     | Preview |         |
+| Breadcrumb        | Nav            | 8     | Preview | |
+| Tag               | Pickers        | 8     | Preview  | TBD                            |
 | TeachingCallout   | Notifications  | 8     | Not Started | TBD                   |
 | Rating            | FormControls   | 8     | Not Started | TBD                   |
 | Coachmark         | Notifications  | 8     | Not Started | TBD                   |
 | Nav               | Nav            | 8     | Not Started | TBD                   |
-| PeoplePicker      | Pickers        | 10    | Research | In Progress - CY23Q1     |
+| PeoplePicker      | Pickers        | 10    | Not Started | TBD     |
+| SearchBox| FormControls | 10    | Preview | TBD     |
 | TimePicker        | DateTime       | 10    | Not Started | TBD                   |
 | ColorPicker       | Pickers        | 10    | Not Started | TBD                   |
-| SwatchColorPicker | Pickers        | 10    | Not Started | TBD                   |
+| SwatchColorPicker | Pickers        | 10    | Research| TBD                   |
 | Carousel          |                | 15    | Not Started | TBD                   |
 | OverflowSet       | Menu           | 15    | Not Started | TBD                   |
 | Form              | FormControls   | 15    | Not Started | TBD                   |
