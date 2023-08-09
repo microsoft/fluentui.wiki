@@ -34,77 +34,8 @@ The main criteria for moving from Unstable to Stable phase is:
 Essentially the component is ready to be used.
 
 ### Timelines and Estimates
-The team tends to estimate component completion from start to finish for roughly 2 quarters. This is highly dependent on the complexity of the component, but that gives partner teams enough time to plan and set expectations on timelines. We also check in mid-quarter to notify of any changes to the schedule as that should give runway to adapt to any changes. Quarters are based on the Financial Year. 
+The team tends to estimate component completion from start to finish for roughly 2 quarters. This is highly dependent on the complexity of the component, but that gives partner teams enough time to plan and set expectations on timelines. We also check in mid-quarter to notify of any changes to the schedule, as that should give runway to adapt to any changes. Quarters are based on the Financial Year. 
 
 ## Component Rollout
-[Fluent UI React Component Roadmap](https://github.com/orgs/microsoft/projects/786)
-
-
-| Component         | Area           | Phase | Status      | ETA                   |
-|-------------------|----------------|-------|-------------|-----------------------|
-| Avatar            | Avatar         | 1     | Stable      |                       |
-| Button            | Button         | 1     | Stable      |                       |
-| ToggleButton      | Button         | 1     | Stable      |                       |
-| Icon              | Icon           | 1     | Stable      |                       |
-| FluentProvider    | Utility        | 1     | Stable      |                       |
-| Link              | Nav            | 1     | Stable      |                       |
-| Divider           | Menu           | 1     | Stable      |                       |
-| Text              | Basic          | 2     | Stable      |                       |
-| MenuButton        | Button         | 2     | Stable      |                       |
-| Menu              | Menu           | 2     | Stable      |                       |
-| Popover           | Surfaces       | 2     | Stable      |                       |
-| Tooltip           | Surfaces      | 2     | Stable      |                       |
-| Badge             | Avatar         | 2     | Stable      |                       |
-| Accordion         | Nav            | 2     | Stable      |                       |
-| Image             | Basic          | 3     | Stable      |                       |
-| Label             | FormControls   | 3     | Stable      |                       |
-| Input             | FormControls   | 3     | Stable      |                       |
-| CompoundButton    | Button         | 3     | Stable      |                       |
-| SplitButton       | Button         | 3     | Stable      |                       |
-| Checkbox          | FormControls   | 3     | Stable      |                       |
-| TextArea          | FormControls   | 4     | Stable      |                       |
-| Slider            | FormControls   | 4     | Stable      |                       |
-| Switch            | FormControls   | 4     | Stable      |                       |
-| Radio             | FormControls   | 4     | Stable      |                       |
-| Portal            | Surfaces       | 4     | Stable      |                       |
-| Tabs              | Surfaces      | 5     | Stable      |                       |
-| Spinner           | Progress       | 5     | Stable      |                       |
-| Spinbutton        | FormControls   | 5     | Stable      |                       |
-| Select            | FormControls   | 5     | Stable      |      |
-| Dialog            | Surfaces       | 6     | Stable      |                       |
-| Dropdown/ComboBox | Pickers        | 6     | Stable      |       |
-| Toolbar           | Menu           | 6     | Stable      |        |
-| AvatarGroup       | Avatar         | 6     | Stable      | |
-| Card              | Surfaces       | 6     | Stable |
-| ProgressBar       | Progress       | 6     | Stable |
-| Table             | Lists          | 7     | Stable      |
-| Toast             | Notifications  | 7     | Stable      |          |
-| Alert             | Notifications  | 7     | Preview |            |
-| Drawer            | Surfaces       | 7     | Preview |           |
-| Tree              | Lists          | 7     | Preview |          |
-| Field             | FormControls   | 7     | Stable |    |
-| Persona           | Avatar         | 7     | Stable |     |
-| InfoButton        | FormControls   | 7     | Preview |         |
-| InfoLabel         | FormControls   | 7     | Preview | 
-| MessageBar         | Notifications  | 7 | Research| TBD                   |
-| Virtualizer       | Lists          | 8     | Preview | |
-| DatePicker (Compat) | DateTime     | 8     | Stable |   |
-| Skeleton          | Progress       | 8     | Preview |         |
-| Breadcrumb        | Nav            | 8     | Preview | |
-| Tag               | Pickers        | 8     | Preview  | TBD                            |
-| TeachingCallout   | Notifications  | 8     | Not Started | TBD                   |
-| Rating            | FormControls   | 8     | Not Started | TBD                   |
-| Coachmark         | Notifications  | 8     | Not Started | TBD                   |
-| Nav               | Nav            | 8     | Not Started | TBD                   |
-| PeoplePicker      | Pickers        | 10    | Not Started | TBD     |
-| SearchBox| FormControls | 10    | Preview | TBD     |
-| TimePicker        | DateTime       | 10    | Not Started | TBD                   |
-| ColorPicker       | Pickers        | 10    | Not Started | TBD                   |
-| SwatchColorPicker | Pickers        | 10    | Research| TBD                   |
-| Carousel          |                | 15    | Not Started | TBD                   |
-| OverflowSet       | Menu           | 15    | Not Started | TBD                   |
-| Form              | FormControls   | 15    | Not Started | TBD                   |
-| Calendar          | DateTime       | 15    | Not Started | TBD                   |
-| Reaction          |                | 15    | Not Started | TBD                   |
-| Picker            | Pickers        | 15    | Not Started | TBD                   |
-| Attachment        | Contrib        | 15    | Not Started | TBD                   |
+- [Fluent UI React Component Roadmap](https://github.com/orgs/microsoft/projects/786)
+- [Fluent UI React Components in StoryBook](https://react.fluentui.dev/)
