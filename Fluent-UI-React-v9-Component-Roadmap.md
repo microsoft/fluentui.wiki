@@ -67,7 +67,7 @@ The team tends to estimate component completion from start to finish for roughly
 | Switch            | FormControls   | 4     | Stable      |                       |
 | Radio             | FormControls   | 4     | Stable      |                       |
 | Portal            | Surfaces       | 4     | Stable      |                       |
-| Tabs              | Surfaces?      | 5     | Stable      |                       |
+| Tabs              | Surfaces      | 5     | Stable      |                       |
 | Spinner           | Progress       | 5     | Stable      |                       |
 | Spinbutton        | FormControls   | 5     | Stable      |                       |
 | Select            | FormControls   | 5     | Stable      |      |
@@ -86,7 +86,7 @@ The team tends to estimate component completion from start to finish for roughly
 | Persona           | Avatar         | 7     | Stable |     |
 | InfoButton        | FormControls   | 7     | Preview |         |
 | InfoLabel         | FormControls   | 7     | Preview | 
-| MessageBar         | Notifications  | 7 | Resaerch| TBD                   |
+| MessageBar         | Notifications  | 7 | Research| TBD                   |
 | Virtualizer       | Lists          | 8     | Preview | |
 | DatePicker (Compat) | DateTime     | 8     | Stable |   |
 | Skeleton          | Progress       | 8     | Preview |         |
