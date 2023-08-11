@@ -9,7 +9,7 @@
 - [Phase 2: Initial Implementation](#phase-2-initial-implementation)
   * [Implementation](#implementation)
   * [Documentation](#documentation)
-  * [Unstable Release](#unstable-release)
+  * [Preview Release](#preview-release)
 - [Phase 3: Validation and Stable Release](#phase-3-validation-and-stable-release)
   * [Tests](#tests)
   * [Validation](#validation)
@@ -32,10 +32,11 @@ These components are more than just a convergence of the implementations of the 
 - Make sure there is a defined upgrade path from Fabric and Northstar to the converged component.
 
 # Versioning Overview
-Each component is released in multiple phases:
-1. **Preparation (optional)**: If prototyping the component, you might need to release the package for testing. In that case, it should be released as alpha (9.0.0-alpha.0) and **not** re-exported by `@fluentui/react-components` package.
-2. **Unstable release**: After [Initial Implementation](#phase-2-initial-implementation), bump the package version to `9.0.0-beta.0` and re-export from `@fluentui/react-components/unstable`
-3. **Stable release**: After successful [Validation](#phase-3-validation-and-stable-release), bump the package version to `9.0.0` and re-export from `@fluentui/react-components`
+
+Each component is released in multiple phases. This process has changed as of July 2023, and is outlined in more detail in the [[new release process   v9 packages]] article. In summary:
+1. **Kickoff phase**: Package has `-preview` suffix and is not yet published to NPM (private).
+2. **Preview phase**: Package has `-preview` suffix and is published with version `0.(major).(minor|patch)`.
+3. **Stable phase**: Package is renamed to remove the ~~`-preview`~~ suffix, and has version `9.(minor).(patch)`. The `-preview` package is marked as deprecated on NPM.
 
 # Phase 1: Preparation
 
@@ -188,14 +189,17 @@ You can get started by looking at existing storybook stories:
 - A `README.md` file in the component package
 - Initial migration guide from v8 and v0
 
-## Unstable Release
+<a id="unstable-release"></a>
+## Preview Release
 
-Once the component is fully implemented and reviewed, it can be released from `@fluentui/react-components/unstable` as a beta release. This will allow partners to try it out and give feedback.
+Once the component is functional, it can be released as an unstable preview. This will allow partners to try it out and give feedback.
 
 Tests are not required to be complete before releasing the component as unstable, but it is recommended to at least add conformance tests and some basic unit tests.
 
-- Mark the package as public in its package.json
-- Re-export the public API from [react-components/src/unstable/index.ts](https://github.com/microsoft/fluentui/blob/master/packages/react-components/react-components/src/unstable/index.ts)
+Run the following command (replace `MYCOMPONENT` with the appropriate package name):
+```bash
+yarn nx workspace-generator prepare-initial-release --project @fluentui/react-MYCOMPONENT-preview --phase=preview
+```
 
 # Phase 3: Validation and Stable Release
 
@@ -240,12 +244,17 @@ Organise a bug bash with other Fluent UI crews. This is the last chance to verif
 
 Once all validation has been completed, the component is ready for a stable release! 🎉
 
-- Move the relevant exports out of [`@fluentui/react-components/unstable`](https://github.com/microsoft/fluentui/blob/master/packages/react-components/react-components/src/unstable/index.ts) and into [`@fluentui/react-components`](https://github.com/microsoft/fluentui/blob/master/packages/react-components/react-components/src/index.ts)
-- Change the component's package version to remove the `-beta` tag in its package.json
+Use the following script to move the package to stable, replacing `MYCOMPONENT` with the appropriate package name:
+```bash
+yarn nx workspace-generator prepare-initial-release --project @fluentui/react-MYCOMPONENT-preview --phase=stable
+```
+
+- Rename the package to remove `-preview` (should be done by the script).
+- Deprecate the existing `-preview` package in NPM.
 - Change beachball's `disallowedChangeTypes` to `"major", "prerelease"` in its package.json
    - Example: [react-button/package.json](https://github.com/microsoft/fluentui/blob/master/packages/react-components/react-button/package.json)
+- Add exports to [`@fluentui/react-components`](https://github.com/microsoft/fluentui/blob/master/packages/react-components/react-components/src/index.ts)
 - Update `README.md` and `{Component}Description.md` to remove references to the component being unstable.
 - Update `stories/{Component}/index.stories.tsx` to move the stories from `"Preview Components/"` to `"Components/"`.
-
 
 **Important**: Once the component has been released as stable, it can no longer have any breaking changes before the next major release of the library.
