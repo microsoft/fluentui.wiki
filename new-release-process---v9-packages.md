@@ -131,7 +131,7 @@ module.exports = {
 
 Following chapters describe required steps for each phase. All of them are generated so it's only a matter of invoking proper generator.
 
-> Following graph sums those steps as well https://github.com/microsoft/fluentui/tree/master/tools/generators/prepare-initial-release#v9-release-process-flow
+> Following graph sums those steps as well https://github.com/microsoft/fluentui/blob/master/tools/workspace-plugin/src/generators/prepare-initial-release/README.md#v9-release-process-flow
 
 ## 1. Kick-off phase
 
