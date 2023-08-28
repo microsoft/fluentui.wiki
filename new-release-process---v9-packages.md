@@ -155,7 +155,7 @@ This will do the usual scaffolding and adds `-preview` suffix to the package nam
 > automation status: implemented ✅ / https://github.com/microsoft/fluentui/pull/28505
 
 ```sh
-yarn nx workspace-generator prepare-initial-release  --project @fluentui/react-one-preview --phase=preview
+yarn nx g @fluentui/workspace-plugin:prepare-initial-release --project @fluentui/react-one-preview --phase=preview
 ```
 
 
@@ -164,7 +164,7 @@ yarn nx workspace-generator prepare-initial-release  --project @fluentui/react-o
 > automation status: implemented ✅ / https://github.com/microsoft/fluentui/pull/28505
 
 ```sh
-yarn nx workspace-generator prepare-initial-release  --project @fluentui/react-one-preview --phase=stable
+yarn nx g @fluentui/workspace-plugin:prepare-initial-release --project @fluentui/react-one-preview --phase=stable
 ```
 
 - TODO: deprecate all released `*-preview` package version on npm on CI during release
