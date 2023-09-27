@@ -15,10 +15,15 @@ This is on the roadmap, but the team is not actively working on the component ye
 1. A scaffolded/prototyped component within the defined feature scope
 2. Relative high confidence estimation on when the component will reach the next phase on a quarter boundary
 
-### ⚠️ Unstable
+### ⚠️ Preview/Unstable
 The main criteria for moving from Research to an Unstable component is:
 
-1. Component exported via the unstable deep import
+1. Component publicly available via granular package with `*-preview` suffix ( example `@fluentui/react-one-preview@0.1.0` )
+  - > NOTES 💡: 
+    > - these packages use zero major semver `0.x.y`, where `x` bumps mean  "major(breaking changes)/feature" releases  and `y` is for fixes
+    > - initially we used for  **`@fluentui/react-components/unstable` deep import** from for exposing unstable packages, which **is now deprecated** and no longer applies for new controls.
+
+
 2. Component has a majority of the feature set complete, but may still be added or removed
 3. Relative high confidence estimation on when the component will reach the next phase on a quarter boundary
 
