@@ -192,9 +192,9 @@ You can get started by looking at existing storybook stories:
 <a id="unstable-release"></a>
 ## Preview Release
 
-Once the component is functional, it can be released as an unstable preview. This will allow partners to try it out and give feedback.
+Once the component is functional, it can be released as an unstable preview. This will allow both `designers` to review the built component and `partners` to try it out and give early feedback.
 
-Tests are not required to be complete before releasing the component as unstable, but it is recommended to at least add conformance tests and some basic unit tests.
+Tests are not required to be completed before releasing the component as unstable, but it is recommended to at least add conformance tests and some basic unit tests.
 
 Run the following command (replace `MYCOMPONENT` with the appropriate package name):
 ```bash
