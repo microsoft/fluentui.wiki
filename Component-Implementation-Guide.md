@@ -198,7 +198,7 @@ Tests are not required to be completed before releasing the component as unstabl
 
 Run the following command (replace `MYCOMPONENT` with the appropriate package name):
 ```bash
-yarn nx workspace-generator prepare-initial-release --project @fluentui/react-MYCOMPONENT-preview --phase=preview
+yarn nx generate prepare-initial-release --project @fluentui/react-MYCOMPONENT-preview --phase=preview
 ```
 
 # Phase 3: Validation and Stable Release
@@ -246,7 +246,7 @@ Once all validation has been completed, the component is ready for a stable rele
 
 Use the following script to move the package to stable, replacing `MYCOMPONENT` with the appropriate package name:
 ```bash
-yarn nx workspace-generator prepare-initial-release --project @fluentui/react-MYCOMPONENT-preview --phase=stable
+yarn nx generate prepare-initial-release --project @fluentui/react-MYCOMPONENT-preview --phase=stable
 ```
 
 - Rename the package to remove `-preview` (should be done by the script).
