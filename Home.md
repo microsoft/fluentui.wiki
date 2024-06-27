@@ -1,20 +1,9 @@
-Fluent UI is a collection of robust components designed to make it simple for you to create consistent web experiences using the Fluent Design Language.
+Welcome to Fluent! 👋
 
-## Using Fluent UI
+We've moved our docs around a bit to better meet people where they're at.
 
-For information about basics of using Fluent UI, and details of the different projects located in this repo, see the [README](https://github.com/microsoft/fluentui/blob/master/README.md).
+For docs on how to consume our components, checkout [The Storybook](https://react.fluentui.dev/?path=/docs/concepts-introduction--page)
 
-## Contributing
+For docs on how to contribute to our repo, checkout [the doc folder.](https://github.com/microsoft/fluentui/tree/master/docs/react-v9/contributing)
 
-[Setting up your development environment](https://github.com/microsoft/fluentui/wiki/Setup#basic-setup)
-
-[Contributing to `@fluentui/react` and related packages](Contributing/Contributing)
-
-[Contributing to `@fluentui/react-northstar` and related packages](https://github.com/microsoft/fluentui/blob/master/packages/fluentui/CONTRIBUTING.md)
-
-## `fluentui/react` Version 9 is released 🎉
-See the [documentation website](https://react.fluentui.dev) for more information.
-
-## `@fluentui/react` Version 8
-
-See the [release notes](Version-8-release-notes) for more information.
+For docs on how legacy versions of Fluent React (v5/6/7/8), checkout the archive.
