@@ -2,7 +2,7 @@ Welcome to Fluent! 👋
 
 We've moved our docs around a bit to better meet people where they're at.
 
-For docs on how to consume our components, checkout [The Storybook](https://react.fluentui.dev/?path=/docs/concepts-introduction--page)
+For docs on how to consume our components, checkout [The Storybook.](https://react.fluentui.dev/?path=/docs/concepts-introduction--page)
 
 For docs on how to contribute to our repo, checkout [the doc folder.](https://github.com/microsoft/fluentui/tree/master/docs/react-v9/contributing)
 
