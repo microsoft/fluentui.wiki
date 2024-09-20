@@ -6,4 +6,4 @@ For docs on how to consume our components, checkout [The Storybook.](https://rea
 
 For docs on how to contribute to our repo, checkout [the doc folder.](https://github.com/microsoft/fluentui/tree/master/docs/react-v9/contributing)
 
-For docs on how legacy versions of Fluent React (v5/6/7/8), checkout [the archive.](https://github.com/microsoft/fluentui/tree/master/docs/react-wiki-archive)
+For docs on how legacy versions of Fluent React (v5/6/7/8), check out [the archive.](https://github.com/microsoft/fluentui/tree/master/docs/react-wiki-archive)
